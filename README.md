@@ -16,6 +16,7 @@ One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework). 
    - **Project list.** Filter by industry or by what a project improves (cost, efficiency, quality, carbon, fit). Each row shows the two headline numbers, a 5-step proof meter, and a "Try the model" diagram you can drag.
    - **How we rate proof.** The proof ladder, and the questions every project answers.
 2. **Project page (`#/<slug>`)**, in this order:
+   - **Title band:** the name, a plain summary, and a title block (as on a drawing) with the proof level, latest record, industry and workflow stage.
    - **At a glance:** the headline numbers next to what has *not* been tested and the limits of use.
    - **How it works:** a plain explanation, an interactive diagram and a step-through.
    - **Run your numbers:** a live sizer with a pass, warn or fail verdict.
@@ -24,7 +25,8 @@ One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework). 
    - **Spec file:** a downloadable shop ticket.
 
 **View toggle.** Plain language or Engineering, saved per visitor.
-**Light/dark theme.** Also saved per visitor.
+**Light/dark theme.** Also saved per visitor. The header, hero, project title band, results panel, spec file and footer stay dark in both.
+**Look.** Wide heavy capitals for titles, monospace for labels and numbers, square edges and hairlines, one signal colour (safety orange, with black text on it).
 **Proof meter.** The more segments filled, the further the project is proven. Each level has its own colour: grey = concept, yellow = modeled only, teal = lab-tested, blue = full-scale pilot, green = in daily use.
 
 ### Adding a project (plugin contract, unchanged)
