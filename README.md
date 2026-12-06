@@ -4,7 +4,41 @@ Central hub for work, research, projects, etc.
 
 Not a standalone project or repo.
 
-Site: https://aska-physical.github.io/dock/
+Site: https://dock.askaconsult.com/ (also https://aska-physical.github.io/dock/)
+
+## How the site is laid out
+
+One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework). It answers a buyer's questions in the order they ask them:
+
+1. **Overview (`#/`)**
+   - **Hero.** What this is, plus a tally of how far each project has been proven.
+   - **Workflow map.** Where each project sits, from raw material to a running building.
+   - **Project list.** Filter by industry or by what a project improves (cost, efficiency, quality, carbon, fit). Each row shows the two headline numbers, a 5-step proof meter, and a "Try the model" diagram you can drag.
+   - **How we rate proof.** The proof ladder, and the questions every project answers.
+2. **Project page (`#/<slug>`)**, in this order:
+   - **Title band:** the name, a plain summary, and a title block (as on a drawing) with the proof level, latest record, industry and workflow stage.
+   - **At a glance:** the headline numbers next to what has *not* been tested and the limits of use.
+   - **How it works:** a plain explanation, an interactive diagram and a step-through.
+   - **Run your numbers:** a live sizer with a pass, warn or fail verdict.
+   - **On the floor:** the crew method, with a hold point at each step.
+   - **Evidence:** sourced figures, what software proposed, what tests verified, sign-off status, and the comparison table.
+   - **Spec file:** a downloadable shop ticket.
+
+**View toggle.** Plain language or Engineering, saved per visitor.
+**Light/dark theme.** Also saved per visitor. The header, hero, project title band, results panel, spec file and footer stay dark in both.
+**Look.** Wide heavy capitals for titles, monospace for labels and numbers, square edges and hairlines, one signal colour (safety orange, with black text on it).
+**Proof meter.** The more segments filled, the further the project is proven. Each level has its own colour: grey = concept, yellow = modeled only, teal = lab-tested, blue = full-scale pilot, green = in daily use.
+
+### Adding a project (plugin contract, unchanged)
+
+A `*-dock.js` file loaded after the main script does four things:
+- pushes one project object into `CORE_PROJECTS` and `state.projects`;
+- calls `initProjectDefaults(p)`;
+- wraps `window.evaluateSubpageCalculator`, returning `{ outputs, statusBadge: { cls, text }, specText }` for its own slug;
+- wraps `window.renderPhysicsEngine` for its own `visualType`.
+
+Field names follow the existing plugins (`builderSummary`, `plainExplain`, `kpis`, `calcConfig`, `walkthrough`, `verification`, `tableRows`, `untested`, ...). Diagrams may read the CSS colour variables `--bg-canvas`, `--fg`, `--fg-muted`, `--accent`, `--blueprint`, `--verified` and `--grid-line`. A `statusBadge.cls` containing `verified`, `amber` or `accent` is shown as pass, warn or fail.
+
 ## Subpages / Routes
 
 Org repo subpages (one per aska-physical repo, kept current with each repo's main + merged work):
