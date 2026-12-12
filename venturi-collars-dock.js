@@ -9,7 +9,7 @@ externalRepoUrl: "https://github.com/aska-physical/venturi-collars", visualType:
 sliderLabel: "Duct Airspeed (VAV turndown → nominal)", sliderMin: 1.8, sliderMax: 4.0, sliderDefault: 4.0, sliderUnit: " m/s",
 presets: [ { label: "Turndown (1.8 m/s)", val: 1.8 }, { label: "Mid (2.5 m/s)", val: 2.5 }, { label: "Nominal (4.0 m/s)", val: 4.0 } ],
 builderSummary: "Every VAV air terminal in a building carries a battery that someone climbs a ladder to replace. A venturi collar instead speeds the duct's own airflow just enough to flutter six carbon reeds past a printed coil, harvesting 0.1–0.9 mW, 11× what the wireless node needs, at 1.6 Pa of pressure loss, well inside the 15 Pa fan budget. No batteries, no bearings.",
-plainExplain: "Air is already moving through every duct; the question is whether that motion can be turned into a little electricity without costing more fan power than it saves. A shaped collar accelerates the flow at its throat past the speed where a reed starts to flutter, and the reed's magnet tip sweeps a printed coil to generate power. The diffuser behind the throat recovers over 85% of the pressure, so the total cost is 1.62 Pa at full flow, more than 30× less than a sharp baffle. A plain plastic-film harvester was also modelled and found to produce 100× too little: a verified negative result, so the reed design is what the page ships.",
+plainExplain: "Air is already moving through every duct; the question is whether that motion can be turned into a little electricity without costing more fan power than it saves. A shaped collar accelerates the flow at its throat past the speed where a reed starts to flutter, and the reed's magnet tip sweeps a printed coil to generate power. The diffuser behind the throat recovers over 85% of the pressure, so the total cost is 1.62 Pa at full flow, more than 30× less than a sharp baffle. The plastic film model produced 0.0476 mW at 4 m/s, below the example sensor demand of 0.080 mW.",
 kpis: [
   { tag: "Efficiency", value: "0.924 mW @ 4 m/s", note: "11.55× the 80 µW BLE/LoRa node draw, zero bearings to clog" },
   { tag: "Cost", value: "~500 battery swaps avoided", note: "per 100 VAV zones over 20 years" },
@@ -93,7 +93,7 @@ const specText = [ "# ASKA PHYSICAL: VENTURI-COLLAR HARVEST SPEC (v0.1.0, model 
 "hybrid_M55J_PCB_coil_mW = " + mw.toFixed(3) + " # 19.4x over pure PVDF (0.0476 mW negative finding, must-fail #2)",
 "node_draw_uW = " + nodeUw + " # margin = " + margin.toFixed(2) + "x",
 "batteries_avoided_20yr = " + Math.round(zones * 5) + " # ~500 per 100 VAV zones" ].join("\n");
-return { outputs: [
+return { explorerValue: (mw * 1000).toFixed(0) + " µW", outputs: [
 { label: "Throat Speed vs Cut-In", value: throat.toFixed(2) + " m/s", sub: cutIn ? "Above 2.23 m/s flutter cut-in" : "BELOW cut-in, 0.00 mW" },
 { label: "Harvested Power & Margin", value: (mw * 1000).toFixed(0) + " µW · " + margin.toFixed(2) + "×", sub: "vs " + nodeUw + " µW node · 19.4× over pure PVDF" },
 { label: "Pressure Loss", value: dP.toFixed(2) + " Pa", sub: ">30× below a sharp baffle (>50 Pa) · budget < 15 Pa" },

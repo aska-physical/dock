@@ -109,7 +109,7 @@ const specText = [ "# ASKA PHYSICAL: OPTIFAB v0.3.2 CAMPUS CONTRACT & PLANT GATE
 "", "[plant_gate]", "margin_radius_R_star = 0.1989 # at the certified point; tightest margin: floor punching collar at 80.1%. At the v0.3.1 start design the outage margin is tightest (961,695 ppm) and the first radius is 38,305 ppm",
 "gate = \"Weft I3 predicate, plant units: baseline = certified margin vector, budget = PCM kWh_th\"",
 "frame64 = \"12 margins + budget + load + recooling + time in 16 float32, 64 bytes (Weft layout)\"" ].join("\n");
-return { outputs: [
+return { explorerValue: rideMin.toFixed(1) + " min", outputs: [
 { label: "Extra IT Load Unlocked", value: itLow.toFixed(2) + "–" + itHigh.toFixed(2) + " MW", sub: "Freed " + freedMw.toFixed(2) + " MW utility at " + Pit.toFixed(1) + " MW IT; a value per MW of IT is 3.6–7.4% high if misread" },
 { label: "Load Floor & Self-Cooling", value: isFinite(floorMw) ? floorMw.toFixed(3) + " MW" : "NO SELF-COOLING", sub: selfCools ? "Self-cools at " + Pit.toFixed(1) + " MW; needs α ≥ " + (alphaNeed * 100).toFixed(1) + "% at this load; floor is 0.564 MW at 30 °C recooling" : "Below floor, move air-side load to the aquifer loop" },
 { label: "Recooling Limit & COP Headroom", value: taMaxC.toFixed(1) + " °C max", sub: copFracPct <= 100 ? "Claimed COP 0.62 is " + copFracPct.toFixed(0) + "% of reversible at " + TaC + " °C recooling" : "Claimed COP 0.62 exceeds the reversible limit at " + TaC + " °C, impossible" },

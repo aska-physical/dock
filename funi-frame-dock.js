@@ -2,7 +2,7 @@
 (function () { if (typeof CORE_PROJECTS === "undefined" || typeof state === "undefined") return;
 const FUNI_FRAME_PROJECT = { slug: "funi-frame", shortName: "Funi-Frame",
 title: "Vibro-Thermal Funicular Data-Center Shell, 3-Tier TES & Zero-Water Sorption", sector: "Data Centers",
-station: "06 \u00b7 Whole-Hall Shell & TES", coords: { x: 0.72, y: 0.22 }, rung: 3,
+station: "06 \u00b7 Whole-Hall Shell & TES", coords: { x: 0.72, y: 0.22 }, rung: 2,
 statusNote: "v0.1.1 \u00b7 14/14 controls \u00b7 PUE 1.074 \u00b7 WUE 0.0 \u00b7 -O-safe verify",
 caveat: "8,760-h HT-ATES plume & ASTM E1886 EF-3 missile test open in Issues #1\u2013#3 \u00b7 30 \u00b0C design recooling is an unsourced proposal awaiting the owner",
 externalRepoUrl: "https://github.com/aska-physical/funi-frame", visualType: "funi-frame",
@@ -45,7 +45,7 @@ inputs: [ { key: "itMw", label: "IT Hall Compute Load P_IT (MW)", min: 2.0, max:
 { key: "recoolC", label: "Re-cooling Temp T_a (\u00b0C)", min: 25, max: 46, step: 1, default: 30, unit: "\u00b0C" } ] },
 specFilename: "funi-frame-hall-spec.toml", verification: {
 propose: "Integrated 24 m R-46 vault, 260 mm R-43.2/NRC-0.72/mPCM walls, 3-stage hysteretic vibration cascade, and W45 silica-gel + 3-tier PCM/basalt/ATES loop.",
-verify: "Deterministic verify.py (v0.1.1) checks 5 SymPy theorems + 14/14 must-fail controls across deflection, thermal bridging, acoustics, 5e-4 g_rms optical jitter, seismic drift, PUE/WUE, the 41.46 \u00b0C re-cooling limit (#13) and freed-utility-is-not-IT-power (#14); -O-safe require() guards; declared_inputs disclosed in the certificate.",
+verify: "Deterministic verify.py (v0.1.1) checks six symbolic identities and 14 cases that must fail across deflection, thermal bridging, acoustics, 5e-4 g_rms optical jitter, seismic drift, PUE/WUE, the 41.46 \u00b0C re-cooling limit (#13) and freed-utility-is-not-IT-power (#14); -O-safe require() guards; declared_inputs disclosed in the certificate.",
 sign: "Emits results/certificate.json + hall spec; fails closed if T_ret < 53 \u00b0C collapses adsorption COP, \u03b1_liq < \u03b1_liq* forces auxiliary chillers, plinth f_n1 breaches 5e-4 g_rms, or re-cooling \u2265 41.46 \u00b0C makes COP 0.62 thermodynamically impossible."
 }, tableHeaders: ["Data-Center Subsystem", "Conventional Steel + Evap Hall", "Aska Funi-Frame v0.1.0", "Physics Advantage", "Gate"], tableRows: [
 ["24 m Roof + Envelope", "2,400 mm truss + steel-pinned PCSP (R-2.5)", "1,480 mm vault (R-46) + CFRP wall (R-43.2)", "-920 mm plenum, +93 W/m\u00b2 sky cool", "PASS"],
@@ -100,7 +100,7 @@ if (pueFuni > 1.12) fails.push("PUE GATE (" + pueFuni.toFixed(3) + " > 1.120)");
 const TREC_MAX_C = 41.46;
 const copRev30 = (291.15 / (303.15 - 291.15)) * ((331.15 - 303.15) / 331.15);
 if (TaC >= TREC_MAX_C) fails.push("RECOOLING " + TaC + " \u00b0C \u2265 " + TREC_MAX_C + " \u00b0C SECOND-LAW LIMIT (COP 0.62 IMPOSSIBLE)");
-const badge = fails.length === 0 ? { cls: "badge-pill badge-verified", text: "14/14 GATES PASS \u00b7 PUE " + pueFuni.toFixed(3) + " \u00b7 WUE 0.0" }
+const badge = fails.length === 0 ? { cls: "badge-pill badge-verified", text: "MODEL CHECKS PASS \u00b7 PUE " + pueFuni.toFixed(3) + " \u00b7 WUE 0.0" }
 : { cls: "badge-pill badge-accent", text: "FAIL-CLOSED \u00b7 " + fails[0] };
 const specText = [ "# ASKA PHYSICAL: FUNI-FRAME v0.1.1 WHOLE-HALL & 3-TIER TES SPEC", "repo = \"https://github.com/aska-physical/funi-frame\"",
 "gate_status = \"" + (fails.length === 0 ? "PASS" : "FAIL_CLOSED") + "\"", "", "[shell_and_seismic]", "hall_it_capacity_MW = " + Pit.toFixed(1),
@@ -118,7 +118,7 @@ const specText = [ "# ASKA PHYSICAL: FUNI-FRAME v0.1.1 WHOLE-HALL & 3-TIER TES S
 "unlocked_IT_load_MW = " + itLowMw.toFixed(2) + "\u2013" + itHighMw.toFixed(2) + " # freed/PUE .. freed/(1+1/COP_loop)",
 "unlocked_revenue_M_usd_per_yr = " + revLowM.toFixed(2) + "\u2013" + revHighM.toFixed(2) + " # $25\u2013$50M per MW-yr of IT load",
 "recooling_limit_C = 41.46 # second-law max for COP 0.62 @ 58 \u00b0C drive, 18 \u00b0C water; design 30 \u00b0C (unsourced proposal), reversible COP " + copRev30.toFixed(3) + " @ 30 \u00b0C; entered " + TaC + " \u00b0C" ].join("\n");
-return { outputs: [
+return { explorerValue: pueFuni.toFixed(3) + "×", outputs: [
 { label: "Facility PUE & Water Saved", value: "PUE " + pueFuni.toFixed(3) + " \u00b7 0.0 L/kWh", sub: "Saves " + waterSavedML.toFixed(1) + "M L/yr vs PUE " + pueConv.toFixed(2) },
 { label: "Freed Utility \u2192 IT Power & Rev.", value: "+" + freedMw.toFixed(2) + " MW \u2192 " + itLowMw.toFixed(2) + "\u2013" + itHighMw.toFixed(2) + " MW IT", sub: "$" + revLowM.toFixed(2) + "\u2013$" + revHighM.toFixed(2) + "M/yr @ $25\u2013$50M/MW-yr IT \u00b7 " + (selfCools ? "100% sorption self-cooled (COP " + copAds.toFixed(2) + ")" : "Aux chiller needed (" + QairUnmet.toFixed(2) + " MW unmet)") },
 { label: "Re-cooling Limit & COP Headroom", value: TaC + " \u00b0C vs 41.46 \u00b0C max", sub: "Reversible COP at 30 \u00b0C design = " + copRev30.toFixed(3) + "; claimed COP 0.62 is " + (copRev30 > 0 ? (0.62 / copRev30 * 100).toFixed(0) : "0") + "% of reversible" },

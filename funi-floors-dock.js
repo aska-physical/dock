@@ -2,8 +2,8 @@
 (function () { if (typeof CORE_PROJECTS === "undefined" || typeof state === "undefined") return;
 const FUNI_FLOORS_PROJECT = { slug: "funi-floors", shortName: "Funi-Floors",
 title: "SIP Self-Prestressing Funicular Floor Cassettes & 313 psf Collars", sector: "Structural", station: "05 \u00b7 Precast & Floor Bay",
-coords: { x: 0.56, y: 0.28 }, rung: 3, statusNote: "v0.1.0 \u00b7 10/10 controls & 3 SymPy theorems \u00b7 -O-safe require() \u00b7 exact-Q checkerboard/end-interlock study",
-caveat: "Full-scale 27 m\u00b2 ASTM E119 loaded furnace & 2M-cycle fatigue open in Issues #1\u2013#6 \u00b7 study audits #1/#3 in exact Q; anchor pull-out tests still settle sleeve/wedge",
+coords: { x: 0.56, y: 0.28 }, rung: 2, statusNote: "v0.1.0 \u00b7 Calculation model for uniform loads \u00b7 -O-safe require() \u00b7 exact-Q checkerboard/end-interlock study",
+caveat: "The separate study of uneven rack loading exceeds the collar limit (107.48%). This calculator covers uniform loads. Full-scale 27 m\u00b2 ASTM E119 loaded furnace & 2M-cycle fatigue open in Issues #1\u2013#6 \u00b7 study audits #1/#3 in exact Q; anchor pull-out tests still settle sleeve/wedge",
 externalRepoUrl: "https://github.com/aska-physical/funi-floors", visualType: "funi-floors",
 sliderLabel: "Fe-SMA Joule Prestress & 313 psf AI Rack Load Stage", sliderMin: 0, sliderMax: 100, sliderDefault: 78, sliderUnit: "% stage", presets: [
 { label: "Demold + Cold Tie (15%)", val: 15 }, { label: "175 \u00b0C Joule Camber (55%)", val: 55 },
@@ -42,13 +42,13 @@ inputs: [ { key: "spanM", label: "Bay Span L (m)", min: 6.0, max: 12.0, step: 0.
 { key: "jouleTempC", label: "Fe-SMA Joule Temp T_act (\u00b0C)", min: 20, max: 210, step: 5, default: 175, unit: "\u00b0C" } ] },
 specFilename: "funi-floors-cassette-spec.toml", verification: {
 propose: "Parametric cassette geometry (L, f, h = 380 mm), hybrid T1100G CFRP + Fe-Mn-Si tie schedule, and 200 mm octagonal MEP penetrations.",
-verify: "Deterministic verify.py checks 3 SymPy identities + 10/10 must-fail gates (crown stress, MEP web shear, DG11 vibration, ACI 318 punching, 120-min ISO 834 fire, Cole EIS) with -O-safe require() guards and R5 regression tests (PR #9). Add-only exact-Q study (PR #8) certifies: checkerboard half-span arch bending M(L/4) = 3645/64 kN\u00b7m with 405/8 kN shear-key demand and 51.33 mm thrust eccentricity inside the 380 mm kern; 0 floppy modes with 45\u00b0 octagonal web bracing vs 4 unbraced; carbon end-interlock at 714.2 kN/rib, ligament 714.2 \u2264 720 kN PASS, uniform 4-pin 280.58 > 260 kN FAIL, graded 4-pin 249.97 \u2264 260 kN PASS.",
+verify: "The repository records six symbolic identities and 13 checks that reject bad inputs. The browser models uniform loading. The separate study in PR #8 reports checkerboard half-span arch bending M(L/4) = 3645/64 kN\u00b7m with 405/8 kN shear-key demand and 51.33 mm thrust eccentricity inside the 380 mm kern; 0 floppy modes with 45\u00b0 octagonal web bracing vs 4 unbraced; carbon end-interlock at 714.2 kN/rib, ligament 714.2 \u2264 720 kN PASS, uniform 4-pin 280.58 > 260 kN FAIL, graded 4-pin 249.97 \u2264 260 kN PASS.",
 sign: "Emits results/certificate.json + TOML shop traveler; blocks berth if passive tie cracks crown, DG11 < 8.0 Hz, or collar utilization > 1.00." },
 tableHeaders: ["Floor System (9 m \u00d7 9 m, 313 psf)", "Total Depth + MEP", "Dead Mass", "DG11 Vibration", "Gate Result"], tableRows: [
 ["310 mm PT Flat Slab + Drop Caps", "590\u2013660 mm", "744 kg/m\u00b2", "Pass (heavy mass)", "Baseline (120.6 kg CO2e/m\u00b2)"],
 ["Passive GFRP-Tied Thin Vault", "380 mm flush", "188 kg/m\u00b2", "3.26 Hz / 2.42% g", "FAIL (188.8 MPa crown crack)"],
 ["Uncollared Funicular Slab", "380 mm flush", "195 kg/m\u00b2", "8.62 Hz / 0.31% g", "FAIL (Punching Vu > 1,150 kN)"],
-["Aska Funi-Floors SIP + Fe-SMA", "380 mm flush", "195.1 kg/m\u00b2", "8.62 Hz / 0.31% g", "PASS (10/10 gates, -67.8% CO2e)"] ],
+["Aska Funi-Floors SIP + Fe-SMA", "380 mm flush", "195.1 kg/m\u00b2", "8.62 Hz / 0.31% g", "PASS for concentric loading only"] ],
 untested: "Full-scale 9 m \u00d7 3 m ASTM E119 two-hour loaded furnace test, 2,000,000-cycle server harmonic fatigue on octagonal CFRP collars, and diaphragm shear-key cyclic rig."
 };
 function evalFuniFloors(p) {
@@ -106,7 +106,7 @@ if (fnHz < 8.0 || apPct > 0.50) fails.push("DG11 VIB (" + fnHz.toFixed(2) + " Hz
 if (Vu > phiVn) fails.push("COLLAR PUNCHING (" + Math.round(Vu) + " > " + Math.round(phiVn) + " kN)");
 if (VqUls > phiVoct) fails.push("MEP WEB SHEAR (" + VqUls.toFixed(0) + " > " + phiVoct.toFixed(0) + " kN)");
 const badge = fails.length === 0
-? { cls: "badge-pill badge-verified", text: "10/10 GATES PASS \u00b7 " + Math.round(qL * 20.885) + " PSF BERTH-READY" }
+? { cls: "badge-pill badge-verified", text: "UNIFORM LOAD CHECKS PASS \u00b7 " + Math.round(qL * 20.885) + " PSF MODEL INPUT" }
 : { cls: "badge-pill badge-accent", text: "FAIL-CLOSED \u00b7 " + fails[0] };
 const specText = [ "# ASKA PHYSICAL: FUNI-FLOORS v0.1.0 SHOP & SITE SPEC PACKET", "repo = \"https://github.com/aska-physical/funi-floors\"",
 "gate_status = \"" + (fails.length === 0 ? "PASS" : "FAIL_CLOSED") + "\"", "", "[geometry]", "cassette_plan_m = [" + L.toFixed(2) + ", 3.00]",
@@ -118,7 +118,7 @@ const specText = [ "# ASKA PHYSICAL: FUNI-FLOORS v0.1.0 SHOP & SITE SPEC PACKET"
 "[vibration_and_collar]", "dg11_frequency_Hz = " + fnHz.toFixed(3) + " # limit >= 8.00 Hz",
 "dg11_peak_accel_pct_g = " + apPct.toFixed(3) + " # limit <= 0.50% g", "collar_punching_Vu_kN = " + Vu.toFixed(1),
 "collar_punching_phiVn_kN = " + phiVn.toFixed(1), "embodied_carbon_kgCO2e_m2 = " + ecKg.toFixed(2) ].join("\n");
-return { outputs: [
+return { explorerValue: Hserv.toFixed(0) + " kN", outputs: [
 { label: "Arch Thrust & Crown Stress", value: Hserv.toFixed(0) + " kN \u00b7 " + fcCrown.toFixed(1) + " MPa", sub: "\u03c3_rec = " + sigRec.toFixed(0) + " MPa (" + jouleKwh.toFixed(1) + " kWh Joule)" },
 { label: "AISC DG11 2-Way Vibration", value: fnHz.toFixed(2) + " Hz \u00b7 " + apPct.toFixed(2) + "% g", sub: "Target >= 8.0 Hz & <= 0.50% g" },
 { label: "ACI 318 Flush Collar Util.", value: ((Vu / phiVn) * 100).toFixed(1) + "% (" + Math.round(Vu) + "/" + Math.round(phiVn) + " kN)", sub: "d_eff = " + dEff.toFixed(0) + " mm, f_pc = 3.8 MPa" },
