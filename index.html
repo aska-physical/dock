@@ -1779,13 +1779,23 @@
 
     async function syncAskaPhysicalOrg() {
       try {
-        const res = await fetch("https://api.github.com/orgs/aska-physical/repos?per_page=50&sort=updated", {
-          headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const repos = await res.json();
+        const repos = [];
+        const perPage = 100;
+        for (let page = 1; page <= 10; page++) {
+          const res = await fetch(`https://api.github.com/orgs/aska-physical/repos?per_page=${perPage}&sort=updated&page=${page}`, {
+            headers: { "Accept": "application/vnd.github+json" }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const batch = await res.json();
+          if (!Array.isArray(batch) || batch.length === 0) break;
+          repos.push(...batch);
+          if (batch.length < perPage) break;
+        }
         const ignore = new Set(["dock", "the-dock", "aska-physical.github.io", ".github"]);
-        const live = (Array.isArray(repos) ? repos : []).filter(r => r && r.name && !ignore.has(r.name.toLowerCase()));
+        const visible = repos.filter(r => r && r.name && !r.archived && !ignore.has(r.name.toLowerCase()));
+        const isCertSuite = r => /-certs$/i.test(r.name);
+        const certSuites = visible.filter(isCertSuite);
+        const live = visible.filter(r => !isCertSuite(r));
         const existing = new Set(state.projects.map(p => p.slug.toLowerCase()));
         let added = 0;
         live.forEach(repo => {
@@ -1796,9 +1806,9 @@
           existing.add(repo.name.toLowerCase());
           added++;
         });
-        state.sync = { status: "ok", repoCount: live.length, fallbackCount: added };
+        state.sync = { status: "ok", repoCount: live.length, fallbackCount: added, certSuiteCount: certSuites.length };
       } catch (_) {
-        state.sync = { status: "offline", repoCount: 0, fallbackCount: 0 };
+        state.sync = { status: "offline", repoCount: 0, fallbackCount: 0, certSuiteCount: 0 };
       }
       afterSync();
     }
@@ -1824,6 +1834,7 @@
       if (state.sync.status === "ok") {
         text = `In sync with GitHub · ${state.sync.repoCount} ${state.sync.repoCount === 1 ? "repository" : "repositories"}`;
         if (state.sync.fallbackCount) text += `, ${state.sync.fallbackCount} not written up yet`;
+        if (state.sync.certSuiteCount) text += ` · ${state.sync.certSuiteCount} cert ${state.sync.certSuiteCount === 1 ? "suite" : "suites"} on GitHub`;
       } else if (state.sync.status === "offline") {
         text = `GitHub sync unavailable · showing ${n} project pages`;
       }
