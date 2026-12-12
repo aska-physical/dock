@@ -1,10 +1,10 @@
-/* aska-physical/dock — OptiFab (#/optifab) Campus Model, Plant Gate & 64-Byte Frame Sizer (v0.3.2; pins funi-frame v0.1.1; standalone mirror optifab.askaconsult.com) */
+/* aska-physical/dock — OptiFab (#/optifab) Campus Model, Plant Gate & 64-Byte Frame Sizer (v0.3.3; pins funi-frame v0.1.1; standalone mirror optifab.askaconsult.com) */
 (function () { if (typeof CORE_PROJECTS === "undefined" || typeof state === "undefined") return;
 const OPTIFAB_PROJECT = { slug: "optifab", shortName: "OptiFab",
 title: "Modelling the Ideal Datacenter: One Checked Campus Stack",
 sector: "Data Centers",
 station: "07 · Whole-Campus Model & Gate", coords: { x: 0.88, y: 0.30 }, rung: 2,
-statusNote: "v0.3.2 · claimed · 19 findings · 29/29 controls · 16 Lean theorems · pins funi-frame v0.1.1",
+statusNote: "v0.3.3 · claimed · 19 findings · 29/29 controls · 16 Lean theorems · pins funi-frame v0.1.1",
 caveat: "No person has reviewed it; nothing is measured, model only · standalone mirror at optifab.askaconsult.com",
 externalRepoUrl: "https://github.com/aska-physical/optifab", visualType: "optifab",
 sliderLabel: "IT Load as % of 10 MW Nameplate", sliderMin: 0, sliderMax: 100, sliderDefault: 100, sliderUnit: "% of nameplate",
@@ -39,7 +39,7 @@ steps: [
 { phase: "04 · File the Frame & Handoff", detail: "Pack the 12 margins, budget, load, recooling temperature, and time into the 64-byte frame; flag recooling_not_measured if the slot is empty.", hold: "frame round-trips" }
 ] },
 calcConfig: { title: "Campus Contract Sizer: Load Floor, Recooling Limit & Thermal Budget",
-subtitle: "Live solver from optifab/verify.py (v0.3.2): test the 0.564 MW load floor, the 41.46 °C second-law recooling limit, the 2,500 kWh_th PCM budget (14.69 min at full load), and the 2.85–2.96 MW of unlocked IT load that now matches funi-frame v0.1.1.",
+subtitle: "Live solver from optifab/verify.py (v0.3.3): test the 0.564 MW load floor, the 41.46 °C second-law recooling limit, the 2,500 kWh_th PCM budget (14.69 min at full load), and the 2.85–2.96 MW of unlocked IT load that now matches funi-frame v0.1.1.",
 inputs: [ { key: "itMw", label: "IT Hall Compute Load P_IT (MW)", min: 1.0, max: 10.0, step: 0.5, default: 10.0, unit: "MW" },
 { key: "liqPct", label: "Direct-to-Chip Capture α_liq (%)", min: 62, max: 95, step: 1, default: 85, unit: "%" },
 { key: "recoolC", label: "Recooling Temperature T_a (°C)", min: 25, max: 45, step: 1, default: 30, unit: "°C" },
@@ -47,7 +47,7 @@ inputs: [ { key: "itMw", label: "IT Hall Compute Load P_IT (MW)", min: 1.0, max:
 specFilename: "optifab-plant-gate.toml",
 verification: {
 propose: "One physical structure holding four organisations' work, aska-physical's building, thermal plant, and sensors; Foundation-0's mathematics; Moissanite-Labs' Weft gate; Proven-Commons' bar for verified software, mapped as 41 repositories and 43 links, now cited to 130 lines at pinned commits that hold against fresh clones (v0.3.2). Add-only exact-Q study (PR #15) certifies the outage-defect catches, the K-stage thermal-buffer surge contraction (2048/429 ≈ 4.77×), and the passive multi-sink manifold closure.",
-verify: "verify.py (v0.3.2) recomputes all 19 findings from pinned certificates and runs 29 must-fail controls, including the v0.3.1 corrected outage margin (961,695 ppm, tightest at the start) and the upstream-agreement checks (PR #19); NaN-swallowing closed and atomic dir_fd Zone-B certificate I/O (PR #16), -O-safe. The exact gate passes Weft's 15 vectors and agrees with Weft's own function on 100,000 generated cases; the Lean comparator accepts 16 theorems under 6 kernels and replays every ledger decision with 0 mismatches.",
+verify: "verify.py (v0.3.3) recomputes all 19 findings from pinned certificates and runs 29 must-fail controls, including the v0.3.1 corrected outage margin (961,695 ppm, tightest at the start) and the upstream-agreement checks (PR #19); NaN-swallowing closed and atomic dir_fd Zone-B certificate I/O (PR #16), -O-safe. The exact gate passes Weft's 15 vectors and agrees with Weft's own function on 100,000 generated cases; the Lean comparator accepts 16 theorems under 6 kernels and replays every ledger decision with 0 mismatches.",
 sign: "Claimed, not signed. AI agents wrote v0.3.x and no person has reviewed it; under the Foundation-0 rule a person signs, nothing here counts until a named person has reviewed it. The subpage is mirrored standalone at optifab.askaconsult.com (PR #12)."
 },
 tableHeaders: ["Contract Term", "Workload Must", "Plant Offers", "Gate"],
@@ -94,7 +94,7 @@ else if (!selfCools) fails.push("BELOW LOAD FLOOR (" + Pit.toFixed(1) + " MW < "
 if (TaC >= taMaxC) fails.push("RECOOLING " + TaC + " °C ≥ " + taMaxC.toFixed(1) + " °C SECOND-LAW LIMIT");
 const badge = fails.length === 0 ? { cls: "badge-pill badge-verified", text: "✓ PLANT GATE HOLDS · PUE 1.074 · R* 0.1989" }
 : { cls: "badge-pill badge-accent", text: "FAIL-CLOSED · " + fails[0] };
-const specText = [ "# ASKA PHYSICAL: OPTIFAB v0.3.2 CAMPUS CONTRACT & PLANT GATE SPEC (pins funi-frame v0.1.1 @ 17d05bb)", "repo = \"https://github.com/aska-physical/optifab\"",
+const specText = [ "# ASKA PHYSICAL: OPTIFAB v0.3.3 CAMPUS CONTRACT & PLANT GATE SPEC (pins funi-frame v0.1.1 @ 17d05bb)", "repo = \"https://github.com/aska-physical/optifab\"",
 "gate_status = \"" + (fails.length === 0 ? "PASS" : "FAIL_CLOSED") + "\" # claimed, unreviewed: no person has signed · standalone mirror: optifab.askaconsult.com",
 "", "[campus]", "hall_it_capacity_MW = " + Pit.toFixed(1) + " # reference campus: 10 MW on a 2,500 m2 plan, two storeys",
 "liquid_capture_fraction = " + aLiq.toFixed(2) + " # critical threshold = " + alphaCrit.toFixed(4),
