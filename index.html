@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Dock · ASKA Physical · Industrial R&amp;D you can check</title>
-  <meta name="description" content="ASKA Physical's open R&amp;D for construction, steel fabrication and data centers. Every project shows what it saves, how far it has been tested, and what has not been tested yet." />
-  <meta name="theme-color" content="#0A0C0F" />
+  <title>The Dock · ASKA Physical · Interactive engineering projects</title>
+  <meta name="description" content="Explore ASKA Physical’s engineering and physics research. Take apart a data centre, try a model and see what each project has tested." />
+  <meta name="theme-color" content="#141716" />
   <!-- Link previews: Open Graph + X cards -->
-  <meta property="og:title" content="The Dock · ASKA Physical: industrial R&amp;D you can check" />
-  <meta property="og:description" content="Every project shows what it saves, how far it has been tested, and what has not been tested yet. Run each one on your own numbers." />
+  <meta property="og:title" content="The Dock · ASKA Physical: Interactive engineering projects" />
+  <meta property="og:description" content="Explore ASKA Physical’s engineering and physics research. Take apart a data centre, try a model and see what each project has tested." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dock.askaconsult.com/" />
   <meta property="og:site_name" content="The Dock · ASKA Physical" />
   <meta property="og:image" content="https://dock.askaconsult.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Blueprint drawings of a bolted steel beam connection and an eight-spoke node, beside the title The Dock, ASKA Physical R&amp;D hub" />
+  <meta property="og:image:alt" content="The Dock by ASKA Physical. A cutaway data centre with its roof lifted and steel beams highlighted in copper." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The Dock · ASKA Physical: industrial R&amp;D you can check" />
-  <meta name="twitter:description" content="Every project shows what it saves, how far it has been tested, and what has not been tested yet." />
+  <meta name="twitter:title" content="The Dock · ASKA Physical: Interactive engineering projects" />
+  <meta name="twitter:description" content="Explore ASKA Physical’s engineering and physics research. Take apart a data centre, try a model and see what each project has tested." />
   <meta name="twitter:image" content="https://dock.askaconsult.com/og-image.png" />
-  <meta name="twitter:image:alt" content="Blueprint drawings of a bolted steel beam connection and an eight-spoke node, beside the title The Dock, ASKA Physical R&amp;D hub" />
+  <meta name="twitter:image:alt" content="The Dock by ASKA Physical. A cutaway data centre with its roof lifted and steel beams highlighted in copper." />
 
   <!-- Apply the saved (or system) theme before first paint, so there is no flash. -->
   <script>
@@ -35,10 +35,9 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <style>
     /* ======================================================================
        DESIGN TOKENS
@@ -46,12 +45,8 @@
        --blueprint, --verified and --grid-line from <html> to paint their
        diagrams. Keep those names.
 
-       Look: structural drawing sheet + instrument panel.
-       - Heavy, wide capitals for headings; monospace for labels and numbers.
-       - Square edges, hairlines, strong rules; no soft shadows.
-       - One signal colour (safety orange). Black type on orange.
-       - Header, hero, project title band, results display, spec file and
-         footer are always dark (.ink), whatever the theme.
+       dock.css supplies the visual theme, explorer and responsive layouts.
+       The header, drawing and calculation panels use the dark .ink palette.
        ====================================================================== */
     :root, [data-theme="light"] {
       color-scheme: light;
@@ -275,24 +270,13 @@
     .icon-btn:hover { border-color: var(--fg); }
     .icon-btn svg { width: 18px; height: 18px; }
 
-    .chip {
-      flex: none; display: inline-flex; align-items: center; gap: 8px;
-      height: 34px; padding: 0 12px; border-radius: var(--r);
-      border: 1px solid var(--border); background: var(--bg-elevated);
-      font-size: 13.5px; font-weight: 600; color: var(--fg-muted); white-space: nowrap;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .chip:hover { border-color: var(--fg); color: var(--fg); }
-    .chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-    .chip[aria-pressed="true"]::before { content: ""; width: 6px; height: 6px; background: var(--accent); }
-
     .tag {
       display: inline-flex; align-items: center; min-height: 26px; padding: 3px 9px;
       border: 1px solid var(--border-strong); background: transparent;
       font: 600 11.5px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted);
     }
 
-    /* ---------- proof meter: 5 status lights, more lit = more proven ---------- */
+    /* Evidence levels */
     .tone-r5 { --tone: var(--tone-5); }
     .tone-r4 { --tone: var(--tone-4); }
     .tone-r3 { --tone: var(--tone-3); }
@@ -315,7 +299,7 @@
     .proof-lg .meter { gap: 3px; }
     .proof-lg .meter i { width: 14px; height: 24px; }
 
-    /* ---------- range sliders: a fader with an orange index line ---------- */
+    /* Range sliders */
     .range {
       -webkit-appearance: none; appearance: none; width: 100%; height: 30px;
       background: transparent; cursor: pointer; margin: 0; --pct: 50%;
@@ -365,7 +349,7 @@
 
     /* ---------- header (always dark) ---------- */
     .site-header { position: sticky; top: 0; z-index: 60; background: var(--bg); border-bottom: 1px solid var(--border); }
-    .site-header::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); z-index: 1; }
+
     @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) and (background: color-mix(in srgb, red 50%, transparent)) {
       .site-header {
         background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -378,10 +362,6 @@
     .brand-mark { width: 32px; height: 32px; flex: none; }
     .brand-text { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
     .brand-name { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 14px; letter-spacing: 0.03em; text-transform: uppercase; }
-    .brand-sub {
-      font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted);
-      padding-left: 12px; border-left: 1px solid var(--border-strong);
-    }
     .nav-link {
       height: 40px; padding: 0 12px; border-radius: var(--r); border: 0; background: transparent;
       display: inline-flex; align-items: center; gap: 6px;
@@ -419,7 +399,6 @@
       .nav-link { padding: 0 6px; }
       .site-header .icon-btn { width: 34px; height: 34px; }
     }
-    @media (max-width: 340px) { #projectsMenuBtn svg { display: none; } }
 
     /* projects menu */
     .menu-panel {
@@ -445,43 +424,7 @@
     .menu-item-title { grid-column: 1 / -1; font-size: 13px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .menu-item .meter i { width: 5px; height: 10px; }
 
-    /* ---------- index: hero (always dark) ---------- */
-    .hero { padding: 64px 0 0; overflow: hidden; border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr); gap: 64px; align-items: start; }
-    .hero h1 { font-size: clamp(2.3rem, 4.6vw, 4.3rem); font-weight: 900; margin-top: 24px; }
-    .hero h1 .hl { color: var(--accent); }
-    .hero-lede { font-size: clamp(1.05rem, 1.35vw, 1.18rem); color: var(--fg-muted); margin-top: 28px; max-width: 56ch; line-height: 1.6; }
-    .hero-points { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border-strong); }
-    .hero-points li { padding: 14px 18px 0 0; font-weight: 600; font-size: 14.5px; line-height: 1.45; }
-    .hero-points li + li { padding-left: 18px; border-left: 1px solid var(--border); }
-    .pt-n { display: block; color: var(--accent-ink); margin-bottom: 6px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-    .route-notice {
-      margin-top: 24px; padding: 12px 16px; border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--caution); background: var(--bg-elevated); font-size: 14.5px; max-width: 64ch;
-    }
-    .hero-elev { height: clamp(110px, 12vw, 180px); margin-top: 48px; }
-    .hero-elev svg { width: 100%; height: 100%; }
-    .hero-elev text { font: 600 12px var(--font-mono); fill: var(--fg-faint); text-anchor: middle; }
-    .hero-elev .e-line { fill: none; stroke: var(--border-strong); stroke-width: 1; }
-    .hero-elev .e-dash { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 7; opacity: 0.8; }
-    .hero-elev .e-faint { fill: none; stroke: var(--border); stroke-width: 1; }
-    .hero-elev .e-col { fill: var(--border-strong); }
-    .hero-elev .e-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
-    .hero-elev .e-node { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
-    .hero-elev .e-tick { stroke: var(--fg-muted); stroke-width: 1.5; }
-    @media (max-width: 1040px) {
-      .hero { padding-top: 52px; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-      .hero-elev { margin-top: 48px; }
-    }
-    @media (max-width: 640px) {
-      .hero-points { grid-template-columns: 1fr; }
-      .hero-points li, .hero-points li + li { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--border); display: flex; gap: 14px; align-items: baseline; }
-      .pt-n { margin: 0; }
-    }
-
-    /* hero instrument: portfolio readout */
+    /* Panels and evidence counts */
     .panel { background: var(--bg-elevated); border: 1px solid var(--border-strong); padding: 24px; }
     .panel-title { font-size: 1.15rem; font-stretch: 112%; }
     .instrument { padding: 0; }
@@ -516,7 +459,7 @@
     @media (max-width: 640px) { .section { padding-top: 64px; } #proofSection { padding-bottom: 72px; } .section-head h2, .sec-head h2 { margin-top: 22px; } }
     @media (max-width: 480px) {
       .section-head h2, .sec-head h2 { font-size: clamp(1.35rem, 6.6vw, 1.85rem); font-stretch: 115%; hyphens: auto; }
-      .hero h1 { font-size: 9.3vw; }
+
     }
 
     /* workflow map: a production line from raw material to a running building */
@@ -587,12 +530,8 @@
       .insp-actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     }
 
-    /* filters: a control strip */
+    /* filters */
     .filters { display: grid; gap: 12px; margin-bottom: 16px; padding: 16px 18px; background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .filter-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .filter-label { flex: none; width: 92px; color: var(--fg-faint); }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-    .filter-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
     .result-count { color: var(--fg-muted); }
     .result-count b { color: var(--fg); font-weight: 700; }
     .filter-tools { display: flex; align-items: center; gap: 16px; }
@@ -606,36 +545,6 @@
       background-position: calc(100% - 16px) 15px, calc(100% - 11px) 15px;
       background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
     }
-    @media (max-width: 720px) {
-      .filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
-      .filter-label { width: auto; }
-      .filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px; }
-      .filter-chips::-webkit-scrollbar { display: none; }
-    }
-
-    /* project register: one row per project, like a schedule on a drawing */
-    .register { display: grid; }
-    .proj { position: relative; background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .proj + .proj { border-top: 0; }
-    .proj::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: transparent; transition: background 0.15s; z-index: 1; }
-    .proj:hover::before, .proj:focus-within::before { background: var(--accent); }
-    .proj-main {
-      display: grid; grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1.3fr) 200px;
-      grid-template-areas: "idx text stats side"; gap: 32px; padding: 26px 28px 26px 22px; align-items: start;
-    }
-    .proj-idx { grid-area: idx; font: 900 1.7rem/1 var(--font-display); font-stretch: 125%; color: var(--border-strong); letter-spacing: -0.02em; padding-top: 2px; }
-    .proj-text { grid-area: text; min-width: 0; }
-    .proj-main > .stats, .proj-main > .fine { grid-area: stats; }
-    .proj-side { grid-area: side; }
-    .proj-eyebrow { color: var(--fg-faint); }
-    .proj h3 { font-size: 1.7rem; font-stretch: 115%; margin-top: 10px; }
-    .proj h3 a { text-decoration: none; }
-    .proj h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 5px; }
-    .proj-title { font-size: 14px; color: var(--fg-muted); margin-top: 6px; line-height: 1.4; }
-    .proj-summary {
-      margin-top: 12px; font-size: 15px; line-height: 1.6;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
     .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .stat { border-left: 1px solid var(--border-strong); padding-left: 14px; min-width: 0; position: relative; }
     .stat::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 22px; background: var(--accent); }
@@ -646,27 +555,9 @@
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
     .stat-cite { font: 500 11.5px/1.4 var(--font-mono); color: var(--fg-faint); margin-top: 6px; overflow-wrap: anywhere; }
-    .proj-side { display: flex; flex-direction: column; gap: 18px; }
-    .mini-label { color: var(--fg-faint); margin-bottom: 10px; }
-    .proj-actions { display: flex; flex-direction: column; gap: 8px; }
-    .proj-model { border-top: 1px solid var(--border); padding: 22px 28px 26px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; background: var(--bg); }
-    .card-canvas { width: 100%; height: 260px; }
-    .model-howto { font-size: 13.5px; line-height: 1.55; color: var(--fg-muted); margin-bottom: 16px; }
-    .model-open { display: inline-block; margin-top: 18px; font-size: 14px; }
     .empty {
       padding: 40px 24px; text-align: center; border: 1px dashed var(--border-strong);
       color: var(--fg-muted); background: var(--bg-elevated);
-    }
-    @media (max-width: 1080px) {
-      .proj-main { grid-template-columns: 52px minmax(0, 1fr) 200px; grid-template-areas: "idx text side" "idx stats side"; gap: 24px 28px; }
-    }
-    @media (max-width: 680px) {
-      .proj-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "idx" "text" "stats" "side"; gap: 18px; padding: 20px 20px 22px; }
-      .proj-idx { font-size: 1.15rem; margin-bottom: -10px; }
-      .proj-actions { flex-direction: row; }
-      .proj-actions .btn { flex: 1; padding: 0 10px; }
-      .proj-model { grid-template-columns: 1fr; padding: 16px 20px 20px; }
-      .card-canvas { height: 220px; }
     }
     @media (max-width: 420px) { .stats { grid-template-columns: 1fr; gap: 16px; } }
 
@@ -721,31 +612,8 @@
     .page-head h1 { font-size: clamp(2rem, 6vw, 5.2rem); font-weight: 900; margin-top: 30px; overflow-wrap: break-word; hyphens: manual; }
     .page-subtitle { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 500; color: var(--fg-muted); margin-top: 16px; max-width: 58ch; line-height: 1.4; }
     .page-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.65; margin-top: 24px; max-width: 66ch; }
-    .page-alt { margin-top: 18px; max-width: 66ch; border: 1px solid var(--border-strong); background: var(--bg-elevated); }
-    .page-alt summary {
-      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 16px; font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg);
-    }
-    .page-alt summary::-webkit-details-marker { display: none; }
-    .page-alt summary::after { content: "+"; font: 600 18px/1 var(--font-mono); color: var(--accent); }
-    .page-alt[open] summary::after { content: "\2212"; }
-    .page-alt p { padding: 0 16px 14px; font-size: 14px; line-height: 1.6; color: var(--fg-muted); }
     .page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    /* title block, as in the corner of an engineering drawing */
-    .title-block { margin: 0; background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .title-block > div { display: grid; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--border); }
-    .title-block > div:first-child { border-top: 0; padding: 18px 18px 18px; }
-    .tb-k { color: var(--fg-faint); }
-    .title-block dd { margin: 0; font-weight: 600; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
-    .tb-desc { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 400; line-height: 1.5; color: var(--fg-muted); }
-    .tb-note { font: 500 12.5px/1.5 var(--font-mono) !important; color: var(--fg-muted); }
-    .title-block dd a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
-    .tb-row2 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; padding: 0 !important; }
-    .tb-row2 > div { display: grid; gap: 8px; padding: 14px 18px; min-width: 0; }
-    .tb-row2 > div + div { border-left: 1px solid var(--border); }
-    @media (max-width: 1040px) { .page-head-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .title-block { max-width: 560px; } }
-    @media (max-width: 480px) { .page-head h1 { font-size: clamp(1.6rem, 8.2vw, 2.1rem); font-stretch: 112%; } }
-
+    /* Project section navigation */
     .subnav { position: sticky; top: var(--header-h); z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border-strong); }
     @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) and (background: color-mix(in srgb, red 50%, transparent)) {
       .subnav {
@@ -958,11 +826,12 @@
 
     @media print {
       .site-header, .subnav, .page-actions, .proj-actions, .presets, .spec-actions, .filters,
-      .insp-actions, .skip-link, .hero-elev, .footer-mark, [data-action="calc-reset"] { display: none !important; }
+      .insp-actions, .skip-link, .drawing-tools, .pins, .pointers, .footer-mark, [data-action="calc-reset"] { display: none !important; }
       body, .site-footer, .ink { background: #fff; color: #000; }
       .page-sec, .proj, .kpi-card, .risk-card { break-inside: avoid; }
     }
   </style>
+  <link rel="stylesheet" href="dock.css">
 </head>
 <body>
   <a class="skip-link" href="#mainContent" onclick="event.preventDefault(); document.getElementById('mainContent').focus(); document.getElementById('mainContent').scrollIntoView();">Skip to content</a>
@@ -973,21 +842,20 @@
   <header class="site-header ink">
     <div class="container header-inner">
       <a href="#/" class="brand" aria-label="ASKA Physical, The Dock: home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" fill="var(--accent)" />
-          <path d="M9.5 8v16M13 8h3a8 8 0 0 1 0 16h-3" fill="none" stroke="var(--on-accent)" stroke-width="3.4" />
-        </svg>
-        <span class="brand-text"><span class="brand-name">ASKA Physical</span><span class="brand-sub">The Dock</span></span>
+        <img class="brand-mark" src="mark.svg" width="36" height="36" alt="">
+        <span class="brand-text"><span class="brand-name">ASKA <span>Physical</span></span></span>
       </a>
-      <button id="projectsMenuBtn" type="button" class="nav-link" data-action="toggle-menu" aria-expanded="false" aria-controls="projectsMenu">
-        Projects
+      <button type="button" class="nav-link nav-explore" data-action="goto-index-section" data-target="explorer">Building</button>
+      <button type="button" class="nav-link nav-gallery" data-action="goto-index-section" data-target="projectsSection">Projects</button>
+      <button id="projectsMenuBtn" type="button" class="nav-link" aria-label="Project directory" data-action="toggle-menu" aria-expanded="false" aria-controls="projectsMenu">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
       </button>
-      <button type="button" class="nav-link nav-proof" data-action="goto-index-section" data-target="proofSection">How we rate proof</button>
+      <a href="#/research" class="nav-link nav-research" data-action="goto-index-section" data-target="projectsSection" data-kind="notes">Research notes</a>
+      <button type="button" class="nav-link nav-proof" data-action="goto-index-section" data-target="proofSection">Evidence</button>
 
       <div class="header-tools">
         <span class="view-label" id="viewLabel">View</span>
-        <div class="seg" role="group" aria-labelledby="viewLabel" title="How project summaries are written">
+        <div class="seg" role="group" aria-labelledby="viewLabel" title="Choose the level of detail">
           <button type="button" data-action="set-lens" data-value="builder" aria-pressed="true"><span class="long">Plain language</span><span class="short">Plain</span></button>
           <button type="button" data-action="set-lens" data-value="engineer" aria-pressed="false"><span class="long">Engineering</span><span class="short">Engineering</span></button>
         </div>
@@ -998,56 +866,63 @@
   </header>
 
   <div id="mainContent" tabindex="-1" style="outline: none;">
-  <noscript><div class="container"><div class="notice">The Dock needs JavaScript for its project pages, diagrams and calculators. The source for every project is on <a href="https://github.com/orgs/aska-physical/repositories">GitHub</a>.</div></div></noscript>
+  <noscript><style>.drawing,.study,#projectsSection,#proofSection,#introText,.header-tools,.nav-link{display:none}</style><div class="container"><div class="notice">The Dock needs JavaScript for its project pages, diagrams and calculators. The source for every project is on <a href="https://github.com/orgs/aska-physical/repositories">GitHub</a>.</div></div></noscript>
 
   <!-- ========================================================================
        ROUTE 1: OVERVIEW (#/)
        ======================================================================== -->
   <main id="dockIndexView">
 
-    <section class="hero ink gridded">
-      <div class="container hero-grid">
-        <div>
-          <div class="overline">ASKA Physical · Open industrial R&amp;D</div>
-          <h1 class="caps">Industrial R&amp;D you can <span class="hl">check for yourself.</span></h1>
-          <p class="hero-lede">
-            ASKA Physical develops parts, materials and methods for construction, steel fabrication and data centers, in the open.
-            Each project here states what it saves, how far it has been tested, and what has not been tested yet.
-            Run it on your own numbers before anyone cuts steel or pours concrete.
-          </p>
-          <ul class="hero-points">
-            <li><span class="pt-n" aria-hidden="true">01</span><span>The numbers that matter: cost, time, quality, carbon, fit</span></li>
-            <li><span class="pt-n" aria-hidden="true">02</span><span>An honest proof level, from concept to daily use</span></li>
-            <li><span class="pt-n" aria-hidden="true">03</span><span>What has not been tested, stated up front</span></li>
-          </ul>
-          <div class="hero-ctas">
-            <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="projectsSection">Browse the projects <span aria-hidden="true">→</span></button>
-            <button type="button" class="btn btn-secondary" data-action="scroll-to" data-target="proofSection">How we rate proof</button>
-          </div>
+    <section class="explorer ink" id="explorer" aria-labelledby="explorerTitle">
+      <div class="container lab">
+        <div class="intro">
+          <div class="eyeline">ASKA Physical Research</div>
+          <h1 id="explorerTitle">The Dock</h1>
+          <p id="introText">Pick a part of this data centre to explore ASKA Physical’s research. Change a value to see what the model predicts.</p>
           <div id="routeNotice" class="route-notice" hidden></div>
         </div>
-        <aside id="heroStats" class="panel instrument marks" aria-label="Portfolio at a glance"></aside>
-      </div>
-      <div class="hero-elev" aria-hidden="true">
-          <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" focusable="false">
-            <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path class="e-faint" d="M0 10L10 0"/></pattern></defs>
-            <line class="e-dash" x1="200" y1="30" x2="200" y2="196"/><circle class="e-line" cx="200" cy="18" r="11"/><text x="200" y="22">A</text><line class="e-dash" x1="500" y1="30" x2="500" y2="196"/><circle class="e-line" cx="500" cy="18" r="11"/><text x="500" y="22">B</text><line class="e-dash" x1="800" y1="30" x2="800" y2="196"/><circle class="e-line" cx="800" cy="18" r="11"/><text x="800" y="22">C</text><line class="e-dash" x1="1100" y1="30" x2="1100" y2="196"/><circle class="e-line" cx="1100" cy="18" r="11"/><text x="1100" y="22">D</text><line class="e-dash" x1="1400" y1="30" x2="1400" y2="196"/><circle class="e-line" cx="1400" cy="18" r="11"/><text x="1400" y="22">E</text><line class="e-line" x1="0" y1="172" x2="1600" y2="172"/><rect x="0" y="172" width="1600" height="10" fill="url(#hatch)"/><rect class="e-col" x="196" y="124" width="8" height="48"/><rect class="e-col" x="496" y="124" width="8" height="48"/><rect class="e-col" x="796" y="124" width="8" height="48"/><rect class="e-col" x="1096" y="124" width="8" height="48"/><rect class="e-col" x="1396" y="124" width="8" height="48"/><path class="e-line" d="M200 104H1400M200 124H1400M200 104L230 124M230 124L260 104M260 104L290 124M290 124L320 104M320 104L350 124M350 124L380 104M380 104L410 124M410 124L440 104M440 104L470 124M470 124L500 104M500 104L530 124M530 124L560 104M560 104L590 124M590 124L620 104M620 104L650 124M650 124L680 104M680 104L710 124M710 124L740 104M740 104L770 124M770 124L800 104M800 104L830 124M830 124L860 104M860 104L890 124M890 124L920 104M920 104L950 124M950 124L980 104M980 104L1010 124M1010 124L1040 104M1040 104L1070 124M1070 124L1100 104M1100 104L1130 124M1130 124L1160 104M1160 104L1190 124M1190 124L1220 104M1220 104L1250 124M1250 124L1280 104M1280 104L1310 124M1310 124L1340 104M1340 104L1370 124M1370 124L1400 104"/><path class="e-faint" d="M225 86.9V104M250 72.9V104M275 62V104M300 54.2V104M325 49.6V104M350 48V104M375 49.6V104M400 54.2V104M425 62V104M450 72.9V104M475 86.9V104"/><path class="e-accent" d="M200 104Q350 -8 500 104"/><circle class="e-node" cx="350" cy="48" r="3"/><path class="e-faint" d="M525 86.9V104M550 72.9V104M575 62V104M600 54.2V104M625 49.6V104M650 48V104M675 49.6V104M700 54.2V104M725 62V104M750 72.9V104M775 86.9V104"/><path class="e-accent" d="M500 104Q650 -8 800 104"/><circle class="e-node" cx="650" cy="48" r="3"/><path class="e-faint" d="M825 86.9V104M850 72.9V104M875 62V104M900 54.2V104M925 49.6V104M950 48V104M975 49.6V104M1000 54.2V104M1025 62V104M1050 72.9V104M1075 86.9V104"/><path class="e-accent" d="M800 104Q950 -8 1100 104"/><circle class="e-node" cx="950" cy="48" r="3"/><path class="e-faint" d="M1125 86.9V104M1150 72.9V104M1175 62V104M1200 54.2V104M1225 49.6V104M1250 48V104M1275 49.6V104M1300 54.2V104M1325 62V104M1350 72.9V104M1375 86.9V104"/><path class="e-accent" d="M1100 104Q1250 -8 1400 104"/><circle class="e-node" cx="1250" cy="48" r="3"/><circle class="e-node" cx="200" cy="104" r="3"/><circle class="e-node" cx="500" cy="104" r="3"/><circle class="e-node" cx="800" cy="104" r="3"/><circle class="e-node" cx="1100" cy="104" r="3"/><circle class="e-node" cx="1400" cy="104" r="3"/><line class="e-line" x1="180" y1="192" x2="1420" y2="192"/><line class="e-tick" x1="195" y1="197" x2="205" y2="187"/><line class="e-tick" x1="495" y1="197" x2="505" y2="187"/><line class="e-tick" x1="795" y1="197" x2="805" y2="187"/><line class="e-tick" x1="1095" y1="197" x2="1105" y2="187"/><line class="e-tick" x1="1395" y1="197" x2="1405" y2="187"/>
-          </svg>
-      </div>
-    </section>
-
-    <section id="mapSection" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="overline has-idx"><span class="idx" aria-hidden="true">01</span>Where it fits</div>
-            <h2 class="caps">From raw material to a running building</h2>
-            <p>Each project sits at one stage of the physical workflow. Select one for a quick look, or double-click it to open its page.</p>
+        <div class="drawing" role="group" aria-label="Interactive data centre cutaway illustrating separate research projects">
+          <div class="viewport">
+            <canvas id="building" aria-hidden="true"></canvas>
+            <svg class="pointers" aria-hidden="true"></svg>
+            <div class="pins" role="group" aria-label="Choose a building part"></div>
+          </div>
+          <div class="drawing-tools">
+            <span class="orbit-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 0 1 16-1M4 4v5h5m11 6a8.5 8.5 0 0 1-16 1m16 4v-5h-5"/></svg>Drag to rotate</span>
+            <div class="view-tools">
+              <button type="button" id="splitView" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Exploded view
+              </button>
+              <button type="button" id="turnModel" title="Rotate 90°" aria-label="Rotate 90 degrees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 4 7M4 5v7h7"/></svg></button>
+              <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              <button type="button" id="resetView" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
           </div>
         </div>
-        <div class="flow-rail" aria-hidden="true"><span>Raw material</span><span class="rail"></span><span>Running building</span></div>
-        <div id="stageMap" class="stage-map" role="group" aria-label="Projects by workflow stage"></div>
-        <div id="bayInspector" class="inspector" aria-live="polite"></div>
+        <div class="study">
+          <div class="study-nav">
+            <span class="part-no"></span><span class="part-name"></span>
+            <div class="stepper">
+              <button type="button" aria-label="Previous building part" id="prevPart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button type="button" aria-label="Next building part" id="nextPart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="studyTitle"></h2>
+            <p id="studySummary"></p>
+          </div>
+          <div id="experiment">
+            <div class="reading"><label for="testValue" id="testLabel"></label><output id="currentValue" for="testValue"></output></div>
+            <input class="range" type="range" id="testValue">
+            <div class="reading result"><span id="resultLabel"></span><output id="testResult" for="testValue"></output></div>
+            <p id="testWarning" role="status" hidden></p>
+          </div>
+          <div class="study-actions">
+            <a id="studyLink" class="btn btn-accent">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <button type="button" data-action="goto-index-section" data-target="projectsSection">All projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1055,13 +930,22 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="overline has-idx"><span class="idx" aria-hidden="true">02</span>All projects</div>
-            <h2 class="caps">What each one delivers, and how sure we are</h2>
-            <p>A plain summary, the two headline numbers, and the proof level for every project. Switch the view to Engineering at the top of the page for technical summaries and sourced figures.</p>
+            <div class="eyeline">Research gallery</div>
+            <h2 id="projectsHeading">Projects &amp; research notes</h2>
           </div>
-          <span id="syncStatus" class="fine" aria-live="polite"></span>
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="projectSearch" type="search" data-action="project-search" placeholder="Search projects" aria-label="Search projects">
+          </label>
         </div>
         <div id="filterBar" class="filters"></div>
+        <div class="browse"><span id="resultCount" class="result-count" aria-live="polite"></span>
+        <details class="workflow">
+          <summary>Explore construction stages</summary>
+          <div class="flow-rail" aria-hidden="true"><span>Raw material</span><span class="rail"></span><span>Running building</span></div>
+          <div id="stageMap" class="stage-map" role="group" aria-label="Projects by workflow stage"></div>
+          <div id="bayInspector" class="inspector" aria-live="polite"></div>
+        </details></div>
         <div id="projectCardsList" class="register"></div>
       </div>
     </section>
@@ -1070,26 +954,21 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="overline has-idx"><span class="idx" aria-hidden="true">03</span>How to read this site</div>
-            <h2 class="caps">How we rate proof</h2>
-            <p>Software can propose thousands of joints or mixes overnight, and most would jam in muddy gloves or miss code. So every project states which of these levels it has actually reached. Nothing here is presented as further along than it is.</p>
+            <div class="eyeline">Evidence</div>
+            <h2>What has been tested?</h2>
+            <p>Each rating describes the evidence in the project record. A computer model can check an idea. A physical test tells us how a sample behaved under specific conditions. Neither guarantees performance on your site.</p>
           </div>
         </div>
         <div class="proof-grid">
           <div class="proof-side">
             <div id="rungLegendList" class="ladder"></div>
-            <div class="panel">
-              <h3 class="panel-title">Software proposes. Rigs verify. Engineers sign.</h3>
-              <ol class="pvs-mini">
-                <li><span class="pvs-n tone-model">1</span><span><b>Software proposes</b>Models and solvers search thousands of options quickly.</span></li>
-                <li><span class="pvs-n tone-tested">2</span><span><b>Rigs and checkers verify</b>Physical tests and fixed-rule checks try to break each claim.</span></li>
-                <li><span class="pvs-n tone-use">3</span><span><b>Engineers sign</b>A licensed engineer signs before anything is built for real. Nothing ships on a simulation alone.</span></li>
-              </ol>
-            </div>
           </div>
-          <div class="panel">
-            <h3 class="panel-title">Every project answers the same questions</h3>
-            <ul id="benefitLegend" class="q-list"></ul>
+          <div class="proof-side">
+            <aside id="evidenceCounts" class="panel instrument" aria-label="Project counts by evidence level"></aside>
+            <div class="panel">
+              <h3 class="panel-title">Questions to ask about a project</h3>
+              <ul id="benefitLegend" class="q-list"></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -1110,23 +989,20 @@
     <div class="container footer-grid">
       <div>
         <a href="#/" class="brand" aria-label="ASKA Physical, The Dock: home">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="var(--accent)" />
-            <path d="M9.5 8v16M13 8h3a8 8 0 0 1 0 16h-3" fill="none" stroke="var(--on-accent)" stroke-width="3.4" />
-          </svg>
-          <span class="brand-text"><span class="brand-name" style="display:inline">ASKA Physical</span><span class="brand-sub">The Dock</span></span>
+          <img class="brand-mark" src="mark.svg" width="36" height="36" alt="">
+          <span class="brand-text"><span class="brand-name">ASKA <span>Physical</span></span></span>
         </a>
-        <p>Open R&amp;D in manufacturing and construction. Plain language first, engineering detail one click away.</p>
+        <p>ASKA Physical’s research in construction, manufacturing, physics and computing.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="#/">Overview</a>
         <a href="https://github.com/orgs/aska-physical/repositories" target="_blank" rel="noopener">GitHub organization ↗</a>
         <a href="https://physical.askaconsult.com/" target="_blank" rel="noopener">ASKA Physical ↗</a>
-        <a href="https://fdn0.org/" target="_blank" rel="noopener">Sibling: fdn0.org ↗</a>
+        <a href="https://fdn0.org/" target="_blank" rel="noopener">Foundation 0 ↗</a>
       </nav>
       <div class="footer-mark" aria-hidden="true">The Dock</div>
       <div class="footer-base">
-        <span class="fine">Screening tools, not stamped designs. Confirm site-specific engineering with a licensed PE / P.Eng.</span>
+        <span class="fine">These estimates are for comparison. Ask a licensed engineer to review your design.</span>
         <span id="footerSync" class="fine"></span>
       </div>
     </div>
@@ -1144,11 +1020,11 @@
        1. PROOF LEVELS & BUILT-IN PROJECTS
        ======================================================================== */
     const READINESS_RUNGS = [
-      { rung: 5, short: "In daily use",     label: "In daily production use",       desc: "Running on live production; third-party tested and stamped where required.", tone: "r5" },
-      { rung: 4, short: "Full-scale pilot", label: "Full-scale shop or site pilot",  desc: "Built full size with real crews; timed and load-logged.",                      tone: "r4" },
-      { rung: 3, short: "Lab-tested",       label: "Bench and coupon tested",        desc: "Parts built and broken on test rigs; field trials still ahead.",              tone: "r3" },
-      { rung: 2, short: "Modeled only",     label: "Checked by calculation only",    desc: "Verified in software and simulation; nothing physical built or tested yet.",  tone: "r2" },
-      { rung: 1, short: "Concept",          label: "First-principles concept",       desc: "Open geometry and sizing math, awaiting any verification.",                   tone: "r1" }
+      { rung: 5, short: "In daily use",     label: "In daily production use",       desc: "The project reports regular use in production.", tone: "r5" },
+      { rung: 4, short: "Full-scale pilot", label: "Full-scale shop or site pilot",  desc: "A crew has tried a full-size version in a shop or on site.",                      tone: "r4" },
+      { rung: 3, short: "Lab-tested",       label: "Bench and coupon tested",        desc: "The project reports tests on samples or parts in a lab.",              tone: "r3" },
+      { rung: 2, short: "Modeled only",     label: "Checked by calculation only",    desc: "Calculations or simulations are available. We have no record of a physical test.",  tone: "r2" },
+      { rung: 1, short: "Concept",          label: "First-principles concept",       desc: "The idea still needs a working model or test.",                   tone: "r1" }
     ];
     const UNRATED = { rung: 0, short: "Not rated", label: "Not rated", desc: "No Dock write-up yet, so it has not been rated.", tone: "r0" };
 
@@ -1167,7 +1043,7 @@
         sliderLabel: "Crane Lowering & Wedge Engagement",
         sliderMin: 0,
         sliderMax: 100,
-        sliderDefault: 70,
+        sliderDefault: 25,
         sliderUnit: "% engaged",
         presets: [
           { label: "Crane Approach (15%)", val: 15 },
@@ -1559,6 +1435,7 @@
     const state = {
       theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
       lens: readPref(PREFS.lens, "builder") === "engineer" ? "engineer" : "builder",   // 'builder' | 'engineer'
+      search: "",
       sectorFilter: "All",
       benefitFilter: "All",
       sortMode: "default",
@@ -1569,7 +1446,7 @@
       sliderValues: {},
       calcValues: {},
       activeStepIdx: -1,
-      expanded: new Set(),
+      kind: "all",
       menuOpen: false,
       sync: { status: "pending", repoCount: 0, fallbackCount: 0 },
       copiedSlug: null
@@ -1683,7 +1560,7 @@
     /* Focus survives re-rendering a list of buttons, for keyboard users. */
     function withFocusKept(fn) {
       const a = document.activeElement;
-      const key = a && a.dataset ? { action: a.dataset.action, value: a.dataset.value, slug: a.dataset.slug } : null;
+      const key = a && a.dataset && a.id !== "projectSearch" ? { action: a.dataset.action, value: a.dataset.value, slug: a.dataset.slug } : null;
       fn();
       if (key && key.action) {
         const sel = `[data-action="${key.action}"]` + (key.value !== undefined ? `[data-value="${CSS.escape(key.value)}"]` : "") + (key.slug !== undefined ? `[data-slug="${CSS.escape(key.slug)}"]` : "");
@@ -1695,7 +1572,11 @@
     /* ========================================================================
        4. HASH ROUTER (#/ and #/<slug>; #/project/<slug> and #/projects/<slug> also work)
        ======================================================================== */
-    let pendingIndexScroll = null;
+    // The router scrolls after the target section exists. Restoring an earlier
+    // scroll position during a reload can otherwise take WebKit back to the hero.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const sectionRoutes = new Map([["#/projects","projectsSection"],["#/research","projectsSection"],["#/evidence","proofSection"]]);
+    const indexSection = () => sectionRoutes.get(window.location.hash);
 
     function routeSlugFromHash() {
       const raw = (window.location.hash || "#/").replace(/^#\/?/, "").trim();
@@ -1705,7 +1586,7 @@
     }
 
     function resolveRoute() {
-      const cleaned = routeSlugFromHash();
+      const cleaned = indexSection() ? "" : routeSlugFromHash();
       state.requestedSlug = cleaned || null;
       if (!cleaned) {
         state.currentRouteSlug = null;
@@ -1718,14 +1599,17 @@
     function parseHashRoute() {
       closeProjectsMenu();
       resolveRoute();
+      // Preserve topic and search when a visitor returns from a matching entry.
+      if (indexSection() === "projectsSection" && (location.hash === "#/research") !== (state.kind === "notes")) {
+        resetFilters(location.hash === "#/research" ? "notes" : "all");
+      }
       state.activeStepIdx = -1;
       renderApp();
-      if (!state.currentRouteSlug && pendingIndexScroll) {
-        const id = pendingIndexScroll;
-        pendingIndexScroll = null;
-        requestAnimationFrame(() => scrollToSubSection(id));
+      if (indexSection()) {
+        const id = indexSection();
+        requestAnimationFrame(() => scrollToSubSection(id, true));
       } else {
-        window.scrollTo(0, 0);
+        window.scrollTo({top:0,behavior:"instant"});
       }
     }
 
@@ -1733,16 +1617,28 @@
       window.location.hash = slug ? `#/${slug}` : "#/";
     }
 
-    function goToIndexSection(sectionId) {
+    function goToIndexSection(sectionId, kind = "all") {
       closeProjectsMenu();
-      if (!state.currentRouteSlug) { scrollToSubSection(sectionId); return; }
-      pendingIndexScroll = sectionId;
-      window.location.hash = "#/";
+      const gallery = sectionId === "projectsSection";
+      const hash = gallery ? galleryHash(kind) : sectionId === "proofSection" ? "#/evidence" : "#/";
+      if (gallery) resetFilters(kind);
+      if (!state.currentRouteSlug) {
+        if (window.location.hash !== hash) history.replaceState(null,"",hash);
+        state.requestedSlug = null;
+        if (gallery) refreshRegister();
+        renderRouteNotice();
+        scrollToSubSection(sectionId);
+        return;
+      }
+      window.location.hash = hash;
     }
 
-    function scrollToSubSection(sectionId) {
+    function scrollToSubSection(sectionId, instant=false) {
       const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      if (!el) return;
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: instant ? "instant" : prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     }
 
     window.addEventListener("hashchange", parseHashRoute);
@@ -1755,12 +1651,12 @@
        ======================================================================== */
     function makeFallbackProject(repo) {
       const name = repo.name;
-      const nice = name.replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const nice = name.replace(/-certs$/, "").replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
       return {
         slug: name,
-        shortName: nice.slice(0, 24),
+        shortName: nice,
         title: nice,
-        sector: repo.language || "Other",
+        sector: "Other repositories",
         station: "",
         rung: null,
         fallback: true,
@@ -1772,20 +1668,46 @@
         kpis: [],
         metrics: [],
         visualType: null,
-        externalRepoUrl: repo.html_url,
+        externalRepoUrl: "https://github.com/aska-physical/" + encodeURIComponent(name),
         untested: "Everything. This repository has no Dock write-up, so no claim from it is shown or rated here."
       };
     }
 
+    // Research notes explain calculations and never carry a physical test rating.
+    function addResearchNotes() {
+      if (typeof RESEARCH_NOTES === "undefined") return;
+      for (const [slug, note] of Object.entries(RESEARCH_NOTES)) {
+        if (state.projects.some(p => p.slug === slug)) continue;
+        state.projects.push({
+          slug, shortName: note.name, title: note.title, sector: "Research notes", topic:note.topic, revision:note.revision,
+          researchNote: true, builderSummary: note.plain, engineerSummary: note.technical,
+          externalRepoUrl: "https://github.com/aska-physical/" + slug
+        });
+      }
+    }
+
     async function syncAskaPhysicalOrg() {
       try {
-        const res = await fetch("https://api.github.com/orgs/aska-physical/repos?per_page=50&sort=updated", {
-          headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const repos = await res.json();
-        const ignore = new Set(["dock", "the-dock", "aska-physical.github.io", ".github"]);
-        const live = (Array.isArray(repos) ? repos : []).filter(r => r && r.name && !ignore.has(r.name.toLowerCase()));
+        // No credentials. Only the organisation's public research belongs here.
+        // Assemble the entire list first so a failed page cannot leave half a sync.
+        const ignore = new Set(["dock", "the-dock", "aska-physical.github.io", ".github", "aska-site", "shahid-site"]);
+        const publicRepos = new Map();
+        for (let page = 1; ; page++) {
+          const res = await fetch(`https://api.github.com/orgs/aska-physical/repos?type=public&sort=created&per_page=100&page=${page}`, {
+            headers: { "Accept": "application/vnd.github+json" }, credentials: "omit"
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const batch = await res.json();
+          if (!Array.isArray(batch)) throw new Error("Missing repository list");
+          const previousSize = publicRepos.size;
+          for (const repo of batch) {
+            if (!repo?.name || repo.private || (repo.visibility && repo.visibility !== "public")) continue;
+            const key = repo.name.toLowerCase();
+            if (!ignore.has(key)) publicRepos.set(key,repo);
+          }
+          if (batch.length < 100 || (page > 1 && publicRepos.size === previousSize)) break;
+        }
+        const live = [...publicRepos.values()];
         const existing = new Set(state.projects.map(p => p.slug.toLowerCase()));
         let added = 0;
         live.forEach(repo => {
@@ -1812,9 +1734,11 @@
         window.scrollTo(0, 0);
         return;
       }
-      renderProjectsMenu();
-      if (!state.currentRouteSlug) renderDockIndex();
-      else renderSubpageDirectory(getProject(state.currentRouteSlug));
+      if (state.sync.fallbackCount) {
+        renderProjectsMenu();
+        if (!state.currentRouteSlug) renderDockIndex();
+        else renderSubpageDirectory(getProject(state.currentRouteSlug));
+      } else if (!state.currentRouteSlug) renderRouteNotice();
       renderSyncStatus();
     }
 
@@ -1822,10 +1746,10 @@
       const n = state.projects.filter(p => !p.fallback).length;
       let text = "Checking GitHub for new repositories…";
       if (state.sync.status === "ok") {
-        text = `In sync with GitHub · ${state.sync.repoCount} ${state.sync.repoCount === 1 ? "repository" : "repositories"}`;
+        text = `GitHub directory · ${state.sync.repoCount} ${state.sync.repoCount === 1 ? "repository" : "repositories"}`;
         if (state.sync.fallbackCount) text += `, ${state.sync.fallbackCount} not written up yet`;
       } else if (state.sync.status === "offline") {
-        text = `GitHub sync unavailable · showing ${n} project pages`;
+        text = `GitHub sync unavailable · showing ${n} saved entries`;
       }
       ["syncStatus", "footerSync"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = text; });
     }
@@ -1877,6 +1801,7 @@
         ].join("\n");
 
         return {
+          explorerValue: `${hookHoursSaved.toFixed(1)} hrs`,
           outputs: [
             { label: "Recommended Connector", value: series, sub: `${bearingMpa} MPa shoulder stress (${utilPct}% util)` },
             { label: "Wedge Preload Target", value: `${preloadKn} kN`, sub: `Rated ${upliftCap} kN pull-out capacity` },
@@ -1924,6 +1849,7 @@
         }, null, 2);
 
         return {
+          explorerValue: `${kerfTrucks} flat vs ${hssTrucks} hollow`,
           outputs: [
             { label: "Selected Folded Box", value: `${depthMm}×${widthMm}×${tMm.toFixed(1)}`, sub: `Ixx,eff = ${(ixxEffMm4 / 10000).toFixed(0)} cm⁴ (89% HSS)` },
             { label: "Midspan Deflection", value: `${deflMm.toFixed(1)} mm`, sub: `L/360 limit = ${limitMm.toFixed(1)} mm` },
@@ -1975,6 +1901,7 @@
         }, null, 2);
 
         return {
+          explorerValue: `${stripHr.toFixed(1)} hrs`,
           outputs: [
             { label: "20 MPa Strip Gate", value: `${stripHr.toFixed(1)} hrs`, sub: `${turnsPerDay}× daily turn (${beds * turnsPerDay} pcs/day)` },
             { label: "Precursor Solids", value: `${slagKg + clayKg + silicateKg} kg`, sub: `${slagKg} slag · ${clayKg} clay · ${silicateKg} sil` },
@@ -2214,14 +2141,26 @@
         btn.innerHTML = state.theme === "light" ? ICONS.moon : ICONS.sun;
       }
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", "#0A0C0F");
+      if (meta) meta.setAttribute("content", "#141716");
     }
 
     function setLens(lens) {
+      if (state.lens === lens) return;
+      // Keep the reader on the same project or section as its text changes length.
+      const top = $(".site-header").offsetHeight;
+      const anchor = $$(".proj, .page-sec, #proofSection").find(el => {
+        const r = el.getBoundingClientRect();
+        return r.top <= top + 120 && r.bottom > top + 120;
+      });
+      const offset = anchor?.getBoundingClientRect().top;
       state.lens = lens === "engineer" ? "engineer" : "builder";
       writePref(PREFS.lens, state.lens);
       syncLensControls();
       renderApp();
+      if (anchor?.id) {
+        const next = document.getElementById(anchor.id);
+        if (next) window.scrollBy({top: next.getBoundingClientRect().top - offset, behavior: "instant"});
+      }
     }
 
     function syncLensControls() {
@@ -2240,23 +2179,31 @@
       state.sortMode = mode === "proof" ? "proof" : "default";
       refreshRegister();
     }
-    function clearFilters() {
+    const galleryHash = kind => kind === "notes" ? "#/research" : "#/projects";
+    function resetFilters(kind = "all") {
+      state.kind = kind;
+      state.search = $("#projectSearch").value = "";
       state.sectorFilter = "All";
       state.benefitFilter = "All";
+    }
+    function clearFilters() {
+      resetFilters();
       refreshRegister();
     }
     function showBenefit(tag) {
+      resetFilters();
       state.benefitFilter = tag;
-      state.sectorFilter = "All";
       refreshRegister();
       scrollToSubSection("projectsSection");
     }
     function refreshRegister() {
+      const hash = galleryHash(state.kind);
+      if (!state.currentRouteSlug && location.hash !== hash) history.replaceState(null, "", hash);
+      updateSectionNav();
       withFocusKept(() => {
         renderFilters();
         renderProjectCards();
       });
-      requestAnimationFrame(drawIndexCardCanvases);
     }
 
     function toggleProjectsMenu(force) {
@@ -2267,8 +2214,8 @@
       if (btn) btn.setAttribute("aria-expanded", String(open));
       if (panel) panel.hidden = !open;
       if (open && panel) {
-        const target = panel.querySelector('[aria-current="page"]') || panel.querySelector("a");
-        if (target) target.focus({ preventScroll: true });
+        const target = panel.querySelector('[aria-current="page"]') || panel.querySelector("button, a");
+        if (target) { target.focus({ preventScroll: true }); panel.scrollTop = Math.max(0, target.offsetTop - 64); }
       }
     }
     function closeProjectsMenu() {
@@ -2293,13 +2240,27 @@
     }
 
     function proofHTML(p, size) {
+      if (p.researchNote) return '<span class="note-label">Research note</span>';
       const r = getRungMeta(p.rung);
       const level = r.rung ? `, level ${r.rung} of 5` : "";
       return `<span class="proof${size ? " proof-" + size : ""}" title="${esc(r.label)}: ${esc(r.desc)}">${meterHTML(r.rung, r.tone)}<span>${esc(r.short)}<span class="sr-only">${level}</span></span></span>`;
     }
 
-    /* Plain-language view shows decision KPIs; engineering view shows sourced figures. */
+    /* The plain view pairs one project example with its context. */
+    function guideFor(p) {
+      return !p.fallback && typeof PROJECT_GUIDE !== "undefined" && Object.hasOwn(PROJECT_GUIDE, p.slug) ? PROJECT_GUIDE[p.slug] : null;
+    }
+    function description(p) {
+      return state.lens === "builder" ? (guideFor(p)?.summary || p.builderSummary) : p.engineerSummary;
+    }
+    function subtitle(p) {
+      return state.lens === "builder" ? (guideFor(p)?.title || p.title) : p.title;
+    }
     function cardStats(p) {
+      const guide = guideFor(p);
+      if (state.lens === "builder" && guide) {
+        return [{ kicker: p.rung===2 ? "Model example" : "Project record", ...guide.result }];
+      }
       if (state.lens === "builder" && Array.isArray(p.kpis) && p.kpis.length) {
         return p.kpis.slice(0, 2).map(k => ({ kicker: k.tag, value: k.value, note: k.note }));
       }
@@ -2316,7 +2277,22 @@
         </div>`;
     }
 
+    function updateSectionNav() {
+      const marker = Math.max($(".site-header").offsetHeight + 60, window.innerHeight * 0.36);
+      const isNote = state.currentRouteSlug ? getProject(state.currentRouteSlug).researchNote : state.kind === "notes";
+      const galleryNav = isNote && $(".nav-research").offsetWidth ? ".nav-research" : ".nav-gallery";
+      const selected = state.currentRouteSlug ? galleryNav
+        : $("#proofSection").getBoundingClientRect().top <= marker ? ".nav-proof"
+        : $("#projectsSection").getBoundingClientRect().top <= marker ? galleryNav : ".nav-explore";
+      $$(".site-header .nav-link").forEach(btn => {
+        const value = btn.matches(selected) ? "location" : "false";
+        if (btn.getAttribute("aria-current") !== value) btn.setAttribute("aria-current",value);
+      });
+    }
+    window.addEventListener("scroll", updateSectionNav, {passive:true});
+
     function renderApp() {
+      document.documentElement.dataset.lens = state.lens;
       renderProjectsMenu();
       const indexEl = document.getElementById("dockIndexView");
       const subEl = document.getElementById("projectSubpageView");
@@ -2326,7 +2302,7 @@
         subEl.hidden = true;
         subEl.innerHTML = "";
         disconnectSubnavObserver();
-        document.title = "The Dock · ASKA Physical · Industrial R&D you can check";
+        document.title = "The Dock · ASKA Physical · Interactive engineering projects";
         renderDockIndex();
       } else {
         indexEl.hidden = true;
@@ -2337,6 +2313,7 @@
         renderProjectSubpage(proj);
       }
       syncLensControls();
+      updateSectionNav();
       renderSyncStatus();
     }
 
@@ -2354,18 +2331,18 @@
       panel.innerHTML = `
         <div class="container menu-inner">
           <div class="menu-top">
-            <a href="#/" class="link">← Overview of all ${n} projects</a>
-            <span class="fine">Grouped by industry · bars show how far each is proven</span>
+            <button type="button" class="link" data-action="goto-index-section" data-target="projectsSection">Browse all ${n} entries →</button>
+            <span class="fine">Grouped by topic · bars show the evidence level</span>
           </div>
           <div class="menu-groups">
             ${groups.map(sector => `
-              <div class="menu-group">
+              <div class="menu-group${sector==="Research notes" ? " physics-links" : ""}">
                 <div class="menu-group-title">${esc(sector)}</div>
                 ${bySector.get(sector).map(p => `
                   <a href="#/${esc(p.slug)}" class="menu-item"${state.currentRouteSlug === p.slug ? ' aria-current="page"' : ""}>
                     <span class="menu-item-name">${esc(p.shortName)}</span>
                     ${proofHTML(p)}
-                    <span class="menu-item-title">${esc(p.title)}</span>
+                    <span class="menu-item-title">${esc(subtitle(p))}</span>
                   </a>`).join("")}
               </div>`).join("")}
           </div>
@@ -2374,15 +2351,19 @@
 
     /* --- Route 1: overview --- */
     function renderDockIndex() {
+      if (typeof renderExplorer === "function") renderExplorer();
+      else {
+        $(".explorer").classList.add("unavailable");
+        $("#introText").textContent="Browse ASKA Physical’s projects below.";
+      }
       renderRouteNotice();
-      renderHeroStats();
+      renderEvidenceCounts();
       renderStageMap();
       renderBayInspector();
       renderFilters();
       renderProjectCards();
       renderRungLegend();
       renderBenefitLegend();
-      requestAnimationFrame(drawIndexCardCanvases);
     }
 
     function renderRouteNotice() {
@@ -2393,20 +2374,20 @@
       if (missing) el.innerHTML = `There is no project called <strong>${esc(state.requestedSlug)}</strong>. Here is the overview of all projects instead.`;
     }
 
-    function renderHeroStats() {
-      const box = document.getElementById("heroStats");
+    function renderEvidenceCounts() {
+      const box = document.getElementById("evidenceCounts");
       if (!box) return;
-      const rated = state.projects.filter(p => !p.fallback);
+      const rated = state.projects.filter(p => p.rung);
       const total = rated.length;
       const counts = READINESS_RUNGS.map(r => ({ r, n: rated.filter(p => p.rung === r.rung).length }));
       const tested = rated.filter(p => (p.rung || 0) >= 3).length;
       const extra = state.projects.length - total;
       box.innerHTML = `
-        <div class="inst-head"><span class="inst-label">Portfolio at a glance</span><span class="fine">Proof level</span></div>
+        <div class="inst-head"><span class="inst-label">Project records</span></div>
         <div class="inst-total">
           <div class="inst-big"><b>${total}</b><span>projects</span></div>
           <div class="inst-split">
-            <div><b>${tested}</b>physically tested</div>
+            <div><b>${tested}</b>report physical tests</div>
             <div><b>${total - tested}</b>on paper or in software</div>
           </div>
         </div>
@@ -2418,14 +2399,18 @@
               <span class="n">${c.n}</span>
             </li>`).join("")}
         </ul>
-        <div class="panel-foot">Every project also lists what has <strong>not</strong> been tested yet.${extra ? ` Plus ${extra} GitHub ${extra === 1 ? "repository" : "repositories"} not written up yet.` : ""}</div>`;
+        <div class="panel-foot">Each rating covers a specific claim.${extra ? ` The library also has ${extra} entries without ratings.` : ""}</div>`;
+    }
+
+    function stagedProjects() {
+      return state.projects.filter(p => p.station);
     }
 
     function renderStageMap() {
       const el = document.getElementById("stageMap");
       if (!el) return;
       const groups = new Map();
-      state.projects.forEach(p => {
+      stagedProjects().forEach(p => {
         const k = stageOf(p);
         if (!groups.has(k)) groups.set(k, []);
         groups.get(k).push(p);
@@ -2455,20 +2440,21 @@
     function renderBayInspector() {
       const box = document.getElementById("bayInspector");
       if (!box) return;
-      const idx = Math.max(0, state.projects.findIndex(p => p.slug === state.baySelectedSlug));
-      const p = state.projects[idx] || state.projects[0];
-      const summary = state.lens === "builder" ? p.builderSummary : p.engineerSummary;
+      const staged = stagedProjects();
+      const idx = Math.max(0, staged.findIndex(p => p.slug === state.baySelectedSlug));
+      const p = staged[idx] || staged[0];
+      const summary = description(p);
       const stats = cardStats(p);
       box.innerHTML = `
         <div>
           <div class="insp-meta">${p.station ? `<span class="tag">Stage ${esc(p.station)}</span>` : ""}${proofHTML(p)}</div>
           <h3>${esc(p.shortName)}</h3>
-          <div class="insp-title">${esc(p.title)}</div>
+          <div class="insp-title">${esc(subtitle(p))}</div>
           <p class="insp-summary">${esc(summary)}</p>
         </div>
         <div class="stats">${stats.map(statHTML).join("") || `<p class="fine">No headline numbers yet.</p>`}</div>
         <div class="insp-actions">
-          <span id="bayStationCounter" class="insp-count">${idx + 1} of ${state.projects.length}</span>
+          <span id="bayStationCounter" class="insp-count">${idx + 1} of ${staged.length}</span>
           <div class="insp-nav">
             <button type="button" class="icon-btn" data-action="bay-cycle" data-delta="-1" aria-label="Previous project">←</button>
             <a href="#/${esc(p.slug)}" class="btn btn-primary btn-sm">Open project →</a>
@@ -2484,14 +2470,19 @@
     }
 
     function cycleBayStation(delta) {
-      const idx = Math.max(0, state.projects.findIndex(p => p.slug === state.baySelectedSlug));
-      const next = (idx + delta + state.projects.length) % state.projects.length;
-      selectBay(state.projects[next].slug);
+      const staged = stagedProjects();
+      const idx = Math.max(0, staged.findIndex(p => p.slug === state.baySelectedSlug));
+      const next = (idx + delta + staged.length) % staged.length;
+      selectBay(staged[next].slug);
     }
 
     function visibleProjects() {
+      const terms = state.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let list = state.projects.filter(p =>
-        (state.sectorFilter === "All" || p.sector === state.sectorFilter) &&
+        terms.every(term => [p.shortName,p.slug,p.sector,p.topic,p.title,stationName(p),p.builderSummary,p.engineerSummary,
+          guideFor(p)?.summary,guideFor(p)?.title].join(" ").toLowerCase().includes(term)) &&
+        (state.kind === "all" || (state.kind === "notes" ? p.researchNote : !p.researchNote)) &&
+        (state.sectorFilter === "All" || (p.topic || p.sector) === state.sectorFilter) &&
         (state.benefitFilter === "All" || (p.kpis || []).some(k => k.tag === state.benefitFilter))
       );
       if (state.sortMode === "proof") {
@@ -2505,116 +2496,39 @@
     function renderFilters() {
       const bar = document.getElementById("filterBar");
       if (!bar) return;
-      const sectors = ["All", ...new Set(state.projects.map(p => p.sector))];
-      if (!sectors.includes(state.sectorFilter)) state.sectorFilter = "All";
-      const benefits = ["All", ...KPI_TAGS.filter(t => state.projects.some(p => (p.kpis || []).some(k => k.tag === t)))];
-      if (!benefits.includes(state.benefitFilter)) state.benefitFilter = "All";
-      const shown = visibleProjects().length;
-      const chip = (action, value, current, label) =>
-        `<button type="button" class="chip" data-action="${action}" data-value="${esc(value)}" aria-pressed="${value === current}">${esc(label)}</button>`;
-      const filtered = state.sectorFilter !== "All" || state.benefitFilter !== "All";
+      const workflow = document.querySelector(".workflow");
+      workflow.hidden = state.kind === "notes";
+      if (workflow.hidden) workflow.open = false;
+      const topics = state.projects.filter(p=>state.kind==="all" || (state.kind==="notes" ? p.researchNote : !p.researchNote));
+      const sectors = ["All", ...new Set(topics.map(p=>p.topic || p.sector))];
+      const benefits = ["All", ...KPI_TAGS.filter(t=>state.projects.some(p=>p.kpis?.some(k=>k.tag===t)))];
+      const filtered = state.search || state.sectorFilter!=="All" || state.benefitFilter!=="All";
+      const options = (list, active, label) => list.map(v =>
+        `<option value="${esc(v)}"${active===v?' selected':''}>${esc(v==="All"?label:v)}</option>`).join("");
       bar.innerHTML = `
-        <div class="filter-row">
-          <span class="filter-label" id="flIndustry">Industry</span>
-          <div class="filter-chips" role="group" aria-labelledby="flIndustry">
-            ${sectors.map(s => chip("filter-sector", s, state.sectorFilter, s === "All" ? "All industries" : s)).join("")}
-          </div>
+        <div class="categories" role="group" aria-label="Filter by type">
+          ${[["all","All"],["projects","Projects"],["notes","Research notes"]].map(([value,label])=>
+            `<button type="button" data-action="filter-kind" data-value="${value}" aria-pressed="${state.kind===value}">${label}</button>`).join("")}
         </div>
-        <div class="filter-row">
-          <span class="filter-label" id="flBenefit">Improves</span>
-          <div class="filter-chips" role="group" aria-labelledby="flBenefit">
-            ${benefits.map(b => chip("filter-benefit", b, state.benefitFilter, b === "All" ? "Anything" : b)).join("")}
-          </div>
-        </div>
-        <div class="filter-foot">
-          <span class="result-count" aria-live="polite">Showing <b>${shown}</b> of ${state.projects.length} projects</span>
-          <span class="filter-tools">
-            ${filtered ? `<button type="button" class="link" data-action="clear-filters">Clear filters</button>` : ""}
-            <label class="sort">Sort
-              <select class="select" data-action="sort">
-                <option value="default"${state.sortMode === "default" ? " selected" : ""}>Standard order</option>
-                <option value="proof"${state.sortMode === "proof" ? " selected" : ""}>Most proven first</option>
-              </select>
-            </label>
-          </span>
+        <div class="filter-tools">
+          ${filtered?`<button type="button" class="link" data-action="clear-filters">Clear filters</button>`:""}
+          <select class="select" aria-label="Topic" data-action="filter-sector">${options(sectors,state.sectorFilter,"All topics")}</select>
+          ${state.kind==="notes"?"":`
+            <select class="select" aria-label="Improves" data-action="filter-benefit">${options(benefits,state.benefitFilter,"All benefits")}</select>
+            <select class="select" aria-label="Sort" data-action="sort">
+              <option value="default"${state.sortMode==="default"?" selected":""}>Default order</option>
+              <option value="proof"${state.sortMode==="proof"?" selected":""}>By evidence</option>
+            </select>`}
         </div>`;
     }
 
     function renderProjectCards() {
       const grid = document.getElementById("projectCardsList");
-      if (!grid) return;
       const list = visibleProjects();
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">No project matches both filters. <button type="button" class="link" data-action="clear-filters">Clear filters</button></div>`;
-        return;
-      }
-      grid.innerHTML = list.map(cardHTML).join("");
-      list.forEach(p => {
-        const r = document.getElementById(`card-slider-${p.slug}`);
-        if (r) setRangeFill(r);
-      });
-    }
-
-    function cardHTML(p) {
-      const summary = state.lens === "builder" ? p.builderSummary : p.engineerSummary;
-      const stats = cardStats(p);
-      const model = hasModel(p);
-      const open = model && state.expanded.has(p.slug);
-      const val = state.sliderValues[p.slug] ?? p.sliderDefault;
-      const where = [p.sector, stationName(p)].filter(Boolean).join(" · ");
-      return `
-        <article class="proj" id="proj-${esc(p.slug)}">
-          <div class="proj-main">
-            <div class="proj-idx" aria-hidden="true">${String(state.projects.indexOf(p) + 1).padStart(2, "0")}</div>
-            <div class="proj-text">
-              <div class="proj-eyebrow">${esc(where)}</div>
-              <h3><a href="#/${esc(p.slug)}">${esc(p.shortName)}</a></h3>
-              <div class="proj-title">${esc(p.title)}</div>
-              <p class="proj-summary">${esc(summary)}</p>
-            </div>
-            <div class="stats">${stats.map(statHTML).join("") || `<p class="fine">${p.fallback ? "No Dock write-up yet, so no numbers are shown." : "No headline numbers yet."}</p>`}</div>
-            <div class="proj-side">
-              <div><div class="mini-label">How far it's proven</div>${proofHTML(p)}</div>
-              <div class="proj-actions">
-                <a class="btn btn-primary btn-sm" href="#/${esc(p.slug)}">See details →</a>
-                ${model ? `<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-model" data-slug="${esc(p.slug)}" aria-expanded="${open}" aria-controls="model-${esc(p.slug)}">${open ? "Hide the model" : "Try the model"}</button>` : ""}
-              </div>
-            </div>
-          </div>
-          ${model ? `
-          <div class="proj-model" id="model-${esc(p.slug)}"${open ? "" : " hidden"}>
-            <div class="canvas-frame"><canvas id="card-canvas-${esc(p.slug)}" class="card-canvas" role="img" aria-label="${esc(canvasLabel(p, val))}"></canvas></div>
-            <div>
-              <p class="model-howto">${esc(p.howToRead || "")}</p>
-              <div class="slider-head">
-                <label for="card-slider-${esc(p.slug)}">${esc(p.sliderLabel)}</label>
-                <output id="card-val-${esc(p.slug)}" for="card-slider-${esc(p.slug)}">${esc(formatSliderValue(p, val))}</output>
-              </div>
-              <input type="range" class="range" id="card-slider-${esc(p.slug)}" data-action="project-slider" data-slug="${esc(p.slug)}"
-                     min="${p.sliderMin}" max="${p.sliderMax}" step="${sliderStep(p)}" value="${val}" />
-              <div class="presets">${(p.presets || []).map(pre => `<button type="button" class="preset" data-action="preset" data-slug="${esc(p.slug)}" data-value="${pre.val}">${esc(pre.label)}</button>`).join("")}</div>
-              <a class="link model-open" href="#/${esc(p.slug)}">Open the full walkthrough and calculator →</a>
-            </div>
-          </div>` : ""}
-        </article>`;
-    }
-
-    function toggleCardModel(slug) {
-      const p = getProject(slug);
-      const open = !state.expanded.has(slug);
-      if (open) state.expanded.add(slug); else state.expanded.delete(slug);
-      const panel = document.getElementById(`model-${slug}`);
-      const btn = document.querySelector(`[data-action="toggle-model"][data-slug="${CSS.escape(slug)}"]`);
-      if (panel) panel.hidden = !open;
-      if (btn) {
-        btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? "Hide the model" : "Try the model";
-      }
-      if (open) {
-        const range = document.getElementById(`card-slider-${slug}`);
-        if (range) setRangeFill(range);
-        requestAnimationFrame(() => drawProjectCanvas(document.getElementById(`card-canvas-${slug}`), p));
-      }
+      $("#resultCount").textContent = list.length + " of " + state.projects.length + " entries";
+      grid.innerHTML = list.length ? list.map(Gallery.card).join("") :
+        `<div class="empty">No matches. Try another search or clear the filters. <button type="button" class="link" data-action="clear-filters">Clear filters</button></div>`;
+      Gallery.mount(grid);
     }
 
     function renderRungLegend() {
@@ -2688,42 +2602,40 @@
       if (!container) return;
       disconnectSubnavObserver();
 
-      const repoUrl = p.externalRepoUrl || `https://github.com/aska-physical/${p.slug}`;
+      const repoUrl = p.externalRepoUrl || "https://github.com/aska-physical/dock/blob/main/index.html";
       const isBuilder = state.lens === "builder";
-      const lede = isBuilder ? p.builderSummary : p.engineerSummary;
-      const alt = isBuilder ? p.engineerSummary : p.builderSummary;
-      const altLabel = isBuilder ? "Engineering summary" : "Plain-language summary";
-      const station = stationName(p);
-
+      const guide = guideFor(p);
+      const lede = description(p);
       const head = `
-        <header class="page-head ink gridded">
+        <header class="page-head ink">
           <div class="container">
-            <nav class="crumbs" aria-label="Breadcrumb">
-              <a href="#/">${ICONS.back}All projects</a><span aria-hidden="true">/</span><span>${esc(p.sector)}</span>
-            </nav>
+            <div class="page-ribbon">
+              <nav class="crumbs" aria-label="Breadcrumb">
+                <a href="#/projects" data-action="goto-index-section" data-target="projectsSection">${ICONS.back}All projects</a>
+                <span aria-hidden="true">/</span><span>${esc(p.topic || p.sector)}</span>
+              </nav>
+              ${Gallery.pagination(p)}
+            </div>
             <div class="page-head-grid">
-              <div>
+              <div class="description">
+                ${p.fallback?"":proofHTML(p)}
                 <h1 class="caps">${esc(p.shortName)}</h1>
-                <p class="page-subtitle">${esc(p.title)}</p>
+                <p class="page-subtitle">${esc(subtitle(p))}</p>
                 <p class="page-lede">${esc(lede)}</p>
-                ${alt && alt !== lede ? `<details class="page-alt"><summary>${altLabel}</summary><p>${esc(alt)}</p></details>` : ""}
-                ${p.fallback || !p.calcConfig ? `
-                  <div class="notice"><strong>No Dock page yet.</strong> This repository is on GitHub but has not been written up here, so it has no rating, numbers or calculator on the Dock.</div>
-                  <div class="page-actions"><a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-secondary" href="#/">All projects</a></div>
+                ${p.researchNote ? `
+                  <div class="page-actions"><a class="btn btn-accent" href="${esc(repoUrl)}" target="_blank" rel="noopener">View repository ↗</a>
+                    <button type="button" class="link" data-action="more-notes">All research notes →</button></div>
+                  <aside class="note-card"><p>This sketch illustrates the idea. The <a href="${esc(repoUrl)}/blob/${esc(p.revision)}/README.md" target="_blank" rel="noopener">project record</a> describes the calculations. This note has no physical test rating.</p></aside>
+                ` : p.fallback || !p.calcConfig ? `
+                  <div class="notice">This repository has no project page or evidence rating yet.</div>
+                  <div class="page-actions"><a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener">View on GitHub ↗</a></div>
                 ` : `
                   <div class="page-actions">
-                    <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="sec-sizer">Run your numbers <span aria-hidden="true">→</span></button>
+                    <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="${isBuilder?"sec-workbench":"sec-sizer"}">${isBuilder?"How it works":"Run your numbers"} <span aria-hidden="true">↓</span></button>
                     <a class="btn btn-secondary" href="${esc(repoUrl)}" target="_blank" rel="noopener">Source on GitHub ↗</a>
                   </div>`}
               </div>
-              <dl class="title-block marks">
-                <div><dt class="tb-k">How far it's proven</dt><dd>${proofHTML(p, "lg")}<span class="tb-desc">${esc(getRungMeta(p.rung).desc)}</span></dd></div>
-                ${p.statusNote ? `<div><dt class="tb-k">Latest record</dt><dd class="tb-note">${esc(p.statusNote)}</dd></div>` : ""}
-                <div class="tb-row2">
-                  <div><dt class="tb-k">Industry</dt><dd>${esc(p.sector)}</dd></div>
-                  <div><dt class="tb-k">Workflow stage</dt><dd>${station ? esc(p.station) : "Not placed yet"}</dd></div>
-                </div>
-              </dl>
+              ${!p.fallback ? Gallery.illustration(p,true) : ""}
             </div>
           </div>
         </header>`;
@@ -2731,13 +2643,17 @@
       if (p.fallback || !p.calcConfig) {
         container.innerHTML = `${head}<div class="container page-body"><nav id="subpageDirectory" class="page-sec" aria-label="More projects"></nav></div>`;
         renderSubpageDirectory(p);
+        Gallery.mount(container);
         return;
       }
 
       const val = state.sliderValues[p.slug] ?? p.sliderDefault;
       const calcState = state.calcValues[p.slug] || {};
-      const glanceStats = (p.kpis && p.kpis.length)
-        ? p.kpis.map(k => ({ kicker: k.tag, value: k.value, note: k.note }))
+      const hasStudy=!!Gallery.hint(p);
+      // The temperature walkthrough needs the strength curve from the start.
+      const show3D = hasStudy && isBuilder && p.slug !== "rapid-geobinder";
+      const glanceStats = isBuilder && guide
+        ? cardStats(p)
         : (p.metrics || []).map(m => ({ kicker: null, value: m.value, note: m.label, cite: m.cite }));
 
       container.innerHTML = `
@@ -2757,11 +2673,10 @@
             <div class="overline has-idx" aria-hidden="true"><span class="idx">01</span>At a glance</div>
             <div class="glance">
               <div>
-                <h3 class="glance-title">What it gets you</h3>
-                <div class="kpi-grid tiles">
+                <h3 class="glance-title">${isBuilder && guide ? esc(glanceStats[0].kicker) : "Reported figures"}</h3>
+                <div class="kpi-grid tiles${glanceStats.length===1?" single":""}">
                   ${glanceStats.map(s => `
                     <div class="kpi-card">
-                      ${s.kicker ? `<div class="stat-kicker">${esc(s.kicker)}</div>` : ""}
                       <div class="stat-value">${esc(s.value)}</div>
                       <div class="stat-note">${esc(s.note)}</div>
                       ${s.cite ? `<div class="stat-cite">${esc(s.cite)}</div>` : ""}
@@ -2769,12 +2684,11 @@
                 </div>
               </div>
               <div class="risk-col">
-                <h3 class="glance-title">What is not proven yet</h3>
+                <h3 class="glance-title">Limits of the evidence</h3>
                 <div class="risk-card caution">
-                  <div class="risk-label">Not yet tested</div>
-                  <p>${esc(p.untested)}</p>
+                  <p>${esc(isBuilder && guide ? guide.limit : p.untested)}</p>
                 </div>
-                ${p.caveat ? `
+                ${p.caveat && !isBuilder ? `
                 <div class="risk-card caution">
                   <div class="risk-label">Limits of use</div>
                   <p>${esc(p.caveat)}</p>
@@ -2786,35 +2700,43 @@
           <!-- HOW IT WORKS: first-principles explanation + live diagram + walkthrough -->
           <section id="sec-workbench" class="page-sec">
             <div class="sec-head">
-              <div class="overline has-idx"><span class="idx" aria-hidden="true">02</span>How it works</div>
-              <h2 class="caps">${p.plainExplain ? "In plain terms" : "The mechanism"}</h2>
+              <div class="overline has-idx"><span class="idx" aria-hidden="true">02</span>Interactive diagram</div>
+              <h2 class="caps">${isBuilder ? "How it works" : "The mechanism"}</h2>
             </div>
-            ${p.plainExplain ? `<p class="explain">${esc(p.plainExplain)}</p>` : ""}
+            <p class="explain">${esc(isBuilder && guide ? guide.how : p.plainExplain)}</p>
             <div class="workbench">
               <div class="wb-stage">
-                <div class="canvas-frame"><canvas id="subpage-main-canvas" class="main-canvas" role="img" aria-label="${esc(canvasLabel(p, val))}"></canvas></div>
+                ${hasStudy?`
+                <div class="representation" role="group" aria-label="View">
+                  <button type="button" data-value="model" aria-pressed="${show3D}">3D view</button>
+                  <button type="button" data-value="diagram" aria-pressed="${!show3D}">Diagram</button>
+                </div>
+                <div id="work-object" class="specimen ink" data-piece="${esc(p.slug)}"${show3D?"":" hidden"}>
+                  <div class="artwork">${Gallery.angleControl(p)}<span class="view-caption">Drag to rotate</span></div>
+                </div>`:""}
+                <div class="canvas-frame"${show3D?" hidden":""}><canvas id="subpage-main-canvas" class="main-canvas" role="img" aria-label="${esc(canvasLabel(p, val))}"></canvas></div>
                 <div class="wb-controls">
                   <div class="slider-head">
-                    <label for="subpageSlider">${esc(p.sliderLabel)}</label>
-                    <output id="subpage-slider-readout" for="subpageSlider">${esc(formatSliderValue(p, val))}</output>
+                    <label for="subpageSlider">${esc(isBuilder && hasStudy ? Gallery.hint(p)[0] : p.sliderLabel)}</label>
+                    <output id="subpage-slider-readout" for="subpageSlider">${esc(isBuilder && hasStudy ? Gallery.value(p) : formatSliderValue(p, val))}</output>
                   </div>
                   <input id="subpageSlider" type="range" class="range" data-action="project-slider" data-slug="${esc(p.slug)}"
                          min="${p.sliderMin}" max="${p.sliderMax}" step="${sliderStep(p)}" value="${val}" />
-                  <div class="presets"><span class="presets-label">Jump to</span>
+                  <div class="presets"${isBuilder && guide?" hidden":""}><span class="presets-label">Jump to</span>
                     ${(p.presets || []).map(pre => `<button type="button" class="preset" data-action="preset" data-slug="${esc(p.slug)}" data-value="${pre.val}">${esc(pre.label)}</button>`).join("")}
                   </div>
                 </div>
-                ${p.howToRead ? `<p class="howto"><strong>Reading the diagram:</strong> ${esc(p.howToRead)}</p>` : ""}
+                ${!isBuilder && p.howToRead ? `<p class="howto">${esc(p.howToRead)}</p>` : ""}
               </div>
               <div>
-                <p class="steps-hint">Step through it. Each step sets the diagram.</p>
+                <p class="steps-hint">Choose a step</p>
                 <ol class="steps">
                   ${(p.walkthrough || []).map((step, sIdx) => `
                     <li>
                       <button type="button" class="step" data-action="walk-step" data-slug="${esc(p.slug)}" data-idx="${sIdx}" data-value="${step.val}" aria-pressed="${state.activeStepIdx === sIdx}">
                         <span class="step-top"><span>Step ${sIdx + 1}</span><span class="step-val">${esc(formatSliderValue(p, walkthroughValue(p, step.val)))}</span></span>
-                        <span class="step-title">${esc(step.title)}</span>
-                        <span class="step-text">${esc(step.text)}</span>
+                        <span class="step-title">${esc(isBuilder && guide?.steps ? guide.steps[sIdx][0] : step.title)}</span>
+                        <span class="step-text">${esc(isBuilder && guide?.steps ? guide.steps[sIdx][1] : step.text)}</span>
                       </button>
                     </li>`).join("")}
                 </ol>
@@ -2875,7 +2797,13 @@
               <div class="overline has-idx"><span class="idx" aria-hidden="true">05</span>Evidence</div>
               <h2 class="caps">How it was checked, and against what</h2>
             </div>
-            <h3 class="sub-title">Headline numbers and where they come from</h3>
+            <div class="evidence-basis">${proofHTML(p)}<span>${esc(getRungMeta(p.rung).desc)}</span>${p.statusNote?`<span>${esc(p.statusNote)}</span>`:""}</div>
+            ${isBuilder && guide ? `<details class="record-notes"><summary>Project figures and technical limits</summary>
+              <p>${esc(p.untested)}</p>
+              ${p.caveat ? `<p>${esc(p.caveat)}</p>` : ""}
+              <div class="kpi-grid tiles">${(p.kpis || []).map(k=>`<div class="kpi-card"><div class="stat-kicker">${esc(k.tag)}</div><div class="stat-value">${esc(k.value)}</div><div class="stat-note">${esc(k.note)}</div></div>`).join("")}</div>
+            </details>` : ""}
+            <h3 class="sub-title">Reported figures and sources</h3>
             <div class="metric-grid tiles">
               ${(p.metrics || []).map(m => `
                 <div class="metric">
@@ -2884,11 +2812,11 @@
                   <div class="metric-src">Source: <code>${esc(m.cite)}</code></div>
                 </div>`).join("")}
             </div>
-            <h3 class="sub-title">Software proposed, tests verified, engineers sign</h3>
+            <h3 class="sub-title">What the project records show</h3>
             <ol class="pvs">
               <li class="pvs-step tone-model"><div class="pvs-head"><span class="pvs-n">1</span>What software proposed</div><p>${esc(p.verification.propose)}</p></li>
-              <li class="pvs-step tone-tested"><div class="pvs-head"><span class="pvs-n">2</span>What tests and checkers verified</div><p>${esc(p.verification.verify)}</p></li>
-              <li class="pvs-step tone-use"><div class="pvs-head"><span class="pvs-n">3</span>Engineering sign-off status</div><p>${esc(p.verification.sign)}</p></li>
+              <li class="pvs-step tone-tested"><div class="pvs-head"><span class="pvs-n">2</span>Checks in the project record</div><p>${esc(p.verification.verify)}</p></li>
+              <li class="pvs-step tone-use"><div class="pvs-head"><span class="pvs-n">3</span>Review and limits</div><p>${esc(p.verification.sign)}</p></li>
             </ol>
             <h3 class="sub-title">Compared with the alternatives</h3>
             <div class="table-wrap">
@@ -2925,6 +2853,7 @@
         </div>`;
 
       $$(".range", container).forEach(setRangeFill);
+      Gallery.mount(container);
       renderSubpageCalcResults(p);
       renderSubpageDirectory(p);
       setupSubnavObserver();
@@ -2968,7 +2897,7 @@
             <a href="#/${esc(item.slug)}" class="dir-item"${item.slug === p.slug ? ' aria-current="page"' : ""}>
               <span class="dir-name">${esc(item.shortName)}</span>
               <span class="dir-sector">${esc(item.sector)}</span>
-              ${meterHTML(getRungMeta(item.rung).rung, getRungMeta(item.rung).tone)}
+              ${item.researchNote ? "" : meterHTML(getRungMeta(item.rung).rung, getRungMeta(item.rung).tone)}
             </a>`).join("")}
         </div>
         <p style="margin-top:22px"><a class="link" href="#/">← Back to the overview</a></p>`;
@@ -3012,15 +2941,12 @@
       state.sliderValues[slug] = val;
       const text = formatSliderValue(p, val);
 
-      const cardReadout = document.getElementById(`card-val-${slug}`);
-      if (cardReadout) cardReadout.textContent = text;
-      const cardSlider = document.getElementById(`card-slider-${slug}`);
-      if (cardSlider) {
-        if (Number(cardSlider.value) !== val) cardSlider.value = val;
-        setRangeFill(cardSlider);
+      Gallery.update(p);
+      if (state.activeStepIdx !== -1 && state.currentRouteSlug === slug &&
+          walkthroughValue(p,p.walkthrough[state.activeStepIdx].val) !== val) {
+        state.activeStepIdx = -1;
+        $$('[data-action="walk-step"]').forEach(b=>b.setAttribute("aria-pressed","false"));
       }
-      const cardCanvas = document.getElementById(`card-canvas-${slug}`);
-      if (cardCanvas && state.expanded.has(slug)) drawProjectCanvas(cardCanvas, p);
 
       if (state.currentRouteSlug === slug) {
         const subSlider = document.getElementById("subpageSlider");
@@ -3029,7 +2955,7 @@
           setRangeFill(subSlider);
         }
         const subReadout = document.getElementById("subpage-slider-readout");
-        if (subReadout) subReadout.textContent = text;
+        if (subReadout) subReadout.textContent = state.lens==="builder" && Gallery.hint(p) ? Gallery.value(p) : text;
         const subCanvas = document.getElementById("subpage-main-canvas");
         if (subCanvas) drawProjectCanvas(subCanvas, p);
       }
@@ -3110,24 +3036,14 @@
     function drawProjectCanvas(canvas, p) {
       if (!canvas || !hasModel(p)) return;
       const val = state.sliderValues[p.slug] ?? p.sliderDefault;
-      renderPhysicsEngine(canvas, p.visualType, val);
+      if(!canvas.closest("[hidden]"))renderPhysicsEngine(canvas, p.visualType, val);
       canvas.setAttribute("aria-label", canvasLabel(p, val));
     }
 
-    function drawIndexCardCanvases() {
-      state.expanded.forEach(slug => {
-        const c = document.getElementById(`card-canvas-${slug}`);
-        if (c) drawProjectCanvas(c, getProject(slug));
-      });
-    }
-
     function redrawVisibleCanvases() {
-      if (!state.currentRouteSlug) {
-        drawIndexCardCanvases();
-      } else {
-        const c = document.getElementById("subpage-main-canvas");
-        if (c) drawProjectCanvas(c, getProject(state.currentRouteSlug));
-      }
+      if (!state.currentRouteSlug) return;
+      const c = document.getElementById("subpage-main-canvas");
+      if (c) drawProjectCanvas(c, getProject(state.currentRouteSlug));
     }
 
     function renderPhysicsEngine(canvas, type, val) {
@@ -3462,7 +3378,10 @@
        10. EVENTS (one delegated listener per event type) & STARTUP
        ======================================================================== */
     document.addEventListener("click", evt => {
-      if (state.menuOpen && !evt.target.closest("#projectsMenu, #projectsMenuBtn")) closeProjectsMenu();
+      if (state.menuOpen && (!evt.target.closest("#projectsMenu, #projectsMenuBtn") || evt.target.closest("#projectsMenu a"))) closeProjectsMenu();
+      if (evt.target.closest('.brand, a[href="#/"]') && !state.currentRouteSlug && !state.requestedSlug) {
+        scrollToSubSection("explorer");
+      }
       const t = evt.target.closest("[data-action]");
       if (!t) return;
       const slug = t.dataset.slug;
@@ -3470,21 +3389,33 @@
         case "toggle-theme": toggleTheme(); break;
         case "set-lens": setLens(t.dataset.value); break;
         case "toggle-menu": toggleProjectsMenu(); break;
-        case "goto-index-section": goToIndexSection(t.dataset.target); break;
+        case "goto-index-section":
+          evt.preventDefault();
+          goToIndexSection(t.dataset.target, t.dataset.kind);
+          break;
         case "scroll-to": scrollToSubSection(t.dataset.target); break;
         case "bay-select": selectBay(slug); break;
         case "bay-cycle": cycleBayStation(Number(t.dataset.delta) || 1); break;
-        case "filter-sector": setSectorFilter(t.dataset.value); break;
-        case "filter-benefit": setBenefitFilter(t.dataset.value); break;
+        case "more-notes":
+          goToIndexSection("projectsSection", "notes");
+          break;
+        case "filter-kind":
+          state.kind = t.dataset.value;
+          state.sectorFilter = state.benefitFilter = "All";
+          refreshRegister();
+          break;
         case "clear-filters": clearFilters(); break;
         case "show-benefit": showBenefit(t.dataset.value); break;
-        case "toggle-model": toggleCardModel(slug); break;
-        case "preset": updateProjectSlider(slug, t.dataset.value); break;
-        case "walk-step": selectWalkthroughStep(slug, Number(t.dataset.idx), Number(t.dataset.value)); break;
+        case "preset": Gallery.stop(); updateProjectSlider(slug, t.dataset.value); break;
+        case "walk-step": Gallery.stop(); selectWalkthroughStep(slug, Number(t.dataset.idx), Number(t.dataset.value)); break;
         case "calc-reset": resetCalc(slug); break;
         case "copy-spec": copySubpageSpec(slug); break;
         case "download-spec": downloadSubpageSpec(slug); break;
       }
+    });
+
+    document.addEventListener("focusin", evt => {
+      if (state.menuOpen && !evt.target.closest("#projectsMenu, #projectsMenuBtn")) closeProjectsMenu();
     });
 
     // Double-click a project on the workflow map to open its page.
@@ -3497,7 +3428,8 @@
       const t = evt.target;
       if (!t || !t.dataset) return;
       switch (t.dataset.action) {
-        case "project-slider": updateProjectSlider(t.dataset.slug, t.value); break;
+        case "project-search": state.search = t.value; refreshRegister(); break;
+        case "project-slider": Gallery.stop(); updateProjectSlider(t.dataset.slug, t.value); break;
         case "calc-range": updateCalcInput(t.dataset.slug, t.dataset.key, t.value, "range"); break;
         case "calc-num": if (t.value !== "") updateCalcInput(t.dataset.slug, t.dataset.key, t.value, "num"); break;
       }
@@ -3506,6 +3438,8 @@
     document.addEventListener("change", evt => {
       const t = evt.target;
       if (!t || !t.dataset) return;
+      if (t.dataset.action === "filter-sector") setSectorFilter(t.value);
+      if (t.dataset.action === "filter-benefit") setBenefitFilter(t.value);
       if (t.dataset.action === "sort") setSortMode(t.value);
       if (t.dataset.action === "calc-num") {
         // On leaving the box, show the value actually used (clamped to the allowed range).
@@ -3525,17 +3459,31 @@
     let resizeRaf = 0;
     window.addEventListener("resize", () => {
       cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(redrawVisibleCanvases);
+      resizeRaf = requestAnimationFrame(() => { updateSectionNav(); redrawVisibleCanvases(); });
     });
 
     window.addEventListener("DOMContentLoaded", () => {
       syncThemeButton();
       syncLensControls();
+      // Start with three moving parts that visitors can find in the building.
+      // Keep the same order for the gallery, page numbers and next project.
+      const collar = state.projects.findIndex(p => p.slug === "venturi-collars");
+      if (collar > 2) state.projects.splice(2, 0, ...state.projects.splice(collar, 1));
+      addResearchNotes();
       parseHashRoute();
       syncAskaPhysicalOrg();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawVisibleCanvases).catch(() => {});
     });
   </script>
+  <script src="guide.js"></script>
+  <script src="research.js"></script>
+  <script src="studio.js"></script>
+  <script src="shop.js"></script>
+  <script src="objects.js"></script>
+  <script src="note-art.js"></script>
+  <script src="gallery.js"></script>
+  <script src="structure.js"></script>
+  <script src="explorer.js"></script>
   <script src="funi-floors-dock.js"></script>
   <script src="funi-frame-dock.js"></script>
   <script src="optifab-dock.js"></script>
