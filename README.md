@@ -6,6 +6,18 @@
 
 Serve this directory with `python3 -m http.server 8741 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8741/). The site needs no build step. Its scripts, drawing and fonts ship together. The optional public GitHub request adds directory entries for other repositories. The saved library also works when that request fails.
 
+## Exploring a project
+
+The gallery at `#/projects` lets visitors try a mechanism before opening its project page. They can play or pause each illustration, drag the slider, and turn a 3D object by dragging it or using the arrow keys. Home restores the viewing angle.
+
+The gallery and project page share one setting per illustration. The same setting drives each step in the walkthrough and the original engineering diagram. The calculator has separate inputs. Illustrations show how an idea works and use exaggerated proportions. They provide no measurements or test evidence.
+
+- `gallery.js` connects these views and draws only visible studies. `studio.js` projects and shades the objects on a canvas without WebGL. It draws fewer pixels during motion and restores detail after the visitor stops.
+- `shop.js` and `objects.js` define the 15 scenes. A value between 0 and 1 represents the range of each existing diagram control. `note-art.js` contains illustrations for the research notes.
+- When adding a scene, check the movement at both ends of the range. Keep the plain steps in `guide.js` in the same order as the technical walkthrough. A new project can use its original diagram without adding a 3D view.
+
+The first gallery hid the interactive diagrams behind rows of text. A review of the new gallery caught two problems. Visitors needed keyboard rotation, and drawing a long narrow panel delayed the next frame. The renderer now draws only the span between each triangle’s edges. The gallery test checks rotation, playback and whether the drawings change when the controls move.
+
 ## How the explorer works
 
 The building illustrates separate projects. It does not represent a proposed facility or show that these systems have been installed together. The drawing uses relative dimensions.
@@ -13,8 +25,8 @@ The building illustrates separate projects. It does not represent a proposed fac
 - `structure.js` draws the building on a 2D canvas. Rotation, zoom and the exploded view use the same 3D coordinates for the drawing and its selectable parts. The numbered targets take priority where two surfaces overlap.
 - `explorer.js` pairs each target with a project slug and one calculator input. Its example reads the calculator’s `explorerValue`. The project page and drawing share the visitor’s settings until the page reloads.
 - `guide.js` contains a short description, a worked example and a limitation for each of the 15 project pages. Engineering mode uses the projects’ own technical summaries and figures.
-- `research.js` links ten physics notes to their source repositories. Each note describes a model in both reading modes. It has no calculator or physical test rating.
-- `index.html` owns the routes, library, project pages and evidence levels. `dock.css` styles the explorer and both themes. The local Geist fonts use the [SIL Open Font License](fonts/Geist-OFL.txt).
+- `research.js` links each research note to the source revision used for its text. Each note describes a model in both reading modes. It has no calculator or physical test rating.
+- `index.html` owns the routes, library, project pages and evidence levels. `dock.css` styles the explorer and both themes. The local [Geist](fonts/Geist-OFL.txt) and [Source Serif 4](fonts/SourceSerif-OFL.txt) fonts use the SIL Open Font License.
 
 ### Evidence and checks
 
@@ -28,8 +40,18 @@ With Playwright and its browsers available, run these commands against the local
 
 ```sh
 node tests/explorer.cjs
+node tests/gallery.cjs
+node tests/directory.cjs
 BROWSER=webkit node tests/explorer.cjs
+BROWSER=webkit node tests/gallery.cjs
+BROWSER=webkit node tests/directory.cjs
 ```
+
+### Adding a research note
+
+The research notes have their own route at `#/research`. The public directory can change between releases. When the Dock finds a new repository it lists it without a rating. A failed request leaves the saved catalogue intact. The directory test checks later pages and excludes private and site repositories.
+
+Read the source at a specific commit. Add the repository name, full commit hash, topic and both descriptions to `research.js`. In `note-art.js`, add the control label and caption to `NOTE_CONTROLS` and draw the example in `drawNote`. Check both ends of the slider against the caption. Explain any difference between the illustration and the calculation, such as the two moving links used to introduce the six-axis robot.
 
 ### Adding a project
 
@@ -47,17 +69,17 @@ Field names follow the existing plugins (`builderSummary`, `plainExplain`, `kpis
 
 ## Subpages / Routes
 
-These pages describe the versions listed below. The source repositories may have newer work.
+These pages describe the versions listed below. The source repositories may have newer work. The P5 and P6 references refer to dock#8.
 
 - `#/funi-floors` (`funi-floors-dock.js`), 6-domain SIP funicular floor cassette & 313 psf flush collar sizer (v0.1.0 + exact-Q checkerboard/end-interlock study)
 - `#/funi-frame` (`funi-frame-dock.js`), whole-building vibro-thermal funicular data-center shell, 3-tier TES & W45 silica-gel sorption sizer (v0.1.1: IT-power unlocked compute, 41.46 °C re-cooling limit)
 - `#/optifab` (`optifab-dock.js`), whole-campus model, plant gate & 64-byte frame sizer (optifab v0.3.2, pins funi-frame v0.1.1, mirror at optifab.askaconsult.com)
 - `#/venturi-collars` (`venturi-collars-dock.js`), battery-free aeroelastic Venturi collar harvester & pressure-loss sizer (v0.1.0 + cascaded-choke study)
-- `#/impedence-analyzers` (`impedence-analyzers-dock.js`), guarded 7-frequency artifact-rejecting Cole EIS sweep sizer (dock#8 P5 identifiability)
+- `#/impedence-analyzers` (`impedence-analyzers-dock.js`), guarded 7-frequency artifact-rejecting Cole EIS sweep sizer (P5 identifiability)
 - `#/cfrp-truss` (`cfrp-truss-dock.js`), NSM + 45° truss retrofit kit: anchor group, serviceability & epoxy sizer (v0.3.0 + Volkersen study)
 - `#/cfrp-strengthening` (`cfrp-strengthening-dock.js`), open re-runnable ACI 440.2R Track 1 beam checks (matches the worked example and reports a failed service stress check)
 - `#/fibral-rigidity` (`fibral-rigidity-dock.js`), cross-polytope CFRP homogenization sizer: α → Cauchy–Maxwell saturation, uniaxial optimum (PROVEN/VERIFIED n=2..7)
 - `#/cfrp-masts` (`cfrp-masts-dock.js`), snap-locked deployable CFRP boom/mast sizer: mass, specific EI, thermal drift (v0.1.0, -O-safe)
-- `#/graph-fab` (`graph-fab-dock.js`), graphene holding pen: README only, no checker, no claims (dock#8 P6)
+- `#/graph-fab` (`graph-fab-dock.js`), proposed graphene study with a README and no checker or measured results (P6)
 
 The five shop examples in `index.html` use the routes `#/taper-lock-node`, `#/kerf-box-beam`, `#/rapid-geobinder`, `#/mill-eye-dock` and `#/pooled-cut-nest`. The library links to their implementation in this repository.

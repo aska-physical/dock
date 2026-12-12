@@ -31,9 +31,12 @@ async function run() {
     await page.route("https://api.github.com/**", (r) => r.fulfill({ status: 503, body: "offline" }));
     await page.goto(base);
     await page.waitForFunction(() => state.sync.status === "offline");
+    const notes = await page.evaluate(() => Object.keys(RESEARCH_NOTES).length);
+    assert.ok(notes >= 19);
+    const catalogue = 15 + notes;
     assert.equal(await at(".pin").count(), cases.length);
-    assert.equal(await at("#projectCardsList .proj").count(), 25);
-    assert.equal(await at(".research-note").count(), 10);
+    assert.equal(await at("#projectCardsList .proj").count(), catalogue);
+    assert.equal(await at(".research-note").count(), notes);
     assert.equal(await text("#testResult"), "1 flat vs 7 hollow");
     for (const slug of ["funi-frame", "funi-floors"]) {
       assert.match(await text("#proj-" + slug + " .proof"), /Modeled only/);
@@ -106,12 +109,12 @@ async function run() {
     assert.equal(await at("#subpageCalcOutputs").count(), 0);
     await at('[data-action="more-notes"]').click();
     await at("#projectSearch").waitFor();
-    assert.equal(await at(".proj").count(), 10);
+    assert.equal(await at(".proj").count(), notes);
     await at("#projectSearch").fill("zzzzzzz");
     await at(".empty button").click();
-    assert.equal(await at(".proj").count(), 25);
+    assert.equal(await at(".proj").count(), catalogue);
     assert.deepEqual(errors, []);
-    console.log("Search, physics notes, unrated records and filter reset pass.");
+    console.log("Search, research notes, unrated records and filter reset pass.");
   } finally {
     await browser.close();
   }

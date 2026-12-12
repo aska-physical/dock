@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Dock · ASKA Physical · Interactive engineering projects</title>
-  <meta name="description" content="Explore ASKA Physical’s construction and manufacturing research in an interactive building. Try the models and see what each project has tested." />
-  <meta name="theme-color" content="#081629" />
+  <meta name="description" content="Explore ASKA Physical’s engineering and physics research. Take apart a data centre, try a model and see what each project has tested." />
+  <meta name="theme-color" content="#141716" />
   <!-- Link previews: Open Graph + X cards -->
   <meta property="og:title" content="The Dock · ASKA Physical: Interactive engineering projects" />
-  <meta property="og:description" content="Explore ASKA Physical’s construction and manufacturing research in an interactive building. Try the models and see what each project has tested." />
+  <meta property="og:description" content="Explore ASKA Physical’s engineering and physics research. Take apart a data centre, try a model and see what each project has tested." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dock.askaconsult.com/" />
   <meta property="og:site_name" content="The Dock · ASKA Physical" />
   <meta property="og:image" content="https://dock.askaconsult.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The Dock by ASKA Physical. A cutaway data centre with its roof lifted and steel beams highlighted in orange." />
+  <meta property="og:image:alt" content="The Dock by ASKA Physical. A cutaway data centre with its roof lifted and steel beams highlighted in copper." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Dock · ASKA Physical: Interactive engineering projects" />
-  <meta name="twitter:description" content="Explore ASKA Physical’s construction and manufacturing research in an interactive building. Try the models and see what each project has tested." />
+  <meta name="twitter:description" content="Explore ASKA Physical’s engineering and physics research. Take apart a data centre, try a model and see what each project has tested." />
   <meta name="twitter:image" content="https://dock.askaconsult.com/og-image.png" />
-  <meta name="twitter:image:alt" content="The Dock by ASKA Physical. A cutaway data centre with its roof lifted and steel beams highlighted in orange." />
+  <meta name="twitter:image:alt" content="The Dock by ASKA Physical. A cutaway data centre with its roof lifted and steel beams highlighted in copper." />
 
   <!-- Apply the saved (or system) theme before first paint, so there is no flash. -->
   <script>
@@ -270,24 +270,13 @@
     .icon-btn:hover { border-color: var(--fg); }
     .icon-btn svg { width: 18px; height: 18px; }
 
-    .chip {
-      flex: none; display: inline-flex; align-items: center; gap: 8px;
-      height: 34px; padding: 0 12px; border-radius: var(--r);
-      border: 1px solid var(--border); background: var(--bg-elevated);
-      font-size: 13.5px; font-weight: 600; color: var(--fg-muted); white-space: nowrap;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .chip:hover { border-color: var(--fg); color: var(--fg); }
-    .chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-    .chip[aria-pressed="true"]::before { content: ""; width: 6px; height: 6px; background: var(--accent); }
-
     .tag {
       display: inline-flex; align-items: center; min-height: 26px; padding: 3px 9px;
       border: 1px solid var(--border-strong); background: transparent;
       font: 600 11.5px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted);
     }
 
-    /* ---------- proof meter: 5 status lights, more lit = more proven ---------- */
+    /* Evidence levels */
     .tone-r5 { --tone: var(--tone-5); }
     .tone-r4 { --tone: var(--tone-4); }
     .tone-r3 { --tone: var(--tone-3); }
@@ -310,7 +299,7 @@
     .proof-lg .meter { gap: 3px; }
     .proof-lg .meter i { width: 14px; height: 24px; }
 
-    /* ---------- range sliders: a fader with an orange index line ---------- */
+    /* Range sliders */
     .range {
       -webkit-appearance: none; appearance: none; width: 100%; height: 30px;
       background: transparent; cursor: pointer; margin: 0; --pct: 50%;
@@ -410,7 +399,6 @@
       .nav-link { padding: 0 6px; }
       .site-header .icon-btn { width: 34px; height: 34px; }
     }
-    @media (max-width: 340px) { #projectsMenuBtn svg { display: none; } }
 
     /* projects menu */
     .menu-panel {
@@ -542,12 +530,8 @@
       .insp-actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     }
 
-    /* filters: a control strip */
+    /* filters */
     .filters { display: grid; gap: 12px; margin-bottom: 16px; padding: 16px 18px; background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .filter-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .filter-label { flex: none; width: 92px; color: var(--fg-faint); }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-    .filter-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
     .result-count { color: var(--fg-muted); }
     .result-count b { color: var(--fg); font-weight: 700; }
     .filter-tools { display: flex; align-items: center; gap: 16px; }
@@ -561,36 +545,6 @@
       background-position: calc(100% - 16px) 15px, calc(100% - 11px) 15px;
       background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
     }
-    @media (max-width: 720px) {
-      .filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
-      .filter-label { width: auto; }
-      .filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px; }
-      .filter-chips::-webkit-scrollbar { display: none; }
-    }
-
-    /* project register: one row per project, like a schedule on a drawing */
-    .register { display: grid; }
-    .proj { position: relative; background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .proj + .proj { border-top: 0; }
-    .proj::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: transparent; transition: background 0.15s; z-index: 1; }
-    .proj:hover::before, .proj:focus-within::before { background: var(--accent); }
-    .proj-main {
-      display: grid; grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1.3fr) 200px;
-      grid-template-areas: "idx text stats side"; gap: 32px; padding: 26px 28px 26px 22px; align-items: start;
-    }
-    .proj-idx { grid-area: idx; font: 900 1.7rem/1 var(--font-display); font-stretch: 125%; color: var(--border-strong); letter-spacing: -0.02em; padding-top: 2px; }
-    .proj-text { grid-area: text; min-width: 0; }
-    .proj-main > .stats, .proj-main > .fine { grid-area: stats; }
-    .proj-side { grid-area: side; }
-    .proj-eyebrow { color: var(--fg-faint); }
-    .proj h3 { font-size: 1.7rem; font-stretch: 115%; margin-top: 10px; }
-    .proj h3 a { text-decoration: none; }
-    .proj h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 5px; }
-    .proj-title { font-size: 14px; color: var(--fg-muted); margin-top: 6px; line-height: 1.4; }
-    .proj-summary {
-      margin-top: 12px; font-size: 15px; line-height: 1.6;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
     .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .stat { border-left: 1px solid var(--border-strong); padding-left: 14px; min-width: 0; position: relative; }
     .stat::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 22px; background: var(--accent); }
@@ -601,27 +555,9 @@
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
     .stat-cite { font: 500 11.5px/1.4 var(--font-mono); color: var(--fg-faint); margin-top: 6px; overflow-wrap: anywhere; }
-    .proj-side { display: flex; flex-direction: column; gap: 18px; }
-    .mini-label { color: var(--fg-faint); margin-bottom: 10px; }
-    .proj-actions { display: flex; flex-direction: column; gap: 8px; }
-    .proj-model { border-top: 1px solid var(--border); padding: 22px 28px 26px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; background: var(--bg); }
-    .card-canvas { width: 100%; height: 260px; }
-    .model-howto { font-size: 13.5px; line-height: 1.55; color: var(--fg-muted); margin-bottom: 16px; }
-    .model-open { display: inline-block; margin-top: 18px; font-size: 14px; }
     .empty {
       padding: 40px 24px; text-align: center; border: 1px dashed var(--border-strong);
       color: var(--fg-muted); background: var(--bg-elevated);
-    }
-    @media (max-width: 1080px) {
-      .proj-main { grid-template-columns: 52px minmax(0, 1fr) 200px; grid-template-areas: "idx text side" "idx stats side"; gap: 24px 28px; }
-    }
-    @media (max-width: 680px) {
-      .proj-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "idx" "text" "stats" "side"; gap: 18px; padding: 20px 20px 22px; }
-      .proj-idx { font-size: 1.15rem; margin-bottom: -10px; }
-      .proj-actions { flex-direction: row; }
-      .proj-actions .btn { flex: 1; padding: 0 10px; }
-      .proj-model { grid-template-columns: 1fr; padding: 16px 20px 20px; }
-      .card-canvas { height: 220px; }
     }
     @media (max-width: 420px) { .stats { grid-template-columns: 1fr; gap: 16px; } }
 
@@ -676,31 +612,8 @@
     .page-head h1 { font-size: clamp(2rem, 6vw, 5.2rem); font-weight: 900; margin-top: 30px; overflow-wrap: break-word; hyphens: manual; }
     .page-subtitle { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 500; color: var(--fg-muted); margin-top: 16px; max-width: 58ch; line-height: 1.4; }
     .page-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.65; margin-top: 24px; max-width: 66ch; }
-    .page-alt { margin-top: 18px; max-width: 66ch; border: 1px solid var(--border-strong); background: var(--bg-elevated); }
-    .page-alt summary {
-      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 16px; font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg);
-    }
-    .page-alt summary::-webkit-details-marker { display: none; }
-    .page-alt summary::after { content: "+"; font: 600 18px/1 var(--font-mono); color: var(--accent); }
-    .page-alt[open] summary::after { content: "\2212"; }
-    .page-alt p { padding: 0 16px 14px; font-size: 14px; line-height: 1.6; color: var(--fg-muted); }
     .page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    /* title block, as in the corner of an engineering drawing */
-    .title-block { margin: 0; background: var(--bg-elevated); border: 1px solid var(--border-strong); }
-    .title-block > div { display: grid; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--border); }
-    .title-block > div:first-child { border-top: 0; padding: 18px 18px 18px; }
-    .tb-k { color: var(--fg-faint); }
-    .title-block dd { margin: 0; font-weight: 600; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
-    .tb-desc { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 400; line-height: 1.5; color: var(--fg-muted); }
-    .tb-note { font: 500 12.5px/1.5 var(--font-mono) !important; color: var(--fg-muted); }
-    .title-block dd a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
-    .tb-row2 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; padding: 0 !important; }
-    .tb-row2 > div { display: grid; gap: 8px; padding: 14px 18px; min-width: 0; }
-    .tb-row2 > div + div { border-left: 1px solid var(--border); }
-    @media (max-width: 1040px) { .page-head-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .title-block { max-width: 560px; } }
-    @media (max-width: 480px) { .page-head h1 { font-size: clamp(1.6rem, 8.2vw, 2.1rem); font-stretch: 112%; } }
-
+    /* Project section navigation */
     .subnav { position: sticky; top: var(--header-h); z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border-strong); }
     @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) and (background: color-mix(in srgb, red 50%, transparent)) {
       .subnav {
@@ -932,11 +845,12 @@
         <img class="brand-mark" src="mark.svg" width="36" height="36" alt="">
         <span class="brand-text"><span class="brand-name">ASKA <span>Physical</span></span></span>
       </a>
-      <button type="button" class="nav-link nav-explore" data-action="goto-index-section" data-target="explorer">Explorer</button>
-      <button id="projectsMenuBtn" type="button" class="nav-link" data-action="toggle-menu" aria-expanded="false" aria-controls="projectsMenu">
-        Projects
+      <button type="button" class="nav-link nav-explore" data-action="goto-index-section" data-target="explorer">Building</button>
+      <button type="button" class="nav-link nav-gallery" data-action="goto-index-section" data-target="projectsSection">Projects</button>
+      <button id="projectsMenuBtn" type="button" class="nav-link" aria-label="Project directory" data-action="toggle-menu" aria-expanded="false" aria-controls="projectsMenu">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
       </button>
+      <a href="#/research" class="nav-link nav-research" data-action="goto-index-section" data-target="projectsSection" data-kind="notes">Research notes</a>
       <button type="button" class="nav-link nav-proof" data-action="goto-index-section" data-target="proofSection">Evidence</button>
 
       <div class="header-tools">
@@ -962,8 +876,8 @@
     <section class="explorer ink" id="explorer" aria-labelledby="explorerTitle">
       <div class="container lab">
         <div class="intro">
-          <div class="eyeline">Open industrial research</div>
-          <h1 id="explorerTitle">The Dock<span aria-hidden="true">.</span></h1>
+          <div class="eyeline">ASKA Physical Research</div>
+          <h1 id="explorerTitle">The Dock</h1>
           <p id="introText">Pick a part of this data centre to explore ASKA Physical’s research. Change a value to see what the model predicts.</p>
           <div id="routeNotice" class="route-notice" hidden></div>
         </div>
@@ -1006,7 +920,7 @@
           </div>
           <div class="study-actions">
             <a id="studyLink" class="btn btn-accent">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            <button type="button" data-action="scroll-to" data-target="projectsSection">All projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+            <button type="button" data-action="goto-index-section" data-target="projectsSection">All projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
           </div>
         </div>
       </div>
@@ -1016,21 +930,22 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyeline">Project library</div>
-            <h2 id="projectsHeading">Projects and research</h2>
+            <div class="eyeline">Research gallery</div>
+            <h2 id="projectsHeading">Projects &amp; research notes</h2>
           </div>
           <label class="search-field">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
             <input id="projectSearch" type="search" data-action="project-search" placeholder="Search projects" aria-label="Search projects">
           </label>
         </div>
+        <div id="filterBar" class="filters"></div>
+        <div class="browse"><span id="resultCount" class="result-count" aria-live="polite"></span>
         <details class="workflow">
-          <summary>Browse by stage of construction</summary>
+          <summary>Explore construction stages</summary>
           <div class="flow-rail" aria-hidden="true"><span>Raw material</span><span class="rail"></span><span>Running building</span></div>
           <div id="stageMap" class="stage-map" role="group" aria-label="Projects by workflow stage"></div>
           <div id="bayInspector" class="inspector" aria-live="polite"></div>
-        </details>
-        <div id="filterBar" class="filters"></div>
+        </details></div>
         <div id="projectCardsList" class="register"></div>
       </div>
     </section>
@@ -1077,7 +992,7 @@
           <img class="brand-mark" src="mark.svg" width="36" height="36" alt="">
           <span class="brand-text"><span class="brand-name">ASKA <span>Physical</span></span></span>
         </a>
-        <p>ASKA Physical’s construction, manufacturing and physics research.</p>
+        <p>ASKA Physical’s research in construction, manufacturing, physics and computing.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="#/">Overview</a>
@@ -1128,7 +1043,7 @@
         sliderLabel: "Crane Lowering & Wedge Engagement",
         sliderMin: 0,
         sliderMax: 100,
-        sliderDefault: 70,
+        sliderDefault: 25,
         sliderUnit: "% engaged",
         presets: [
           { label: "Crane Approach (15%)", val: 15 },
@@ -1531,7 +1446,7 @@
       sliderValues: {},
       calcValues: {},
       activeStepIdx: -1,
-      expanded: new Set(),
+      kind: "all",
       menuOpen: false,
       sync: { status: "pending", repoCount: 0, fallbackCount: 0 },
       copiedSlug: null
@@ -1657,7 +1572,11 @@
     /* ========================================================================
        4. HASH ROUTER (#/ and #/<slug>; #/project/<slug> and #/projects/<slug> also work)
        ======================================================================== */
-    let pendingIndexScroll = null;
+    // The router scrolls after the target section exists. Restoring an earlier
+    // scroll position during a reload can otherwise take WebKit back to the hero.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const sectionRoutes = new Map([["#/projects","projectsSection"],["#/research","projectsSection"],["#/evidence","proofSection"]]);
+    const indexSection = () => sectionRoutes.get(window.location.hash);
 
     function routeSlugFromHash() {
       const raw = (window.location.hash || "#/").replace(/^#\/?/, "").trim();
@@ -1667,7 +1586,7 @@
     }
 
     function resolveRoute() {
-      const cleaned = routeSlugFromHash();
+      const cleaned = indexSection() ? "" : routeSlugFromHash();
       state.requestedSlug = cleaned || null;
       if (!cleaned) {
         state.currentRouteSlug = null;
@@ -1680,14 +1599,17 @@
     function parseHashRoute() {
       closeProjectsMenu();
       resolveRoute();
+      // Preserve topic and search when a visitor returns from a matching entry.
+      if (indexSection() === "projectsSection" && (location.hash === "#/research") !== (state.kind === "notes")) {
+        resetFilters(location.hash === "#/research" ? "notes" : "all");
+      }
       state.activeStepIdx = -1;
       renderApp();
-      if (!state.currentRouteSlug && pendingIndexScroll) {
-        const id = pendingIndexScroll;
-        pendingIndexScroll = null;
-        requestAnimationFrame(() => scrollToSubSection(id));
+      if (indexSection()) {
+        const id = indexSection();
+        requestAnimationFrame(() => scrollToSubSection(id, true));
       } else {
-        window.scrollTo(0, 0);
+        window.scrollTo({top:0,behavior:"instant"});
       }
     }
 
@@ -1695,19 +1617,28 @@
       window.location.hash = slug ? `#/${slug}` : "#/";
     }
 
-    function goToIndexSection(sectionId) {
+    function goToIndexSection(sectionId, kind = "all") {
       closeProjectsMenu();
-      if (!state.currentRouteSlug) { scrollToSubSection(sectionId); return; }
-      pendingIndexScroll = sectionId;
-      window.location.hash = "#/";
+      const gallery = sectionId === "projectsSection";
+      const hash = gallery ? galleryHash(kind) : sectionId === "proofSection" ? "#/evidence" : "#/";
+      if (gallery) resetFilters(kind);
+      if (!state.currentRouteSlug) {
+        if (window.location.hash !== hash) history.replaceState(null,"",hash);
+        state.requestedSlug = null;
+        if (gallery) refreshRegister();
+        renderRouteNotice();
+        scrollToSubSection(sectionId);
+        return;
+      }
+      window.location.hash = hash;
     }
 
-    function scrollToSubSection(sectionId) {
+    function scrollToSubSection(sectionId, instant=false) {
       const el = document.getElementById(sectionId);
       if (!el) return;
       el.tabIndex = -1;
       el.focus({ preventScroll: true });
-      el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      el.scrollIntoView({ behavior: instant ? "instant" : prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     }
 
     window.addEventListener("hashchange", parseHashRoute);
@@ -1720,10 +1651,10 @@
        ======================================================================== */
     function makeFallbackProject(repo) {
       const name = repo.name;
-      const nice = name.replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const nice = name.replace(/-certs$/, "").replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
       return {
         slug: name,
-        shortName: nice.slice(0, 24),
+        shortName: nice,
         title: nice,
         sector: "Other repositories",
         station: "",
@@ -1737,18 +1668,18 @@
         kpis: [],
         metrics: [],
         visualType: null,
-        externalRepoUrl: repo.html_url,
+        externalRepoUrl: "https://github.com/aska-physical/" + encodeURIComponent(name),
         untested: "Everything. This repository has no Dock write-up, so no claim from it is shown or rated here."
       };
     }
 
-    // Physics notes have two summaries and a source, but no experiment or rating.
+    // Research notes explain calculations and never carry a physical test rating.
     function addResearchNotes() {
       if (typeof RESEARCH_NOTES === "undefined") return;
       for (const [slug, note] of Object.entries(RESEARCH_NOTES)) {
         if (state.projects.some(p => p.slug === slug)) continue;
         state.projects.push({
-          slug, shortName: note.name, title: note.title, sector: "Physics research",
+          slug, shortName: note.name, title: note.title, sector: "Research notes", topic:note.topic, revision:note.revision,
           researchNote: true, builderSummary: note.plain, engineerSummary: note.technical,
           externalRepoUrl: "https://github.com/aska-physical/" + slug
         });
@@ -1757,14 +1688,26 @@
 
     async function syncAskaPhysicalOrg() {
       try {
-        const res = await fetch("https://api.github.com/orgs/aska-physical/repos?per_page=50&sort=updated", {
-          headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const repos = await res.json();
-        // Website and profile repositories are outside the research library.
+        // No credentials. Only the organisation's public research belongs here.
+        // Assemble the entire list first so a failed page cannot leave half a sync.
         const ignore = new Set(["dock", "the-dock", "aska-physical.github.io", ".github", "aska-site", "shahid-site"]);
-        const live = (Array.isArray(repos) ? repos : []).filter(r => r && r.name && !ignore.has(r.name.toLowerCase()));
+        const publicRepos = new Map();
+        for (let page = 1; ; page++) {
+          const res = await fetch(`https://api.github.com/orgs/aska-physical/repos?type=public&sort=created&per_page=100&page=${page}`, {
+            headers: { "Accept": "application/vnd.github+json" }, credentials: "omit"
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const batch = await res.json();
+          if (!Array.isArray(batch)) throw new Error("Missing repository list");
+          const previousSize = publicRepos.size;
+          for (const repo of batch) {
+            if (!repo?.name || repo.private || (repo.visibility && repo.visibility !== "public")) continue;
+            const key = repo.name.toLowerCase();
+            if (!ignore.has(key)) publicRepos.set(key,repo);
+          }
+          if (batch.length < 100 || (page > 1 && publicRepos.size === previousSize)) break;
+        }
+        const live = [...publicRepos.values()];
         const existing = new Set(state.projects.map(p => p.slug.toLowerCase()));
         let added = 0;
         live.forEach(repo => {
@@ -2198,7 +2141,7 @@
         btn.innerHTML = state.theme === "light" ? ICONS.moon : ICONS.sun;
       }
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", "#081629");
+      if (meta) meta.setAttribute("content", "#141716");
     }
 
     function setLens(lens) {
@@ -2236,25 +2179,31 @@
       state.sortMode = mode === "proof" ? "proof" : "default";
       refreshRegister();
     }
-    function clearFilters() {
+    const galleryHash = kind => kind === "notes" ? "#/research" : "#/projects";
+    function resetFilters(kind = "all") {
+      state.kind = kind;
       state.search = $("#projectSearch").value = "";
       state.sectorFilter = "All";
       state.benefitFilter = "All";
+    }
+    function clearFilters() {
+      resetFilters();
       refreshRegister();
     }
     function showBenefit(tag) {
-      state.search = $("#projectSearch").value = "";
+      resetFilters();
       state.benefitFilter = tag;
-      state.sectorFilter = "All";
       refreshRegister();
       scrollToSubSection("projectsSection");
     }
     function refreshRegister() {
+      const hash = galleryHash(state.kind);
+      if (!state.currentRouteSlug && location.hash !== hash) history.replaceState(null, "", hash);
+      updateSectionNav();
       withFocusKept(() => {
         renderFilters();
         renderProjectCards();
       });
-      requestAnimationFrame(drawIndexCardCanvases);
     }
 
     function toggleProjectsMenu(force) {
@@ -2330,9 +2279,11 @@
 
     function updateSectionNav() {
       const marker = Math.max($(".site-header").offsetHeight + 60, window.innerHeight * 0.36);
-      const selected = state.currentRouteSlug ? "#projectsMenuBtn"
+      const isNote = state.currentRouteSlug ? getProject(state.currentRouteSlug).researchNote : state.kind === "notes";
+      const galleryNav = isNote && $(".nav-research").offsetWidth ? ".nav-research" : ".nav-gallery";
+      const selected = state.currentRouteSlug ? galleryNav
         : $("#proofSection").getBoundingClientRect().top <= marker ? ".nav-proof"
-        : $("#projectsSection").getBoundingClientRect().top <= marker ? "#projectsMenuBtn" : ".nav-explore";
+        : $("#projectsSection").getBoundingClientRect().top <= marker ? galleryNav : ".nav-explore";
       $$(".site-header .nav-link").forEach(btn => {
         const value = btn.matches(selected) ? "location" : "false";
         if (btn.getAttribute("aria-current") !== value) btn.setAttribute("aria-current",value);
@@ -2385,7 +2336,7 @@
           </div>
           <div class="menu-groups">
             ${groups.map(sector => `
-              <div class="menu-group${sector==="Physics research" ? " physics-links" : ""}">
+              <div class="menu-group${sector==="Research notes" ? " physics-links" : ""}">
                 <div class="menu-group-title">${esc(sector)}</div>
                 ${bySector.get(sector).map(p => `
                   <a href="#/${esc(p.slug)}" class="menu-item"${state.currentRouteSlug === p.slug ? ' aria-current="page"' : ""}>
@@ -2413,7 +2364,6 @@
       renderProjectCards();
       renderRungLegend();
       renderBenefitLegend();
-      requestAnimationFrame(drawIndexCardCanvases);
     }
 
     function renderRouteNotice() {
@@ -2529,9 +2479,10 @@
     function visibleProjects() {
       const terms = state.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let list = state.projects.filter(p =>
-        terms.every(term => [p.shortName,p.slug,p.sector,p.title,stationName(p),p.builderSummary,p.engineerSummary,
+        terms.every(term => [p.shortName,p.slug,p.sector,p.topic,p.title,stationName(p),p.builderSummary,p.engineerSummary,
           guideFor(p)?.summary,guideFor(p)?.title].join(" ").toLowerCase().includes(term)) &&
-        (state.sectorFilter === "All" || p.sector === state.sectorFilter) &&
+        (state.kind === "all" || (state.kind === "notes" ? p.researchNote : !p.researchNote)) &&
+        (state.sectorFilter === "All" || (p.topic || p.sector) === state.sectorFilter) &&
         (state.benefitFilter === "All" || (p.kpis || []).some(k => k.tag === state.benefitFilter))
       );
       if (state.sortMode === "proof") {
@@ -2545,126 +2496,39 @@
     function renderFilters() {
       const bar = document.getElementById("filterBar");
       if (!bar) return;
-      const sectors = ["All", ...new Set(state.projects.map(p => p.sector))];
-      if (!sectors.includes(state.sectorFilter)) state.sectorFilter = "All";
-      const benefits = ["All", ...KPI_TAGS.filter(t => state.projects.some(p => (p.kpis || []).some(k => k.tag === t)))];
-      if (!benefits.includes(state.benefitFilter)) state.benefitFilter = "All";
-      const shown = visibleProjects().length;
-      const chip = (action, value, current, label) =>
-        `<button type="button" class="chip" data-action="${action}" data-value="${esc(value)}" aria-pressed="${value === current}">${esc(label)}</button>`;
-      const filtered = state.search || state.sectorFilter !== "All" || state.benefitFilter !== "All";
+      const workflow = document.querySelector(".workflow");
+      workflow.hidden = state.kind === "notes";
+      if (workflow.hidden) workflow.open = false;
+      const topics = state.projects.filter(p=>state.kind==="all" || (state.kind==="notes" ? p.researchNote : !p.researchNote));
+      const sectors = ["All", ...new Set(topics.map(p=>p.topic || p.sector))];
+      const benefits = ["All", ...KPI_TAGS.filter(t=>state.projects.some(p=>p.kpis?.some(k=>k.tag===t)))];
+      const filtered = state.search || state.sectorFilter!=="All" || state.benefitFilter!=="All";
+      const options = (list, active, label) => list.map(v =>
+        `<option value="${esc(v)}"${active===v?' selected':''}>${esc(v==="All"?label:v)}</option>`).join("");
       bar.innerHTML = `
-        <div class="filter-row">
-          <span class="filter-label" id="flIndustry">Topic</span>
-          <div class="filter-chips" role="group" aria-labelledby="flIndustry">
-            ${sectors.map(s => chip("filter-sector", s, state.sectorFilter, s === "All" ? "All topics" : s)).join("")}
-          </div>
+        <div class="categories" role="group" aria-label="Filter by type">
+          ${[["all","All"],["projects","Projects"],["notes","Research notes"]].map(([value,label])=>
+            `<button type="button" data-action="filter-kind" data-value="${value}" aria-pressed="${state.kind===value}">${label}</button>`).join("")}
         </div>
-        <div class="filter-row">
-          <span class="filter-label" id="flBenefit">Improves</span>
-          <div class="filter-chips" role="group" aria-labelledby="flBenefit">
-            ${benefits.map(b => chip("filter-benefit", b, state.benefitFilter, b === "All" ? "Anything" : b)).join("")}
-          </div>
-        </div>
-        <div class="filter-foot">
-          <span class="result-count" aria-live="polite">Showing <b>${shown}</b> of ${state.projects.length} entries</span>
-          <span class="filter-tools">
-            ${filtered ? `<button type="button" class="link" data-action="clear-filters">Clear filters</button>` : ""}
-            <label class="sort">Sort
-              <select class="select" data-action="sort">
-                <option value="default"${state.sortMode === "default" ? " selected" : ""}>Standard order</option>
-                <option value="proof"${state.sortMode === "proof" ? " selected" : ""}>By evidence level</option>
-              </select>
-            </label>
-          </span>
+        <div class="filter-tools">
+          ${filtered?`<button type="button" class="link" data-action="clear-filters">Clear filters</button>`:""}
+          <select class="select" aria-label="Topic" data-action="filter-sector">${options(sectors,state.sectorFilter,"All topics")}</select>
+          ${state.kind==="notes"?"":`
+            <select class="select" aria-label="Improves" data-action="filter-benefit">${options(benefits,state.benefitFilter,"All benefits")}</select>
+            <select class="select" aria-label="Sort" data-action="sort">
+              <option value="default"${state.sortMode==="default"?" selected":""}>Default order</option>
+              <option value="proof"${state.sortMode==="proof"?" selected":""}>By evidence</option>
+            </select>`}
         </div>`;
     }
 
     function renderProjectCards() {
       const grid = document.getElementById("projectCardsList");
-      if (!grid) return;
       const list = visibleProjects();
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">No matches. Try another search or clear the filters. <button type="button" class="link" data-action="clear-filters">Clear filters</button></div>`;
-        return;
-      }
-      grid.innerHTML = list.map(cardHTML).join("");
-      list.forEach(p => {
-        const r = document.getElementById(`card-slider-${p.slug}`);
-        if (r) setRangeFill(r);
-      });
-    }
-
-    function cardHTML(p) {
-      const summary = description(p);
-      if (p.researchNote) return `
-        <article class="proj research-note" id="proj-${esc(p.slug)}">
-          <div>
-            <div class="proj-eyebrow">Physics research</div>
-            <h3><a href="#/${esc(p.slug)}">${esc(p.shortName)}</a></h3>
-            <div class="proj-title">${esc(p.title)}</div>
-          </div>
-          <p>${esc(summary)}</p>
-          <a class="btn btn-secondary btn-sm" href="#/${esc(p.slug)}">Read note →</a>
-        </article>`;
-      const stats = cardStats(p);
-      const model = hasModel(p);
-      const open = model && state.expanded.has(p.slug);
-      const val = state.sliderValues[p.slug] ?? p.sliderDefault;
-      const where = state.lens === "builder" ? p.sector : [p.sector, stationName(p)].filter(Boolean).join(" · ");
-      return `
-        <article class="proj" id="proj-${esc(p.slug)}">
-          <div class="proj-main">
-            <div class="proj-idx" aria-hidden="true">${String(state.projects.indexOf(p) + 1).padStart(2, "0")}</div>
-            <div class="proj-text">
-              <div class="proj-eyebrow">${esc(where)}</div>
-              <h3><a href="#/${esc(p.slug)}">${esc(p.shortName)}</a></h3>
-              <div class="proj-title">${esc(subtitle(p))}</div>
-              <p class="proj-summary">${esc(summary)}</p>
-            </div>
-            <div class="stats">${stats.map(statHTML).join("") || `<p class="fine">${p.fallback ? "No Dock write-up yet, so no numbers are shown." : "No headline numbers yet."}</p>`}</div>
-            <div class="proj-side">
-              <div><div class="mini-label">Evidence</div>${proofHTML(p)}</div>
-              <div class="proj-actions">
-                <a class="btn btn-primary btn-sm" href="#/${esc(p.slug)}">See details →</a>
-                ${model ? `<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-model" data-slug="${esc(p.slug)}" aria-expanded="${open}" aria-controls="model-${esc(p.slug)}">${open ? "Hide the model" : "Try the model"}</button>` : ""}
-              </div>
-            </div>
-          </div>
-          ${model ? `
-          <div class="proj-model" id="model-${esc(p.slug)}"${open ? "" : " hidden"}>
-            <div class="canvas-frame"><canvas id="card-canvas-${esc(p.slug)}" class="card-canvas" role="img" aria-label="${esc(canvasLabel(p, val))}"></canvas></div>
-            <div>
-              <p class="model-howto">${esc(p.howToRead || "")}</p>
-              <div class="slider-head">
-                <label for="card-slider-${esc(p.slug)}">${esc(p.sliderLabel)}</label>
-                <output id="card-val-${esc(p.slug)}" for="card-slider-${esc(p.slug)}">${esc(formatSliderValue(p, val))}</output>
-              </div>
-              <input type="range" class="range" id="card-slider-${esc(p.slug)}" data-action="project-slider" data-slug="${esc(p.slug)}"
-                     min="${p.sliderMin}" max="${p.sliderMax}" step="${sliderStep(p)}" value="${val}" />
-              <div class="presets">${(p.presets || []).map(pre => `<button type="button" class="preset" data-action="preset" data-slug="${esc(p.slug)}" data-value="${pre.val}">${esc(pre.label)}</button>`).join("")}</div>
-              <a class="link model-open" href="#/${esc(p.slug)}">Open the full walkthrough and calculator →</a>
-            </div>
-          </div>` : ""}
-        </article>`;
-    }
-
-    function toggleCardModel(slug) {
-      const p = getProject(slug);
-      const open = !state.expanded.has(slug);
-      if (open) state.expanded.add(slug); else state.expanded.delete(slug);
-      const panel = document.getElementById(`model-${slug}`);
-      const btn = document.querySelector(`[data-action="toggle-model"][data-slug="${CSS.escape(slug)}"]`);
-      if (panel) panel.hidden = !open;
-      if (btn) {
-        btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? "Hide the model" : "Try the model";
-      }
-      if (open) {
-        const range = document.getElementById(`card-slider-${slug}`);
-        if (range) setRangeFill(range);
-        requestAnimationFrame(() => drawProjectCanvas(document.getElementById(`card-canvas-${slug}`), p));
-      }
+      $("#resultCount").textContent = list.length + " of " + state.projects.length + " entries";
+      grid.innerHTML = list.length ? list.map(Gallery.card).join("") :
+        `<div class="empty">No matches. Try another search or clear the filters. <button type="button" class="link" data-action="clear-filters">Clear filters</button></div>`;
+      Gallery.mount(grid);
     }
 
     function renderRungLegend() {
@@ -2742,48 +2606,36 @@
       const isBuilder = state.lens === "builder";
       const guide = guideFor(p);
       const lede = description(p);
-      const alt = isBuilder ? p.engineerSummary : (guide?.summary || p.builderSummary);
-      const altLabel = isBuilder ? "Engineering summary" : "Plain-language summary";
-      const station = stationName(p);
-
       const head = `
-        <header class="page-head ink gridded">
+        <header class="page-head ink">
           <div class="container">
-            <nav class="crumbs" aria-label="Breadcrumb">
-              <a href="#/" data-action="goto-index-section" data-target="projectsSection">${ICONS.back}All projects</a><span aria-hidden="true">/</span><span>${esc(p.sector)}</span>
-            </nav>
+            <div class="page-ribbon">
+              <nav class="crumbs" aria-label="Breadcrumb">
+                <a href="#/projects" data-action="goto-index-section" data-target="projectsSection">${ICONS.back}All projects</a>
+                <span aria-hidden="true">/</span><span>${esc(p.topic || p.sector)}</span>
+              </nav>
+              ${Gallery.pagination(p)}
+            </div>
             <div class="page-head-grid">
-              <div>
+              <div class="description">
+                ${p.fallback?"":proofHTML(p)}
                 <h1 class="caps">${esc(p.shortName)}</h1>
                 <p class="page-subtitle">${esc(subtitle(p))}</p>
                 <p class="page-lede">${esc(lede)}</p>
-                ${alt && alt !== lede ? `<details class="page-alt"><summary>${altLabel}</summary><p>${esc(alt)}</p></details>` : ""}
                 ${p.researchNote ? `
-                  <div class="page-actions"><a class="btn btn-accent" href="${esc(repoUrl)}" target="_blank" rel="noopener">Read the source on GitHub ↗</a></div>
+                  <div class="page-actions"><a class="btn btn-accent" href="${esc(repoUrl)}" target="_blank" rel="noopener">View repository ↗</a>
+                    <button type="button" class="link" data-action="more-notes">All research notes →</button></div>
+                  <aside class="note-card"><p>This sketch illustrates the idea. The <a href="${esc(repoUrl)}/blob/${esc(p.revision)}/README.md" target="_blank" rel="noopener">project record</a> describes the calculations. This note has no physical test rating.</p></aside>
                 ` : p.fallback || !p.calcConfig ? `
-                  <div class="notice"><strong>No Dock page yet.</strong> This repository is on GitHub but has not been written up here, so it has no rating, numbers or calculator on the Dock.</div>
-                  <div class="page-actions"><a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-secondary" href="#/">All projects</a></div>
+                  <div class="notice">This repository has no project page or evidence rating yet.</div>
+                  <div class="page-actions"><a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener">View on GitHub ↗</a></div>
                 ` : `
                   <div class="page-actions">
-                    <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="${isBuilder ? "sec-workbench" : "sec-sizer"}">${isBuilder ? "Try the diagram" : "Run your numbers"} <span aria-hidden="true">→</span></button>
+                    <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="${isBuilder?"sec-workbench":"sec-sizer"}">${isBuilder?"How it works":"Run your numbers"} <span aria-hidden="true">↓</span></button>
                     <a class="btn btn-secondary" href="${esc(repoUrl)}" target="_blank" rel="noopener">Source on GitHub ↗</a>
                   </div>`}
               </div>
-              ${p.researchNote ? `
-                <aside class="title-block marks note-card">
-                  <div><div class="tb-k">Research note</div>
-                  <p>This page describes a mathematical model. The source lists the assumptions and calculations. These notes carry no physical test rating.</p></div>
-                  <div><button type="button" class="link" data-action="more-notes">All physics notes →</button></div>
-                </aside>
-              ` : `<dl class="title-block marks">
-                <div><dt class="tb-k">Evidence</dt><dd>${proofHTML(p, "lg")}<span class="tb-desc">${esc(getRungMeta(p.rung).desc)}</span></dd></div>
-                ${isBuilder && guide ? `<div><dt class="tb-k">What the project does</dt><dd class="tb-plain">${esc(guide.how)}</dd></div>`
-                  : p.statusNote ? `<div><dt class="tb-k">Project record</dt><dd class="tb-note">${esc(p.statusNote)}</dd></div>` : ""}
-                <div class="tb-row2">
-                  <div><dt class="tb-k">Industry</dt><dd>${esc(p.sector)}</dd></div>
-                  <div><dt class="tb-k">Workflow stage</dt><dd>${station ? esc(p.station) : "Not placed yet"}</dd></div>
-                </div>
-              </dl>`}
+              ${!p.fallback ? Gallery.illustration(p,true) : ""}
             </div>
           </div>
         </header>`;
@@ -2791,11 +2643,15 @@
       if (p.fallback || !p.calcConfig) {
         container.innerHTML = `${head}<div class="container page-body"><nav id="subpageDirectory" class="page-sec" aria-label="More projects"></nav></div>`;
         renderSubpageDirectory(p);
+        Gallery.mount(container);
         return;
       }
 
       const val = state.sliderValues[p.slug] ?? p.sliderDefault;
       const calcState = state.calcValues[p.slug] || {};
+      const hasStudy=!!Gallery.hint(p);
+      // The temperature walkthrough needs the strength curve from the start.
+      const show3D = hasStudy && isBuilder && p.slug !== "rapid-geobinder";
       const glanceStats = isBuilder && guide
         ? cardStats(p)
         : (p.metrics || []).map(m => ({ kicker: null, value: m.value, note: m.label, cite: m.cite }));
@@ -2817,11 +2673,10 @@
             <div class="overline has-idx" aria-hidden="true"><span class="idx">01</span>At a glance</div>
             <div class="glance">
               <div>
-                <h3 class="glance-title">${isBuilder ? "Project example" : "Reported figures"}</h3>
+                <h3 class="glance-title">${isBuilder && guide ? esc(glanceStats[0].kicker) : "Reported figures"}</h3>
                 <div class="kpi-grid tiles${glanceStats.length===1?" single":""}">
                   ${glanceStats.map(s => `
                     <div class="kpi-card">
-                      ${s.kicker ? `<div class="stat-kicker">${esc(s.kicker)}</div>` : ""}
                       <div class="stat-value">${esc(s.value)}</div>
                       <div class="stat-note">${esc(s.note)}</div>
                       ${s.cite ? `<div class="stat-cite">${esc(s.cite)}</div>` : ""}
@@ -2829,9 +2684,8 @@
                 </div>
               </div>
               <div class="risk-col">
-                <h3 class="glance-title">Open questions</h3>
+                <h3 class="glance-title">Limits of the evidence</h3>
                 <div class="risk-card caution">
-                  <div class="risk-label">Limits of the evidence</div>
                   <p>${esc(isBuilder && guide ? guide.limit : p.untested)}</p>
                 </div>
                 ${p.caveat && !isBuilder ? `
@@ -2849,32 +2703,40 @@
               <div class="overline has-idx"><span class="idx" aria-hidden="true">02</span>Interactive diagram</div>
               <h2 class="caps">${isBuilder ? "How it works" : "The mechanism"}</h2>
             </div>
-            ${p.plainExplain && !(isBuilder && guide) ? `<p class="explain">${esc(p.plainExplain)}</p>` : ""}
+            <p class="explain">${esc(isBuilder && guide ? guide.how : p.plainExplain)}</p>
             <div class="workbench">
               <div class="wb-stage">
-                <div class="canvas-frame"><canvas id="subpage-main-canvas" class="main-canvas" role="img" aria-label="${esc(canvasLabel(p, val))}"></canvas></div>
+                ${hasStudy?`
+                <div class="representation" role="group" aria-label="View">
+                  <button type="button" data-value="model" aria-pressed="${show3D}">3D view</button>
+                  <button type="button" data-value="diagram" aria-pressed="${!show3D}">Diagram</button>
+                </div>
+                <div id="work-object" class="specimen ink" data-piece="${esc(p.slug)}"${show3D?"":" hidden"}>
+                  <div class="artwork">${Gallery.angleControl(p)}<span class="view-caption">Drag to rotate</span></div>
+                </div>`:""}
+                <div class="canvas-frame"${show3D?" hidden":""}><canvas id="subpage-main-canvas" class="main-canvas" role="img" aria-label="${esc(canvasLabel(p, val))}"></canvas></div>
                 <div class="wb-controls">
                   <div class="slider-head">
-                    <label for="subpageSlider">${esc(p.sliderLabel)}</label>
-                    <output id="subpage-slider-readout" for="subpageSlider">${esc(formatSliderValue(p, val))}</output>
+                    <label for="subpageSlider">${esc(isBuilder && hasStudy ? Gallery.hint(p)[0] : p.sliderLabel)}</label>
+                    <output id="subpage-slider-readout" for="subpageSlider">${esc(isBuilder && hasStudy ? Gallery.value(p) : formatSliderValue(p, val))}</output>
                   </div>
                   <input id="subpageSlider" type="range" class="range" data-action="project-slider" data-slug="${esc(p.slug)}"
                          min="${p.sliderMin}" max="${p.sliderMax}" step="${sliderStep(p)}" value="${val}" />
-                  <div class="presets"><span class="presets-label">Jump to</span>
+                  <div class="presets"${isBuilder && guide?" hidden":""}><span class="presets-label">Jump to</span>
                     ${(p.presets || []).map(pre => `<button type="button" class="preset" data-action="preset" data-slug="${esc(p.slug)}" data-value="${pre.val}">${esc(pre.label)}</button>`).join("")}
                   </div>
                 </div>
-                ${p.howToRead ? `<p class="howto"><strong>Reading the diagram:</strong> ${esc(p.howToRead)}</p>` : ""}
+                ${!isBuilder && p.howToRead ? `<p class="howto">${esc(p.howToRead)}</p>` : ""}
               </div>
               <div>
-                <p class="steps-hint">Step through it. Each step sets the diagram.</p>
+                <p class="steps-hint">Choose a step</p>
                 <ol class="steps">
                   ${(p.walkthrough || []).map((step, sIdx) => `
                     <li>
                       <button type="button" class="step" data-action="walk-step" data-slug="${esc(p.slug)}" data-idx="${sIdx}" data-value="${step.val}" aria-pressed="${state.activeStepIdx === sIdx}">
                         <span class="step-top"><span>Step ${sIdx + 1}</span><span class="step-val">${esc(formatSliderValue(p, walkthroughValue(p, step.val)))}</span></span>
-                        <span class="step-title">${esc(step.title)}</span>
-                        <span class="step-text">${esc(step.text)}</span>
+                        <span class="step-title">${esc(isBuilder && guide?.steps ? guide.steps[sIdx][0] : step.title)}</span>
+                        <span class="step-text">${esc(isBuilder && guide?.steps ? guide.steps[sIdx][1] : step.text)}</span>
                       </button>
                     </li>`).join("")}
                 </ol>
@@ -2935,6 +2797,7 @@
               <div class="overline has-idx"><span class="idx" aria-hidden="true">05</span>Evidence</div>
               <h2 class="caps">How it was checked, and against what</h2>
             </div>
+            <div class="evidence-basis">${proofHTML(p)}<span>${esc(getRungMeta(p.rung).desc)}</span>${p.statusNote?`<span>${esc(p.statusNote)}</span>`:""}</div>
             ${isBuilder && guide ? `<details class="record-notes"><summary>Project figures and technical limits</summary>
               <p>${esc(p.untested)}</p>
               ${p.caveat ? `<p>${esc(p.caveat)}</p>` : ""}
@@ -2990,6 +2853,7 @@
         </div>`;
 
       $$(".range", container).forEach(setRangeFill);
+      Gallery.mount(container);
       renderSubpageCalcResults(p);
       renderSubpageDirectory(p);
       setupSubnavObserver();
@@ -3077,15 +2941,12 @@
       state.sliderValues[slug] = val;
       const text = formatSliderValue(p, val);
 
-      const cardReadout = document.getElementById(`card-val-${slug}`);
-      if (cardReadout) cardReadout.textContent = text;
-      const cardSlider = document.getElementById(`card-slider-${slug}`);
-      if (cardSlider) {
-        if (Number(cardSlider.value) !== val) cardSlider.value = val;
-        setRangeFill(cardSlider);
+      Gallery.update(p);
+      if (state.activeStepIdx !== -1 && state.currentRouteSlug === slug &&
+          walkthroughValue(p,p.walkthrough[state.activeStepIdx].val) !== val) {
+        state.activeStepIdx = -1;
+        $$('[data-action="walk-step"]').forEach(b=>b.setAttribute("aria-pressed","false"));
       }
-      const cardCanvas = document.getElementById(`card-canvas-${slug}`);
-      if (cardCanvas && state.expanded.has(slug)) drawProjectCanvas(cardCanvas, p);
 
       if (state.currentRouteSlug === slug) {
         const subSlider = document.getElementById("subpageSlider");
@@ -3094,7 +2955,7 @@
           setRangeFill(subSlider);
         }
         const subReadout = document.getElementById("subpage-slider-readout");
-        if (subReadout) subReadout.textContent = text;
+        if (subReadout) subReadout.textContent = state.lens==="builder" && Gallery.hint(p) ? Gallery.value(p) : text;
         const subCanvas = document.getElementById("subpage-main-canvas");
         if (subCanvas) drawProjectCanvas(subCanvas, p);
       }
@@ -3175,24 +3036,14 @@
     function drawProjectCanvas(canvas, p) {
       if (!canvas || !hasModel(p)) return;
       const val = state.sliderValues[p.slug] ?? p.sliderDefault;
-      renderPhysicsEngine(canvas, p.visualType, val);
+      if(!canvas.closest("[hidden]"))renderPhysicsEngine(canvas, p.visualType, val);
       canvas.setAttribute("aria-label", canvasLabel(p, val));
     }
 
-    function drawIndexCardCanvases() {
-      state.expanded.forEach(slug => {
-        const c = document.getElementById(`card-canvas-${slug}`);
-        if (c) drawProjectCanvas(c, getProject(slug));
-      });
-    }
-
     function redrawVisibleCanvases() {
-      if (!state.currentRouteSlug) {
-        drawIndexCardCanvases();
-      } else {
-        const c = document.getElementById("subpage-main-canvas");
-        if (c) drawProjectCanvas(c, getProject(state.currentRouteSlug));
-      }
+      if (!state.currentRouteSlug) return;
+      const c = document.getElementById("subpage-main-canvas");
+      if (c) drawProjectCanvas(c, getProject(state.currentRouteSlug));
     }
 
     function renderPhysicsEngine(canvas, type, val) {
@@ -3538,23 +3389,25 @@
         case "toggle-theme": toggleTheme(); break;
         case "set-lens": setLens(t.dataset.value); break;
         case "toggle-menu": toggleProjectsMenu(); break;
-        case "goto-index-section": evt.preventDefault(); goToIndexSection(t.dataset.target); break;
+        case "goto-index-section":
+          evt.preventDefault();
+          goToIndexSection(t.dataset.target, t.dataset.kind);
+          break;
         case "scroll-to": scrollToSubSection(t.dataset.target); break;
         case "bay-select": selectBay(slug); break;
         case "bay-cycle": cycleBayStation(Number(t.dataset.delta) || 1); break;
         case "more-notes":
-          state.search = $("#projectSearch").value = "";
-          state.benefitFilter = "All";
-          state.sectorFilter = "Physics research";
-          goToIndexSection("projectsSection");
+          goToIndexSection("projectsSection", "notes");
           break;
-        case "filter-sector": setSectorFilter(t.dataset.value); break;
-        case "filter-benefit": setBenefitFilter(t.dataset.value); break;
+        case "filter-kind":
+          state.kind = t.dataset.value;
+          state.sectorFilter = state.benefitFilter = "All";
+          refreshRegister();
+          break;
         case "clear-filters": clearFilters(); break;
         case "show-benefit": showBenefit(t.dataset.value); break;
-        case "toggle-model": toggleCardModel(slug); break;
-        case "preset": updateProjectSlider(slug, t.dataset.value); break;
-        case "walk-step": selectWalkthroughStep(slug, Number(t.dataset.idx), Number(t.dataset.value)); break;
+        case "preset": Gallery.stop(); updateProjectSlider(slug, t.dataset.value); break;
+        case "walk-step": Gallery.stop(); selectWalkthroughStep(slug, Number(t.dataset.idx), Number(t.dataset.value)); break;
         case "calc-reset": resetCalc(slug); break;
         case "copy-spec": copySubpageSpec(slug); break;
         case "download-spec": downloadSubpageSpec(slug); break;
@@ -3576,7 +3429,7 @@
       if (!t || !t.dataset) return;
       switch (t.dataset.action) {
         case "project-search": state.search = t.value; refreshRegister(); break;
-        case "project-slider": updateProjectSlider(t.dataset.slug, t.value); break;
+        case "project-slider": Gallery.stop(); updateProjectSlider(t.dataset.slug, t.value); break;
         case "calc-range": updateCalcInput(t.dataset.slug, t.dataset.key, t.value, "range"); break;
         case "calc-num": if (t.value !== "") updateCalcInput(t.dataset.slug, t.dataset.key, t.value, "num"); break;
       }
@@ -3585,6 +3438,8 @@
     document.addEventListener("change", evt => {
       const t = evt.target;
       if (!t || !t.dataset) return;
+      if (t.dataset.action === "filter-sector") setSectorFilter(t.value);
+      if (t.dataset.action === "filter-benefit") setBenefitFilter(t.value);
       if (t.dataset.action === "sort") setSortMode(t.value);
       if (t.dataset.action === "calc-num") {
         // On leaving the box, show the value actually used (clamped to the allowed range).
@@ -3604,12 +3459,16 @@
     let resizeRaf = 0;
     window.addEventListener("resize", () => {
       cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(redrawVisibleCanvases);
+      resizeRaf = requestAnimationFrame(() => { updateSectionNav(); redrawVisibleCanvases(); });
     });
 
     window.addEventListener("DOMContentLoaded", () => {
       syncThemeButton();
       syncLensControls();
+      // Start with three moving parts that visitors can find in the building.
+      // Keep the same order for the gallery, page numbers and next project.
+      const collar = state.projects.findIndex(p => p.slug === "venturi-collars");
+      if (collar > 2) state.projects.splice(2, 0, ...state.projects.splice(collar, 1));
       addResearchNotes();
       parseHashRoute();
       syncAskaPhysicalOrg();
@@ -3618,6 +3477,11 @@
   </script>
   <script src="guide.js"></script>
   <script src="research.js"></script>
+  <script src="studio.js"></script>
+  <script src="shop.js"></script>
+  <script src="objects.js"></script>
+  <script src="note-art.js"></script>
+  <script src="gallery.js"></script>
   <script src="structure.js"></script>
   <script src="explorer.js"></script>
   <script src="funi-floors-dock.js"></script>

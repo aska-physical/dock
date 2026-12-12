@@ -1,6 +1,6 @@
 /* aska-physical/dock — Impedence Analyzers (#/impedence-analyzers) 7-Frequency Artifact-Rejecting Cole EIS Sizer (v0.1.0 + studies) */
 (function () { if (typeof CORE_PROJECTS === "undefined" || typeof state === "undefined") return;
-const IMPEDENCE_PROJECT = { slug: "impedence-analyzers", shortName: "Impedence Analyzers",
+const IMPEDENCE_PROJECT = { slug: "impedence-analyzers", shortName: "Impedance Analyzers",
 title: "Artifact-Rejecting Multi-Frequency Impedance Analyzers (Structural NDT & Clinical BIA)",
 sector: "Instrumentation & NDT", station: "03 · Sensing & QC", coords: { x: 0.36, y: 0.80 }, rung: 2,
 statusNote: "v0.1.0 · 5 must-fail controls · dock#8 P5 identifiability study · -O-safe verify",

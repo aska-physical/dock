@@ -11,15 +11,31 @@ function createStructure(canvas, onDraw) {
   let width, height, scale, ox, oy, c, s, up, down, pixel;
   const surfaces = [];
   let anchors = {};
+  // Material order: shadow face, lit face, crown, cut edge, detail.
+  // A warm key and a cool, soft rim keep the cutaway legible on charcoal.
   const palettes = {
-    steel: ["#214c72", "#35678d", "#6291ad", "#b6e3fa", "#77afce"],
-    silver: ["#386182", "#5584a0", "#8db1c3", "#dff5ff", "#86b9d7"],
-    glass: ["#113452cf", "#164061d9", "#325c82d9", "#89c8ee", "#609bbd"],
-    dark: ["#091e35", "#123453", "#294e72", "#6797ba", "#4b7c9f"],
-    light: ["#467494", "#5c8caf", "#88b4cf", "#dff8ff", "#96c3d9"],
-    warm: ["#b34c17", "#e57623", "#ffad53", "#ffe4a6", "#ffd393"],
-    bright: ["#2a7db0", "#469aca", "#76ccef", "#efffff", "#9eeaff"],
+    steel: ["#303d3c", "#5c6c68", "#9ca9a0", "#b4c4b8", "#6e827a"],
+    silver: ["#535d59", "#89938b", "#d4d7c9", "#e1e7d9", "#798c84"],
+    glass: ["#4a706b25", "#68988b36", "#a2c7b35a", "#91b2a078", "#6a9a8966"],
+    dark: ["#10191b", "#263133", "#465250", "#758d86", "#4d6761"],
+    light: ["#65675e", "#a5a69a", "#dbd9c7", "#e9e5d4", "#8e9588"],
+    concrete: ["#52534b", "#7c7d71", "#b2b1a0", "#b7bbab", "#747b6f"],
+    warm: ["#743c27", "#bf7043", "#f0b37a", "#ffd4a3", "#a9613c"],
+    bright: ["#23574c", "#4d9a80", "#b6e2bf", "#dbf6d4", "#7bbd9d"],
   };
+  const grain = document.createElement("canvas");
+  grain.width = grain.height = 96;
+  const grainContext = grain.getContext("2d");
+  const pixels = grainContext.createImageData(96, 96);
+  let seed = 9017;
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const shade = seed >>> 24;
+    pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = shade;
+    pixels.data[i + 3] = 36;
+  }
+  grainContext.putImageData(pixels, 0, 0);
+  const texture = ctx.createPattern(grain, "repeat");
 
   function material(id, base = "steel") {
     part = id;
@@ -43,14 +59,39 @@ function createStructure(canvas, onDraw) {
     ctx.strokeStyle = color;
     ctx.stroke(path(points));
   }
-  function face(points, tone, weight = 0.65, edge = finish[3]) {
+  function face(points, tone, weight = 0.65, edge = finish[3], curved = false) {
     const p = path(points, true);
+    const projected = points.map((point) => xy(...point));
+    const left = Math.min(...projected.map(([x]) => x));
+    const top = Math.min(...projected.map(([, y]) => y));
+    const right = Math.max(...projected.map(([x]) => x));
+    const bottom = Math.max(...projected.map(([, y]) => y));
     ctx.fillStyle = finish[tone];
     ctx.fill(p);
+    // Each face retains its orientation colour, with broad studio reflections
+    // rather than an outline-only description of the solid.
+    const sheen = curved
+      ? ctx.createLinearGradient(ox - width * 0.4, oy - height * 0.6, ox + width * 0.4, oy)
+      : ctx.createLinearGradient(left, top, right + 1, bottom + 1);
+    const isGlass = finish === palettes.glass;
+    sheen.addColorStop(0, isGlass ? "#d4ecdc30" : "#fff5dc26");
+    sheen.addColorStop(0.32, "#fff9e807");
+    sheen.addColorStop(1, isGlass ? "#06141415" : "#07131145");
+    ctx.fillStyle = sheen;
+    ctx.fill(p);
+    if (!isGlass) {
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = texture;
+      ctx.fill(p);
+      ctx.restore();
+    }
     if (weight) {
-      ctx.lineWidth = weight;
+      ctx.lineWidth = weight * 0.72;
       ctx.strokeStyle = edge;
+      ctx.globalAlpha = 0.58;
       ctx.stroke(p);
+      ctx.globalAlpha = 1;
     }
     if (part) surfaces.push([p, part]);
   }
@@ -107,7 +148,7 @@ function createStructure(canvas, onDraw) {
   function grid() {
     material("", "dark");
     for (let i = -44; i <= 44; i++) {
-      const color = i % 5 ? "#578dc122" : "#78acd534";
+      const color = i % 5 ? "#9ab9a70c" : "#a1bfaa1e";
       line(
         [
           [-46, i, -0.65],
@@ -134,14 +175,23 @@ function createStructure(canvas, onDraw) {
       ],
       true,
     );
-    ctx.shadowBlur = 28;
-    ctx.shadowColor = "#031120";
-    ctx.fillStyle = "#031327a6";
+    ctx.save();
+    ctx.shadowOffsetX = 16;
+    ctx.shadowOffsetY = 22;
+    ctx.shadowBlur = 40;
+    ctx.shadowColor = "#000000";
+    ctx.fillStyle = "#020605b8";
     ctx.fill(ground);
-    ctx.shadowBlur = 0;
+    ctx.restore();
+    ctx.save();
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = "#000000";
+    ctx.fillStyle = "#02050470";
+    ctx.fill(ground);
+    ctx.restore();
     // Dimension rails and registration ticks are intentionally unnumbered.
     for (const side of [-1, 1]) {
-      const ink = "#86c0e481";
+      const ink = "#a4bfaa55";
       line(
         [
           [-11.6, side * 7, -0.6],
@@ -184,7 +234,7 @@ function createStructure(canvas, onDraw) {
     }
   }
   function base() {
-    material("concrete", "steel");
+    material("concrete", "concrete");
     columns((x, y) => {
       box(x, y, -0.65, 1.28, 1.28, 0.38);
       box(x, y, -0.27, 0.75, 0.75, 0.78);
@@ -285,7 +335,7 @@ function createStructure(canvas, onDraw) {
           [x - 0.48, yy, h],
           [x + 0.48, yy, h],
         ],
-        finish[4],
+        "#6e8b806f",
         0.5,
       );
       if (j % 2)
@@ -294,7 +344,7 @@ function createStructure(canvas, onDraw) {
             [x + 0.23, yy, h + 0.07],
             [x + 0.39, yy, h + 0.07],
           ],
-          "#87e3ff",
+          "#a4e6ba",
           1.1,
         );
     }
@@ -354,7 +404,7 @@ function createStructure(canvas, onDraw) {
       for (const x of upper ? [4.75, 7.75] : [7.75]) units.push({ x, y, draw: cooler });
     units.sort((a, b) => (a.x - b.x) * s + (a.y - b.y) * c);
     // Contact shadows separate the rows of equipment from the slab.
-    ctx.fillStyle = "#02173066";
+    ctx.fillStyle = "#020706a3";
     for (const { x, y, draw } of units) {
       const dx = draw === rack ? 0.62 : 1.18,
         dy = draw === rack ? 0.8 : 1.24;
@@ -482,16 +532,25 @@ function createStructure(canvas, onDraw) {
       const open = x0 > 2 && x0 < 8.4;
       material("roof", open ? "steel" : "silver");
       if (!open) {
+        const roofFinish = finish;
         for (let j = -12; j < 12; j++) {
           const a = j / 12,
             b = (j + 1) / 12;
+          // Continuous barrel lighting follows its curved surface normal.
+          const light = 0.28 + 0.72 * Math.max(0, Math.cos((a + b) * 0.66 + 0.34 * Math.sign(c)));
+          const low = roofFinish[0].slice(1).match(/../g).map((v) => parseInt(v, 16));
+          const high = roofFinish[2].slice(1).match(/../g).map((v) => parseInt(v, 16));
+          finish = [...roofFinish];
+          finish[2] = "#" + low.map((v, k) => Math.round(v + (high[k] - v) * light).toString(16).padStart(2, "0")).join("");
           face(
             [arc(x0, a), arc(x1, a), arc(x1, b), arc(x0, b)],
-            j * c < -5 ? 2 : j * c < 6 ? 1 : 0,
+            2,
             0.35,
             finish[4],
+            true,
           );
         }
+        finish = roofFinish;
         line(rib(x0), finish[3], 0.8);
         line(rib(x1), finish[0], 0.75);
         for (let k = 1; k < 5; k++) line(rib(x0 + k * 0.237), finish[4], 0.36);
@@ -547,7 +606,7 @@ function createStructure(canvas, onDraw) {
             [x, y, -0.65],
             [x, y, roofZ + 1.65],
           ],
-          "#8ac9ed8c",
+          "#b1c4ad45",
           0.75,
         );
       }
