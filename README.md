@@ -8,15 +8,18 @@ Site: https://dock.askaconsult.com/ (also https://aska-physical.github.io/dock/)
 
 ## How the site is laid out
 
-One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework). It answers a buyer's questions in the order they ask them:
+One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework), plus `worksite.js` for the site drawing and one `*-dock.js` file per org repo.
 
-1. **Overview (`#/`)**
-   - **Hero.** What this is, plus a tally of how far each project has been proven.
-   - **Workflow map.** Where each project sits, from raw material to a running building.
-   - **Project list.** Filter by industry or by what a project improves (cost, efficiency, quality, carbon, fit). Each row shows the two headline numbers, a 5-step proof meter, and a "Try the model" diagram you can drag.
+1. **The work site (`#/`, or `#/site/<slug>` with one station picked)**
+   - **The site.** One made-up work site, drawn in code, with every written-up project placed where it does its job: receiving dock, materials yard, retrofit bay, fab shop, new build, data hall, site compound. The visitor walks it as the foreman would. Each project is a numbered marker; clicking one moves the view there and the foreman with it.
+   - **The foreman's clipboard.** For the chosen station: what you are looking at, how it is shown (as it runs today, as piloted, or only as designed), the two headline numbers, what has not been tested yet, the interactive model, and a link to the full page. With nothing chosen it shows the site briefing: how many stations, and how far each has been proven.
+   - **The walk order.** Every station as a button, in the order of the walk. This is also the keyboard and phone route through the site. With the drawing focused, the arrow keys walk from station to station.
+   - **Honesty on the drawing.** The site is a composite, not a real job, and says so. A solid marker ring means physically tested, a dashed ring means on paper or in software only, and the ring colour is the proof level. A tick marks stations the visitor has already inspected (kept in their browser).
+   - **The site office.** The last stop. Repositories with no Dock write-up are filed here, with no claims drawn for them.
+   - **The site register.** The same projects on one sheet. Filter by industry or by what a project improves (cost, efficiency, quality, carbon, fit). Each row shows the two headline numbers, a 5-step proof meter, and a "Try the model" diagram you can drag.
    - **How we rate proof.** The proof ladder, and the questions every project answers.
 2. **Project page (`#/<slug>`)**, in this order:
-   - **Title band:** the name, a plain summary, and a title block (as on a drawing) with the proof level, latest record, industry and workflow stage.
+   - **Title band:** the name, a plain summary, and a title block (as on a drawing) with the proof level, latest record, industry and where it stands on the site.
    - **At a glance:** the headline numbers next to what has *not* been tested and the limits of use.
    - **How it works:** a plain explanation, an interactive diagram and a step-through.
    - **Run your numbers:** a live sizer with a pass, warn or fail verdict.
@@ -25,9 +28,21 @@ One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework). 
    - **Spec file:** a downloadable shop ticket.
 
 **View toggle.** Plain language or Engineering, saved per visitor.
-**Light/dark theme.** Also saved per visitor. The header, hero, project title band, results panel, spec file and footer stay dark in both.
-**Look.** Wide heavy capitals for titles, monospace for labels and numbers, square edges and hairlines, one signal colour (safety orange, with black text on it).
+**Light/dark theme.** Also saved per visitor. The header, the work site, project title band, results panel, spec file and footer stay dark in both.
+**Look.** Wide heavy capitals for titles, monospace for labels and numbers, square edges and hairlines, one signal colour (safety orange, with black text on it). On the site drawing, orange marks the thing each project adds.
 **Proof meter.** The more segments filled, the further the project is proven. Each level has its own colour: grey = concept, yellow = modeled only, teal = lab-tested, blue = full-scale pilot, green = in daily use.
+
+### Placing a project on the site (`worksite.js`)
+
+The drawing is a 2:1 isometric projection built from a few helpers (`box`, `poly`, `seg`). Ground units are roughly metres; each zone has its own `draw…()` function, drawn back to front.
+
+To give a project a station, add an entry to `SPOTS` in `worksite.js`:
+- `zone`: which zone it belongs to (and optionally `place`, a few words for the exact spot);
+- `anchor`: `[x, y, z]`, the foot of its marker, and `lift`, how high the marker floats above it;
+- `stand`: `[x, y]`, where the foreman stands;
+- `scene`: one or two plain sentences about what the visitor is looking at.
+
+Then draw the thing itself in that zone's function. A written-up project with no `SPOTS` entry still gets a station: it is parked on the laydown pad in the site compound until someone draws it. The order of `SPOTS` is the order of the walk.
 
 ### Adding a project (plugin contract, unchanged)
 
@@ -56,4 +71,4 @@ Org repo subpages (one per aska-physical repo, kept current with each repo's mai
 
 Each subpage carries plain-language copy first (`plainExplain` = first-principles explanation, `builderSummary` = plain headline, `kpis` = decision-maker KPIs tagged Cost / Efficiency / Quality / Carbon / Integration) alongside the engineering specs (`engineerSummary`, live sizer, spec packet, verification ledger).
 
-Plus the 5 core shop modules in `index.html` (taper-lock-node, kerf-box-beam, rapid-geobinder, mill-eye-dock, pooled-cut-nest). Repos without a bespoke file get a live fallback card from the GitHub org sync.
+Plus the 5 core shop modules in `index.html` (taper-lock-node, kerf-box-beam, rapid-geobinder, mill-eye-dock, pooled-cut-nest). Repos without a bespoke file get a live fallback card from the GitHub org sync; on the work site they are filed in the site office.

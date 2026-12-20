@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Dock · ASKA Physical · Industrial R&amp;D you can check</title>
-  <meta name="description" content="ASKA Physical's open R&amp;D for construction, steel fabrication and data centers. Every project shows what it saves, how far it has been tested, and what has not been tested yet." />
+  <title>The Dock · ASKA Physical · Walk the site, check the work</title>
+  <meta name="description" content="ASKA Physical's open R&amp;D for construction, steel fabrication and data centers, laid out as one work site you can walk. Every project shows what it saves, how far it has been tested, and what has not been tested yet." />
   <meta name="theme-color" content="#0A0C0F" />
   <!-- Link previews: Open Graph + X cards -->
   <meta property="og:title" content="The Dock · ASKA Physical: industrial R&amp;D you can check" />
@@ -200,7 +200,7 @@
     /* small labels: monospace capitals, like the title block of a drawing */
     .overline, .stat-kicker, .mini-label, .risk-label, .box-title, .menu-group-title, .filter-label,
     .proj-eyebrow, .q-tag, .pn-dir, .tooling-label, .method-check span, .presets-label, .steps-hint,
-    .step-top, .flow-rail, .stage-name, .insp-count, .result-count, .sort, .view-label, .crumbs,
+    .step-top, .result-count, .sort, .view-label, .crumbs,
     .tb-k, .inst-label, .pt-n, .glance-title, th {
       font-family: var(--font-mono); font-weight: 600; font-size: 11.5px; line-height: 1.35;
       letter-spacing: 0.085em; text-transform: uppercase;
@@ -445,47 +445,266 @@
     .menu-item-title { grid-column: 1 / -1; font-size: 13px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .menu-item .meter i { width: 5px; height: 10px; }
 
-    /* ---------- index: hero (always dark) ---------- */
-    .hero { padding: 64px 0 0; overflow: hidden; border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr); gap: 64px; align-items: start; }
-    .hero h1 { font-size: clamp(2.3rem, 4.6vw, 4.3rem); font-weight: 900; margin-top: 24px; }
-    .hero h1 .hl { color: var(--accent); }
-    .hero-lede { font-size: clamp(1.05rem, 1.35vw, 1.18rem); color: var(--fg-muted); margin-top: 28px; max-width: 56ch; line-height: 1.6; }
-    .hero-points { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border-strong); }
-    .hero-points li { padding: 14px 18px 0 0; font-weight: 600; font-size: 14.5px; line-height: 1.45; }
-    .hero-points li + li { padding-left: 18px; border-left: 1px solid var(--border); }
-    .pt-n { display: block; color: var(--accent-ink); margin-bottom: 6px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    /* ---------- index: the work site (always dark) ----------
+       One composite site, drawn by worksite.js. The drawing is on the left,
+       the foreman's clipboard on the right, the walk order underneath. */
+    .site-band { border-bottom: 1px solid var(--border); scroll-margin-top: var(--header-h); }
+    .site-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 56px; align-items: end; padding-top: 28px; padding-bottom: 24px; }
+    .site-intro h1 { font-size: clamp(1.7rem, 2.75vw, 2.6rem); font-weight: 900; margin-top: 14px; }
+    .site-intro h1 .hl { color: var(--accent); display: block; }
+    .hero-lede { font-size: clamp(0.98rem, 1.1vw, 1.06rem); color: var(--fg-muted); max-width: 62ch; line-height: 1.55; text-wrap: pretty; }
     .route-notice {
-      margin-top: 24px; padding: 12px 16px; border: 1px solid var(--border-strong);
+      margin: 0 0 24px; padding: 12px 16px; border: 1px solid var(--border-strong);
       border-left: 4px solid var(--caution); background: var(--bg-elevated); font-size: 14.5px; max-width: 64ch;
     }
-    .hero-elev { height: clamp(110px, 12vw, 180px); margin-top: 48px; }
-    .hero-elev svg { width: 100%; height: 100%; }
-    .hero-elev text { font: 600 12px var(--font-mono); fill: var(--fg-faint); text-anchor: middle; }
-    .hero-elev .e-line { fill: none; stroke: var(--border-strong); stroke-width: 1; }
-    .hero-elev .e-dash { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 7; opacity: 0.8; }
-    .hero-elev .e-faint { fill: none; stroke: var(--border); stroke-width: 1; }
-    .hero-elev .e-col { fill: var(--border-strong); }
-    .hero-elev .e-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
-    .hero-elev .e-node { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
-    .hero-elev .e-tick { stroke: var(--fg-muted); stroke-width: 1.5; }
+    .site-shell {
+      display: grid; grid-template-columns: minmax(0, 1fr) 400px;
+      grid-template-rows: clamp(520px, calc(100vh - 272px), 860px) auto;
+      grid-template-areas: "stage board" "strip strip";
+      border-top: 1px solid var(--border-strong);
+    }
+    .site-stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0A0C0F; scroll-margin-top: var(--header-h); }
+    .site-board { grid-area: board; }
+    .site-strip { grid-area: strip; min-width: 0; }
+    .site-stage:focus-visible { outline-offset: -3px; }
+    .site-stage svg.ws { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+    .site-stage.is-dragging svg.ws { cursor: grabbing; }
+    .stage-key, .stage-hint {
+      position: absolute; z-index: 2; pointer-events: none;
+      font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted);
+    }
+    .stage-key {
+      left: 16px; bottom: 14px; display: grid; gap: 7px; padding: 10px 12px;
+      background: rgba(10, 12, 15, 0.84); border: 1px solid var(--border);
+    }
+    .stage-key .key-row { display: flex; flex-wrap: wrap; gap: 5px 18px; }
+    .stage-key .key-tag { color: var(--fg); }
+    .stage-key .key-tag::before { content: ""; width: 7px; height: 7px; background: var(--accent); flex: none; }
+    .stage-key span { display: inline-flex; align-items: center; gap: 8px; }
+    .stage-key i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--fg); flex: none; }
+    .stage-key i.dash { border-style: dashed; }
+    .stage-key i.tick { border: 0; border-radius: 0; width: 12px; height: 7px; border-left: 2.4px solid var(--verified); border-bottom: 2.4px solid var(--verified); transform: translateY(-2px) rotate(-45deg); }
+    .stage-hint { right: 16px; bottom: 14px; color: var(--fg-faint); text-align: right; }
+    .site-stage.has-station .stage-hint { display: none; }
+    .stage-tools { position: absolute; z-index: 2; right: 14px; top: 12px; display: flex; gap: 6px; }
+    .stage-tools button {
+      height: 34px; min-width: 34px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: var(--r);
+      background: rgba(10, 12, 15, 0.82); color: var(--fg);
+      font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .stage-tools button:hover { border-color: var(--fg); }
+
+    /* the foreman's clipboard */
+    .site-board { display: flex; flex-direction: column; min-height: 0; background: var(--bg-elevated); border-left: 1px solid var(--border-strong); outline: none; }
+    .cb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--border); flex: none; }
+    .cb-head .fine { text-align: right; }
+    .cb-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; display: grid; gap: 16px; align-content: start; }
+    .cb-title { font-size: 1.8rem; font-stretch: 115%; }
+    .cb-body .proof + .cb-title { margin-top: -4px; }
+    .cb-sub { font-size: 13.5px; color: var(--fg-muted); line-height: 1.4; margin-top: -10px; }
+    .cb-lead { font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); }
+    .cb-lead strong { color: var(--fg); }
+    .cb-scene { display: grid; gap: 8px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); }
+    .cb-scene .mini-label { margin: 0; }
+    .cb-scene p { font-size: 15px; line-height: 1.55; }
+    .cb-scene .cb-shown { font-size: 13px; line-height: 1.45; color: var(--fg-muted); padding-left: 18px; position: relative; }
+    .cb-shown::before { content: ""; position: absolute; left: 0; top: 4px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--fg-muted); }
+    .cb-shown.paper::before { border-style: dashed; }
+    .site-board .stats { gap: 16px; }
+    .site-board .stat-value { font-size: 1.3rem; }
+    .cb-more summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--accent-ink); }
+    .cb-more p { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--fg-muted); }
+    .cb-open { padding: 12px 14px; background: var(--caution-soft); border: 1px solid var(--border); border-left: 3px solid var(--caution); }
+    .cb-open .mini-label { margin-bottom: 6px; color: var(--caution); }
+    .cb-open p { font-size: 13.5px; line-height: 1.5; }
+    .cb-note { font-size: 13px; line-height: 1.5; color: var(--fg-muted); padding-top: 14px; border-top: 1px solid var(--border); }
+    .cb-note strong { color: var(--fg); }
+    .cb-files { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    #siteModel { margin-top: 12px; display: grid; gap: 10px; }
+    #siteModel .card-canvas { height: 210px; }
+    .site-board .inst-total { padding: 2px 0 16px; }
+    .site-board .inst-rows { padding: 0; }
+    .site-board .inst-row { padding: 4px 0; }
+    .cb-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg); }
+    .cb-foot .btn { flex: 1 1 auto; padding: 0 10px; }
+    .cb-progress { font: 600 11.5px/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); }
+    .cb-progress b { color: var(--fg); }
+    .cb-progress .link { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+
+    /* walk order: every station as a button */
+    .site-strip { display: flex; overflow-x: auto; border-top: 1px solid var(--border-strong); scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+    .strip-item {
+      flex: none; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 14px;
+      border: 0; border-right: 1px solid var(--border); background: transparent;
+      font-size: 13px; font-weight: 600; color: var(--fg-muted); white-space: nowrap;
+    }
+    .strip-item:hover { background: var(--bg-subtle); color: var(--fg); }
+    .strip-item:focus-visible { outline-offset: -3px; }
+    .strip-item[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .strip-home { font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .strip-n { font: 600 11px/1 var(--font-mono); color: var(--fg-faint); }
+    .strip-item[aria-pressed="true"] .strip-n { color: inherit; }
+    .strip-item.seen .strip-n::after { content: " ✓"; color: var(--verified); }
+    .strip-item[aria-pressed="true"].seen .strip-n::after { color: inherit; }
+    .strip-item .meter i { width: 4px; height: 9px; }
+    .strip-item[aria-pressed="true"] .meter i { background: rgba(10, 12, 15, 0.25); box-shadow: none; }
+    .strip-item[aria-pressed="true"] .meter i.on { background: var(--on-accent); }
+
+    @media (max-height: 800px) and (min-width: 1041px) {
+      .site-intro { padding-top: 18px; padding-bottom: 16px; }
+      .site-intro h1 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); margin-top: 10px; }
+      .site-shell { grid-template-rows: clamp(460px, calc(100vh - 226px), 860px) auto; }
+    }
     @media (max-width: 1040px) {
-      .hero { padding-top: 52px; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-      .hero-elev { margin-top: 48px; }
+      .site-intro { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 24px; }
+      .site-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "stage" "strip" "board"; }
+      .site-stage { height: clamp(300px, 58vh, 520px); }
+      .site-board { border-left: 0; border-top: 1px solid var(--border-strong); }
+      .cb-body { overflow: visible; }
+      /* the walk buttons stay in reach while the card is being read */
+      .cb-foot { position: sticky; bottom: 0; z-index: 3; }
+    }
+    @media (max-width: 1320px) { .stage-hint { display: none; } }
+    @media (max-width: 640px) {
+      .site-stage { height: clamp(280px, 50vh, 400px); }
+      .stage-key { left: 0; right: 0; bottom: 0; border-width: 1px 0 0; padding: 7px 12px; font-size: 10px; gap: 4px; }
+      .stage-key .key-row { gap: 3px 14px; }
+      .stage-key .key-row span:last-child { display: none; }
+      .stage-tools { right: 10px; top: 8px; }
+      .cb-head, .cb-body, .cb-foot { padding-left: 16px; padding-right: 16px; }
     }
     @media (max-width: 640px) {
-      .hero-points { grid-template-columns: 1fr; }
-      .hero-points li, .hero-points li + li { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--border); display: flex; gap: 14px; align-items: baseline; }
-      .pt-n { margin: 0; }
+      .site-intro { padding-top: 22px; padding-bottom: 18px; gap: 12px; }
+      .site-intro h1 { font-size: 7.6vw; margin-top: 10px; }
+      .hero-lede .long { display: none; }
     }
 
-    /* hero instrument: portfolio readout */
+    /* the drawing itself: flat faces, hairlines, orange for the thing being shown */
+    .ws { display: block; --ln: #3F4A56; }
+    .ws * { vector-effect: non-scaling-stroke; }
+    .ws .f { stroke: var(--ln); stroke-width: 1px; stroke-linejoin: round; }
+    .ws .f-t { fill: var(--ft); } .ws .f-l { fill: var(--fl); } .ws .f-r { fill: var(--fr); }
+    .ws .m-bldg  { --ft: #2D3640; --fl: #212932; --fr: #181E25; }
+    .ws .m-office { --ft: #C4C9CC; --fl: #979EA4; --fr: #747C83; stroke: #0A0C0F; }
+    .ws .m-conc  { --ft: #59636D; --fl: #454E57; --fr: #343C44; }
+    .ws .m-panel { --ft: #A9B1B8; --fl: #858E96; --fr: #68717A; stroke: #0A0C0F; }
+    .ws .m-steel { --ft: #3C4A5A; --fl: #2B3644; --fr: #202933; }
+    .ws .m-sheet { --ft: #93A0AC; --fl: #717D89; --fr: #59646F; stroke: #0A0C0F; }
+    .ws .m-dark  { --ft: #1C2128; --fl: #14181D; --fr: #0F1216; }
+    .ws .m-truck { --ft: #D3D6D8; --fl: #A6ACB1; --fr: #838A91; stroke: #0A0C0F; }
+    .ws .m-acc   { --ft: #FF7E42; --fl: #FF5A14; --fr: #C6430D; stroke: #0A0C0F; }
+    .ws .m-blue  { --ft: #8AB6FF; --fl: #5C9BFF; --fr: #3F78D6; stroke: #0A0C0F; }
+    .ws .m-wall  { --ft: #2D3640; --fl: #1B2129; --fr: #151A20; }
+    .ws .m-hall  { --fl: #2B343F; --fr: #1F2630; }
+    .ws .m-hold  { --ft: rgba(240,241,238,0.03); --fl: rgba(240,241,238,0.03); --fr: rgba(240,241,238,0.02); stroke: #7C8690; stroke-dasharray: 4 3; }
+    .ws .ws-roof { fill: #2A333D; fill: color-mix(in srgb, #414D5A calc(var(--k) * 100%), #1D242C); }
+    .ws .g-far   { stroke: rgba(240, 241, 238, 0.03); stroke-width: 1px; }
+    .ws .g-site  { fill: #0F1318; }
+    .ws .g-grid  { stroke: rgba(240, 241, 238, 0.045); stroke-width: 1px; }
+    .ws .g-fence { fill: none; stroke: #48525C; stroke-width: 1px; stroke-dasharray: 2 5; }
+    .ws .g-road  { fill: #171C22; stroke: #2B333B; stroke-width: 1px; }
+    .ws .g-lane  { stroke: #56616C; stroke-width: 1px; stroke-dasharray: 9 9; }
+    .ws .g-pad, .ws .g-pad2, .ws .g-hold { fill: rgba(240, 241, 238, 0.022); stroke: #333C45; stroke-width: 1px; stroke-dasharray: 5 4; }
+    .ws .g-hold  { stroke: #7C8690; fill: none; }
+    .ws .g-slab  { fill: #1B2129; stroke: #333C45; stroke-width: 1px; }
+    .ws .g-floor { fill: #1D242C; stroke: #333C45; stroke-width: 1px; }
+    .ws text { font-family: var(--font-mono); }
+    .ws .g-label { font-size: 1.9px; font-weight: 700; letter-spacing: 0.24px; fill: #77818B; }
+    .ws .g-note  { font-size: 1.15px; font-weight: 600; letter-spacing: 0.1px; fill: #6A747E; }
+    .ws .ln, .ws .ln-s, .ws .ln-f, .ws .ln-a, .ws .ln-b, .ws .ln-b2, .ws .ln-ghost, .ws .ln-rib, .ws .ln-pile, .ws .ln-crack { fill: none; stroke-width: 1px; stroke-linecap: round; stroke-linejoin: round; }
+    .ws .ln { stroke: #5A6570; }
+    .ws .ln-s { stroke: #8D98A5; stroke-width: 1.5px; }
+    .ws .ln-f { stroke: #68727D; }
+    .ws .ln-a { stroke: var(--accent); stroke-width: 1.6px; }
+    .ws .ln-b, .ws .ln-b2 { stroke: var(--blueprint); stroke-width: 1.4px; }
+    .ws .ln-thin { stroke-width: 1px; } .ws .ln-heavy { stroke-width: 2.2px; } .ws .ln-back { opacity: 0.4; }
+    .ws .ln-cable { stroke: #AEB5BC; stroke-width: 1px; }
+    .ws .ln-ghost { stroke: #4C5660; stroke-dasharray: 3 4; }
+    .ws .ln-rib { stroke: #5A6570; }
+    .ws .ln-pile { stroke: var(--blueprint); stroke-dasharray: 2 2; }
+    .ws .ln-crack { stroke: #0A0C0F; stroke-width: 1.4px; }
+    .ws .ln-row { stroke: #8A939B; stroke-width: 1px; }
+    .ws .ln-pass { stroke: #0B8A43; stroke-width: 2.2px; }
+    .ws .ln-fail { stroke: #D62424; stroke-width: 2.8px; }
+    .ws .ln-kerf { stroke: var(--accent); stroke-width: 1px; stroke-dasharray: 3 3; }
+    .ws .ln-seam { stroke: #0A0C0F; stroke-width: 1px; stroke-dasharray: 2 2; }
+    .ws .st { vector-effect: none; fill: none; stroke: #9AA5B1; stroke-width: 0.4; stroke-linecap: square; }
+    .ws .st-col { stroke: #BAC3CC; stroke-width: 0.56; }
+    .ws .ws-fan { fill: rgba(255, 90, 20, 0.16); }
+    .ws .ws-laser { stroke: var(--accent); stroke-width: 1.6px; }
+    .ws .ws-screen { fill: #5C9BFF; stroke: #0A0C0F; stroke-width: 1px; }
+    .ws .ws-cfrp, .ws .ws-cone { fill: var(--accent); stroke: #0A0C0F; stroke-width: 0.75px; }
+    .ws .ws-col { fill: #BAC3CC; } .ws .ws-hook { fill: #AEB5BC; }
+    .ws .ws-board { fill: #E9EBE8; stroke: #0A0C0F; stroke-width: 1px; }
+    .ws .ws-aisle { fill: #07090C; stroke: #4A5560; stroke-width: 1px; }
+    .ws .ws-rack { fill: #262F39; stroke: #46515C; stroke-width: 1px; }
+    .ws .ws-led { stroke: var(--verified); stroke-width: 1.6px; } .ws .ws-led.b { stroke: var(--blueprint); } .ws .ws-led.dim { stroke: #6B7681; stroke-width: 1px; }
+    .ws .ws-door { fill: #0D1014; stroke: var(--ln); stroke-width: 1px; }
+    .ws .ws-glass { fill: rgba(92, 155, 255, 0.26); stroke: rgba(92, 155, 255, 0.55); stroke-width: 1px; }
+    .ws .ws-glass.dk { fill: #1B2734; stroke: #0A0C0F; }
+    .ws .ws-heap { fill: #434C56; stroke: var(--ln); stroke-width: 1px; } .ws .ws-heap.d { fill: #2E363E; }
+    .ws .ws-plate { fill: #59646F; stroke: #0A0C0F; stroke-width: 1px; }
+    .ws .ws-part { stroke-width: 1px; }
+    .ws .ws-part.a { fill: rgba(255, 90, 20, 0.2); stroke: var(--accent); }
+    .ws .ws-part.b { fill: rgba(240, 241, 238, 0.12); stroke: #D3D7DA; }
+    .ws .ws-part.c { fill: rgba(92, 155, 255, 0.38); stroke: #8AB6FF; }
+    .ws .ws-spark { fill: var(--accent); opacity: 0.4; animation: ws-flicker 0.5s steps(2) infinite; }
+    .ws .ws-spark-core { fill: #FFE7C2; }
+    .ws .ws-tote { fill: rgba(92, 155, 255, 0.4); }
+    .ws .ws-open { fill: #14181D; }
+    .ws .ws-joint { fill: #0A0C0F; stroke: var(--accent); stroke-width: 1.2px; }
+    .ws .ws-lock { fill: #8B95A0; stroke: #0A0C0F; stroke-width: 1px; }
+    .ws .ws-gauge { fill: #0A0D11; stroke: #36404B; stroke-width: 1px; }
+    .ws .ws-gauge-fill.a { fill: var(--accent); } .ws .ws-gauge-fill.b { fill: var(--blueprint); } .ws .ws-gauge-fill.c { fill: var(--verified); }
+    .ws .ws-person line { vector-effect: none; stroke: #C9CED3; stroke-width: 0.42; stroke-linecap: round; }
+    .ws .ws-person circle { fill: #C9CED3; } .ws .ws-person.hat circle { fill: var(--caution); }
+    /* moving parts: dash lengths are in ground units, so they keep their rhythm at any zoom */
+    .ws .ws-heat { vector-effect: none; stroke: var(--accent); stroke-width: 0.26; stroke-dasharray: 0.9 0.9; animation: ws-dash 1.5s linear infinite; }
+    .ws .ws-heat-tip { fill: none; stroke: var(--accent); stroke-width: 1.6px; stroke-linecap: round; }
+    .ws .ws-flow { vector-effect: none; stroke: #8AB6FF; stroke-width: 0.2; stroke-dasharray: 0.9 0.9; animation: ws-dash 1.1s linear infinite; }
+    .ws .ws-link { vector-effect: none; fill: none; stroke: var(--blueprint); stroke-width: 0.2; stroke-dasharray: 0.9 0.9; opacity: 0.85; animation: ws-dash 1.8s linear infinite; }
+    .ws .ws-route { vector-effect: none; fill: none; stroke: var(--accent); stroke-width: 0.3; stroke-dasharray: 0.01 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+    .ws .ws-ping { opacity: 0; animation: ws-ping 2.1s ease-out infinite; }
+    .ws .ws-ping-1 { animation-delay: 0.25s; } .ws .ws-ping-2 { animation-delay: 0.5s; }
+    @keyframes ws-dash { to { stroke-dashoffset: -1.8; } }
+    @keyframes ws-ping { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: 0.15; } 100% { opacity: 0; } }
+    @keyframes ws-flicker { 50% { opacity: 0.75; } }
+    @keyframes ws-halo { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.3); opacity: 0; } }
+    @keyframes ws-foot { 50% { opacity: 0.35; } }
+    .ws.is-paused *, .ws.is-paused { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) { .ws * { animation: none !important; } .ws .ws-ping { opacity: 0.8; } }
+    /* the foreman */
+    .ws .ws-foreman { transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+    .ws .ws-foreman line { vector-effect: none; stroke: #F0F1EE; stroke-width: 0.62; stroke-linecap: round; }
+    .ws .ws-foreman .head { fill: #F0F1EE; } .ws .ws-foreman .hat { fill: var(--accent); }
+    .ws .ws-foot { fill: rgba(255, 90, 20, 0.2); stroke: var(--accent); stroke-width: 1.2px; animation: ws-foot 1.8s ease-in-out infinite; }
+    /* station markers: kept the same size on screen at every zoom.
+       Ring colour = proof level. Solid ring = physically tested, dashed = on paper only. */
+    .ws .ws-mk { cursor: pointer; --tone: var(--tone-0); }
+    .ws .ws-mk.tone-office { --tone: #C9CED3; }
+    .ws .ws-mk-lead { stroke: var(--tone); stroke-width: 1px; opacity: 0.85; }
+    .ws .is-paper .ws-mk-lead { stroke-dasharray: 3 3; }
+    .ws .ws-mk-foot { fill: var(--tone); }
+    .ws .ws-mk .hit { fill: transparent; }
+    .ws .ws-mk .disc { fill: #0A0C0F; stroke: var(--tone); stroke-width: 2.6px; }
+    .ws .is-paper .disc { stroke-dasharray: 4.2 3.2; }
+    .ws .ws-mk .halo { fill: none; stroke: var(--accent); stroke-width: 2px; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .ws .ws-mk .num { font-size: 11px; font-weight: 700; fill: #F0F1EE; text-anchor: middle; pointer-events: none; }
+    .ws .ws-mk .seen { fill: none; stroke: var(--verified); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+    .ws .is-seen .seen { opacity: 1; }
+    .ws .ws-mk .lbl { opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+    .ws .ws-mk .lbl rect { fill: #0A0C0F; stroke: var(--border-strong); stroke-width: 1px; }
+    .ws .ws-mk .lbl text { font-size: 11.5px; font-weight: 600; fill: #F0F1EE; }
+    .ws .ws-mk:hover .lbl, .ws .ws-mk.is-on .lbl, .ws.is-close .ws-mk .lbl { opacity: 1; }
+    .ws .ws-mk:hover .disc { fill: #232A32; }
+    .ws .ws-mk.is-on .disc { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
+    .ws .ws-mk.is-on .num { fill: #0A0C0F; }
+    .ws .ws-mk.is-on .lbl rect { stroke: var(--accent); }
+    .ws .ws-mk.is-on .halo { animation: ws-halo 1.8s ease-out infinite; }
+
+    /* panels, and the portfolio tally used on the clipboard's briefing */
     .panel { background: var(--bg-elevated); border: 1px solid var(--border-strong); padding: 24px; }
     .panel-title { font-size: 1.15rem; font-stretch: 112%; }
-    .instrument { padding: 0; }
-    .inst-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--border); }
     .inst-label { color: var(--fg-muted); display: inline-flex; align-items: center; gap: 9px; }
     .inst-label::before { content: ""; width: 7px; height: 7px; background: var(--accent); }
     .inst-total { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 20px; padding: 22px 20px 20px; border-bottom: 1px solid var(--border); }
@@ -516,75 +735,6 @@
     @media (max-width: 640px) { .section { padding-top: 64px; } #proofSection { padding-bottom: 72px; } .section-head h2, .sec-head h2 { margin-top: 22px; } }
     @media (max-width: 480px) {
       .section-head h2, .sec-head h2 { font-size: clamp(1.35rem, 6.6vw, 1.85rem); font-stretch: 115%; hyphens: auto; }
-      .hero h1 { font-size: 9.3vw; }
-    }
-
-    /* workflow map: a production line from raw material to a running building */
-    .flow-rail { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--fg-muted); }
-    .flow-rail .rail {
-      flex: 1; height: 9px; position: relative;
-      background:
-        linear-gradient(var(--fg), var(--fg)) left 0 top 0 / 100% 1px no-repeat,
-        repeating-linear-gradient(to right, var(--fg-faint) 0 1px, transparent 1px 12px) left 0 top 1px / 100% 6px no-repeat;
-    }
-    .flow-rail .rail::after {
-      content: ""; position: absolute; right: -2px; top: -4px;
-      border-left: 9px solid var(--accent); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
-    }
-    .stage-map {
-      display: grid; grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
-      background: var(--bg-elevated); border: 1px solid var(--border-strong); border-top: 3px solid var(--fg);
-    }
-    .stage { padding: 0 0 12px; border-left: 1px solid var(--border); min-width: 0; }
-    .stage:first-child { border-left: 0; }
-    .stage-head { display: flex; flex-direction: column; gap: 8px; padding: 14px 12px 12px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .stage-num { font: 900 2.1rem/0.9 var(--font-display); font-stretch: 125%; letter-spacing: -0.02em; color: var(--fg); }
-    .stage-name { font-size: 10.5px; letter-spacing: 0.07em; color: var(--fg-muted); min-height: 2.7em; }
-    .stage-chips { display: flex; flex-direction: column; gap: 6px; padding: 0 8px; }
-    .map-chip {
-      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%;
-      padding: 9px 10px; text-align: left; border: 1px solid var(--border); border-radius: 0;
-      background: var(--bg); font-size: 13.5px; font-weight: 700; line-height: 1.2; color: var(--fg);
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .map-chip:hover { border-color: var(--fg); }
-    .map-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-    .map-chip[aria-pressed="true"]::after {
-      content: ""; position: absolute; right: -1px; top: -1px;
-      border-top: 10px solid var(--accent); border-left: 10px solid transparent;
-    }
-    .map-chip .meter i { width: 5px; height: 9px; }
-    .map-hint { margin-top: 10px; }
-    @media (max-width: 960px) {
-      .stage-map { grid-template-columns: 1fr; }
-      .stage { border-left: 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; padding: 14px 16px; }
-      .stage:first-child { border-top: 0; }
-      .stage-head { border-bottom: 0; margin: 0; padding: 0; }
-      .stage-name { min-height: 0; }
-      .stage-chips { flex-direction: row; flex-wrap: wrap; padding: 0; }
-      .map-chip { width: auto; }
-      .flow-rail { display: none; }
-    }
-    @media (max-width: 560px) { .stage { grid-template-columns: 1fr; gap: 10px; } .stage-head { flex-direction: row; align-items: baseline; gap: 12px; } .stage-num { font-size: 1.6rem; } }
-
-    .inspector {
-      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.25fr) auto;
-      gap: 32px; align-items: center; padding: 24px 26px;
-      background: var(--bg-elevated); border: 1px solid var(--border-strong); border-top: 3px solid var(--accent);
-    }
-    .insp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .inspector h3 { font-size: 1.7rem; font-stretch: 115%; margin-top: 14px; }
-    .insp-title { color: var(--fg-muted); font-size: 14px; margin-top: 6px; }
-    .insp-summary {
-      margin-top: 10px; font-size: 14.5px; line-height: 1.55;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .insp-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-    .insp-nav { display: flex; gap: 8px; align-items: center; }
-    .insp-count { color: var(--fg-faint); white-space: nowrap; }
-    @media (max-width: 960px) {
-      .inspector { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-      .insp-actions { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     }
 
     /* filters: a control strip */
@@ -649,6 +799,7 @@
     .proj-side { display: flex; flex-direction: column; gap: 18px; }
     .mini-label { color: var(--fg-faint); margin-bottom: 10px; }
     .proj-actions { display: flex; flex-direction: column; gap: 8px; }
+    .proj-onsite { font-size: 13.5px; margin-top: 4px; }
     .proj-model { border-top: 1px solid var(--border); padding: 22px 28px 26px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; background: var(--bg); }
     .card-canvas { width: 100%; height: 260px; }
     .model-howto { font-size: 13.5px; line-height: 1.55; color: var(--fg-muted); margin-bottom: 16px; }
@@ -663,7 +814,8 @@
     @media (max-width: 680px) {
       .proj-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "idx" "text" "stats" "side"; gap: 18px; padding: 20px 20px 22px; }
       .proj-idx { font-size: 1.15rem; margin-bottom: -10px; }
-      .proj-actions { flex-direction: row; }
+      .proj-actions { flex-direction: row; flex-wrap: wrap; }
+      .proj-onsite { flex-basis: 100%; }
       .proj-actions .btn { flex: 1; padding: 0 10px; }
       .proj-model { grid-template-columns: 1fr; padding: 16px 20px 20px; }
       .card-canvas { height: 220px; }
@@ -958,7 +1110,7 @@
 
     @media print {
       .site-header, .subnav, .page-actions, .proj-actions, .presets, .spec-actions, .filters,
-      .insp-actions, .skip-link, .hero-elev, .footer-mark, [data-action="calc-reset"] { display: none !important; }
+      .skip-link, .footer-mark, .stage-tools, .stage-hint, .site-strip, .cb-foot, [data-action="calc-reset"] { display: none !important; }
       body, .site-footer, .ink { background: #fff; color: #000; }
       .page-sec, .proj, .kpi-card, .risk-card { break-inside: avoid; }
     }
@@ -983,6 +1135,7 @@
         Projects
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
       </button>
+      <a class="nav-link nav-proof" href="#/">The site</a>
       <button type="button" class="nav-link nav-proof" data-action="goto-index-section" data-target="proofSection">How we rate proof</button>
 
       <div class="header-tools">
@@ -1005,49 +1158,39 @@
        ======================================================================== -->
   <main id="dockIndexView">
 
-    <section class="hero ink gridded">
-      <div class="container hero-grid">
+    <section id="siteSection" class="site-band ink" aria-labelledby="siteTitle">
+      <div class="container site-intro">
         <div>
           <div class="overline">ASKA Physical · Open industrial R&amp;D</div>
-          <h1 class="caps">Industrial R&amp;D you can <span class="hl">check for yourself.</span></h1>
-          <p class="hero-lede">
-            ASKA Physical develops parts, materials and methods for construction, steel fabrication and data centers, in the open.
-            Each project here states what it saves, how far it has been tested, and what has not been tested yet.
-            Run it on your own numbers before anyone cuts steel or pours concrete.
-          </p>
-          <ul class="hero-points">
-            <li><span class="pt-n" aria-hidden="true">01</span><span>The numbers that matter: cost, time, quality, carbon, fit</span></li>
-            <li><span class="pt-n" aria-hidden="true">02</span><span>An honest proof level, from concept to daily use</span></li>
-            <li><span class="pt-n" aria-hidden="true">03</span><span>What has not been tested, stated up front</span></li>
-          </ul>
-          <div class="hero-ctas">
-            <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="projectsSection">Browse the projects <span aria-hidden="true">→</span></button>
-            <button type="button" class="btn btn-secondary" data-action="scroll-to" data-target="proofSection">How we rate proof</button>
-          </div>
-          <div id="routeNotice" class="route-notice" hidden></div>
+          <h1 id="siteTitle" class="caps">Walk the site. <span class="hl">Check the work yourself.</span></h1>
         </div>
-        <aside id="heroStats" class="panel instrument marks" aria-label="Portfolio at a glance"></aside>
+        <p class="hero-lede">
+          <span class="long">ASKA Physical develops parts, materials and methods for construction, steel fabrication and data centers, in the open.</span>
+          This site puts every project where it does its job. Walk it as the foreman would: stop at a station, see what it saves,
+          how far it has been proven, and what has not been tested yet.
+        </p>
       </div>
-      <div class="hero-elev" aria-hidden="true">
-          <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" focusable="false">
-            <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path class="e-faint" d="M0 10L10 0"/></pattern></defs>
-            <line class="e-dash" x1="200" y1="30" x2="200" y2="196"/><circle class="e-line" cx="200" cy="18" r="11"/><text x="200" y="22">A</text><line class="e-dash" x1="500" y1="30" x2="500" y2="196"/><circle class="e-line" cx="500" cy="18" r="11"/><text x="500" y="22">B</text><line class="e-dash" x1="800" y1="30" x2="800" y2="196"/><circle class="e-line" cx="800" cy="18" r="11"/><text x="800" y="22">C</text><line class="e-dash" x1="1100" y1="30" x2="1100" y2="196"/><circle class="e-line" cx="1100" cy="18" r="11"/><text x="1100" y="22">D</text><line class="e-dash" x1="1400" y1="30" x2="1400" y2="196"/><circle class="e-line" cx="1400" cy="18" r="11"/><text x="1400" y="22">E</text><line class="e-line" x1="0" y1="172" x2="1600" y2="172"/><rect x="0" y="172" width="1600" height="10" fill="url(#hatch)"/><rect class="e-col" x="196" y="124" width="8" height="48"/><rect class="e-col" x="496" y="124" width="8" height="48"/><rect class="e-col" x="796" y="124" width="8" height="48"/><rect class="e-col" x="1096" y="124" width="8" height="48"/><rect class="e-col" x="1396" y="124" width="8" height="48"/><path class="e-line" d="M200 104H1400M200 124H1400M200 104L230 124M230 124L260 104M260 104L290 124M290 124L320 104M320 104L350 124M350 124L380 104M380 104L410 124M410 124L440 104M440 104L470 124M470 124L500 104M500 104L530 124M530 124L560 104M560 104L590 124M590 124L620 104M620 104L650 124M650 124L680 104M680 104L710 124M710 124L740 104M740 104L770 124M770 124L800 104M800 104L830 124M830 124L860 104M860 104L890 124M890 124L920 104M920 104L950 124M950 124L980 104M980 104L1010 124M1010 124L1040 104M1040 104L1070 124M1070 124L1100 104M1100 104L1130 124M1130 124L1160 104M1160 104L1190 124M1190 124L1220 104M1220 104L1250 124M1250 124L1280 104M1280 104L1310 124M1310 124L1340 104M1340 104L1370 124M1370 124L1400 104"/><path class="e-faint" d="M225 86.9V104M250 72.9V104M275 62V104M300 54.2V104M325 49.6V104M350 48V104M375 49.6V104M400 54.2V104M425 62V104M450 72.9V104M475 86.9V104"/><path class="e-accent" d="M200 104Q350 -8 500 104"/><circle class="e-node" cx="350" cy="48" r="3"/><path class="e-faint" d="M525 86.9V104M550 72.9V104M575 62V104M600 54.2V104M625 49.6V104M650 48V104M675 49.6V104M700 54.2V104M725 62V104M750 72.9V104M775 86.9V104"/><path class="e-accent" d="M500 104Q650 -8 800 104"/><circle class="e-node" cx="650" cy="48" r="3"/><path class="e-faint" d="M825 86.9V104M850 72.9V104M875 62V104M900 54.2V104M925 49.6V104M950 48V104M975 49.6V104M1000 54.2V104M1025 62V104M1050 72.9V104M1075 86.9V104"/><path class="e-accent" d="M800 104Q950 -8 1100 104"/><circle class="e-node" cx="950" cy="48" r="3"/><path class="e-faint" d="M1125 86.9V104M1150 72.9V104M1175 62V104M1200 54.2V104M1225 49.6V104M1250 48V104M1275 49.6V104M1300 54.2V104M1325 62V104M1350 72.9V104M1375 86.9V104"/><path class="e-accent" d="M1100 104Q1250 -8 1400 104"/><circle class="e-node" cx="1250" cy="48" r="3"/><circle class="e-node" cx="200" cy="104" r="3"/><circle class="e-node" cx="500" cy="104" r="3"/><circle class="e-node" cx="800" cy="104" r="3"/><circle class="e-node" cx="1100" cy="104" r="3"/><circle class="e-node" cx="1400" cy="104" r="3"/><line class="e-line" x1="180" y1="192" x2="1420" y2="192"/><line class="e-tick" x1="195" y1="197" x2="205" y2="187"/><line class="e-tick" x1="495" y1="197" x2="505" y2="187"/><line class="e-tick" x1="795" y1="197" x2="805" y2="187"/><line class="e-tick" x1="1095" y1="197" x2="1105" y2="187"/><line class="e-tick" x1="1395" y1="197" x2="1405" y2="187"/>
-          </svg>
-      </div>
-    </section>
-
-    <section id="mapSection" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="overline has-idx"><span class="idx" aria-hidden="true">01</span>Where it fits</div>
-            <h2 class="caps">From raw material to a running building</h2>
-            <p>Each project sits at one stage of the physical workflow. Select one for a quick look, or double-click it to open its page.</p>
+      <div class="container"><div id="routeNotice" class="route-notice" hidden></div></div>
+      <div class="site-shell">
+        <div id="siteStage" class="site-stage" tabindex="0" role="group"
+             aria-label="Drawing of the work site. Every station on it is also a button in the walk order below. With the drawing focused, the arrow keys walk from station to station and Escape shows the whole site.">
+          <div class="stage-tools">
+            <button type="button" data-action="site-home">Whole site</button>
+            <button type="button" data-action="site-zoom" data-value="0.7" aria-label="Zoom in">+</button>
+            <button type="button" data-action="site-zoom" data-value="1.43" aria-label="Zoom out">−</button>
           </div>
+          <div class="stage-key">
+            <span class="key-tag">Site plan · one made-up site, not a real job</span>
+            <div class="key-row" aria-hidden="true">
+              <span><i></i>Physically tested</span>
+              <span><i class="dash"></i>On paper or in software only</span>
+              <span><i class="tick"></i>You have inspected it</span>
+            </div>
+          </div>
+          <div class="stage-hint" aria-hidden="true">Click a marker · drag to look around</div>
         </div>
-        <div class="flow-rail" aria-hidden="true"><span>Raw material</span><span class="rail"></span><span>Running building</span></div>
-        <div id="stageMap" class="stage-map" role="group" aria-label="Projects by workflow stage"></div>
-        <div id="bayInspector" class="inspector" aria-live="polite"></div>
+        <nav id="siteStrip" class="site-strip" aria-label="Walk order: every station on the site"></nav>
+        <aside id="siteBoard" class="site-board" tabindex="-1" aria-live="polite" aria-label="Foreman's clipboard"></aside>
       </div>
     </section>
 
@@ -1055,9 +1198,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="overline has-idx"><span class="idx" aria-hidden="true">02</span>All projects</div>
+            <div class="overline has-idx"><span class="idx" aria-hidden="true">01</span>The site register</div>
             <h2 class="caps">What each one delivers, and how sure we are</h2>
-            <p>A plain summary, the two headline numbers, and the proof level for every project. Switch the view to Engineering at the top of the page for technical summaries and sourced figures.</p>
+            <p>Every station on the site on one sheet: a plain summary, the two headline numbers, and the proof level. Switch the view to Engineering at the top of the page for technical summaries and sourced figures.</p>
           </div>
           <span id="syncStatus" class="fine" aria-live="polite"></span>
         </div>
@@ -1070,7 +1213,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="overline has-idx"><span class="idx" aria-hidden="true">03</span>How to read this site</div>
+            <div class="overline has-idx"><span class="idx" aria-hidden="true">02</span>How to read this site</div>
             <h2 class="caps">How we rate proof</h2>
             <p>Software can propose thousands of joints or mixes overnight, and most would jam in muddy gloves or miss code. So every project states which of these levels it has actually reached. Nothing here is presented as further along than it is.</p>
           </div>
@@ -1563,9 +1706,9 @@
       benefitFilter: "All",
       sortMode: "default",
       projects: [...CORE_PROJECTS],
-      baySelectedSlug: CORE_PROJECTS[0].slug,
       currentRouteSlug: null,   // null => overview (#/), string => project page (#/<slug>)
       requestedSlug: null,
+      siteRoute: null,          // set by the router when the URL is the site itself
       sliderValues: {},
       calcValues: {},
       activeStepIdx: -1,
@@ -1706,11 +1849,16 @@
 
     function resolveRoute() {
       const cleaned = routeSlugFromHash();
-      state.requestedSlug = cleaned || null;
-      if (!cleaned) {
+      const site = /^site(?:\/(.*))?$/i.exec(cleaned);
+      if (site || !cleaned) {
+        // "#/" is the whole site; "#/site/<station>" is the site with one station picked
+        state.requestedSlug = null;
         state.currentRouteSlug = null;
+        state.siteRoute = site ? (site[1] || "") : "";
         return;
       }
+      state.requestedSlug = cleaned;
+      state.siteRoute = null;
       const found = state.projects.find(p => p.slug.toLowerCase() === cleaned.toLowerCase());
       state.currentRouteSlug = found ? found.slug : null;
     }
@@ -1718,6 +1866,7 @@
     function parseHashRoute() {
       closeProjectsMenu();
       resolveRoute();
+      if (state.siteRoute !== null && window.WorkSite) WorkSite.openFromRoute(state.siteRoute);
       state.activeStepIdx = -1;
       renderApp();
       if (!state.currentRouteSlug && pendingIndexScroll) {
@@ -2326,7 +2475,7 @@
         subEl.hidden = true;
         subEl.innerHTML = "";
         disconnectSubnavObserver();
-        document.title = "The Dock · ASKA Physical · Industrial R&D you can check";
+        document.title = "The Dock · ASKA Physical · Walk the site, check the work";
         renderDockIndex();
       } else {
         indexEl.hidden = true;
@@ -2354,7 +2503,7 @@
       panel.innerHTML = `
         <div class="container menu-inner">
           <div class="menu-top">
-            <a href="#/" class="link">← Overview of all ${n} projects</a>
+            <a href="#/" class="link">← The site: all ${n} projects</a>
             <span class="fine">Grouped by industry · bars show how far each is proven</span>
           </div>
           <div class="menu-groups">
@@ -2375,9 +2524,7 @@
     /* --- Route 1: overview --- */
     function renderDockIndex() {
       renderRouteNotice();
-      renderHeroStats();
-      renderStageMap();
-      renderBayInspector();
+      if (window.WorkSite) WorkSite.render();
       renderFilters();
       renderProjectCards();
       renderRungLegend();
@@ -2390,103 +2537,7 @@
       if (!el) return;
       const missing = state.requestedSlug && !state.currentRouteSlug && state.sync.status !== "pending";
       el.hidden = !missing;
-      if (missing) el.innerHTML = `There is no project called <strong>${esc(state.requestedSlug)}</strong>. Here is the overview of all projects instead.`;
-    }
-
-    function renderHeroStats() {
-      const box = document.getElementById("heroStats");
-      if (!box) return;
-      const rated = state.projects.filter(p => !p.fallback);
-      const total = rated.length;
-      const counts = READINESS_RUNGS.map(r => ({ r, n: rated.filter(p => p.rung === r.rung).length }));
-      const tested = rated.filter(p => (p.rung || 0) >= 3).length;
-      const extra = state.projects.length - total;
-      box.innerHTML = `
-        <div class="inst-head"><span class="inst-label">Portfolio at a glance</span><span class="fine">Proof level</span></div>
-        <div class="inst-total">
-          <div class="inst-big"><b>${total}</b><span>projects</span></div>
-          <div class="inst-split">
-            <div><b>${tested}</b>physically tested</div>
-            <div><b>${total - tested}</b>on paper or in software</div>
-          </div>
-        </div>
-        <ul class="inst-rows">
-          ${counts.map(c => `
-            <li class="inst-row tone-${c.r.tone}${c.n ? "" : " zero"}">
-              <span>${esc(c.r.short)}</span>
-              <span class="inst-bar" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < c.n ? "on" : ""}"></i>`).join("")}</span>
-              <span class="n">${c.n}</span>
-            </li>`).join("")}
-        </ul>
-        <div class="panel-foot">Every project also lists what has <strong>not</strong> been tested yet.${extra ? ` Plus ${extra} GitHub ${extra === 1 ? "repository" : "repositories"} not written up yet.` : ""}</div>`;
-    }
-
-    function renderStageMap() {
-      const el = document.getElementById("stageMap");
-      if (!el) return;
-      const groups = new Map();
-      state.projects.forEach(p => {
-        const k = stageOf(p);
-        if (!groups.has(k)) groups.set(k, []);
-        groups.get(k).push(p);
-      });
-      const keys = [...groups.keys()].sort((a, b) => a - b);
-      el.style.setProperty("--cols", String(keys.length));
-      el.innerHTML = keys.map(k => {
-        const ps = groups.get(k);
-        const names = [...new Set(ps.map(stationName).filter(Boolean))];
-        const num = k === 99 ? "—" : String(k).padStart(2, "0");
-        const label = k === 99 ? "Not yet placed" : names.join(" · ");
-        return `
-          <div class="stage">
-            <div class="stage-head"><span class="stage-num">${num}</span><span class="stage-name">${esc(label)}</span></div>
-            <div class="stage-chips">
-              ${ps.map(p => {
-                const r = getRungMeta(p.rung);
-                return `<button type="button" class="map-chip" data-action="bay-select" data-slug="${esc(p.slug)}" aria-pressed="${p.slug === state.baySelectedSlug}" aria-label="${esc(p.shortName)}, ${esc(r.short)}">
-                  <span>${esc(p.shortName)}</span>${meterHTML(r.rung, r.tone)}
-                </button>`;
-              }).join("")}
-            </div>
-          </div>`;
-      }).join("");
-    }
-
-    function renderBayInspector() {
-      const box = document.getElementById("bayInspector");
-      if (!box) return;
-      const idx = Math.max(0, state.projects.findIndex(p => p.slug === state.baySelectedSlug));
-      const p = state.projects[idx] || state.projects[0];
-      const summary = state.lens === "builder" ? p.builderSummary : p.engineerSummary;
-      const stats = cardStats(p);
-      box.innerHTML = `
-        <div>
-          <div class="insp-meta">${p.station ? `<span class="tag">Stage ${esc(p.station)}</span>` : ""}${proofHTML(p)}</div>
-          <h3>${esc(p.shortName)}</h3>
-          <div class="insp-title">${esc(p.title)}</div>
-          <p class="insp-summary">${esc(summary)}</p>
-        </div>
-        <div class="stats">${stats.map(statHTML).join("") || `<p class="fine">No headline numbers yet.</p>`}</div>
-        <div class="insp-actions">
-          <span id="bayStationCounter" class="insp-count">${idx + 1} of ${state.projects.length}</span>
-          <div class="insp-nav">
-            <button type="button" class="icon-btn" data-action="bay-cycle" data-delta="-1" aria-label="Previous project">←</button>
-            <a href="#/${esc(p.slug)}" class="btn btn-primary btn-sm">Open project →</a>
-            <button type="button" class="icon-btn" data-action="bay-cycle" data-delta="1" aria-label="Next project">→</button>
-          </div>
-        </div>`;
-    }
-
-    function selectBay(slug) {
-      state.baySelectedSlug = slug;
-      $$('#stageMap [data-action="bay-select"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.slug === slug)));
-      renderBayInspector();
-    }
-
-    function cycleBayStation(delta) {
-      const idx = Math.max(0, state.projects.findIndex(p => p.slug === state.baySelectedSlug));
-      const next = (idx + delta + state.projects.length) % state.projects.length;
-      selectBay(state.projects[next].slug);
+      if (missing) el.innerHTML = `There is no project called <strong>${esc(state.requestedSlug)}</strong>. Here is the whole site instead.`;
     }
 
     function visibleProjects() {
@@ -2561,7 +2612,7 @@
       const model = hasModel(p);
       const open = model && state.expanded.has(p.slug);
       const val = state.sliderValues[p.slug] ?? p.sliderDefault;
-      const where = [p.sector, stationName(p)].filter(Boolean).join(" · ");
+      const where = [p.sector, siteZone(p) || stationName(p)].filter(Boolean).join(" · ");
       return `
         <article class="proj" id="proj-${esc(p.slug)}">
           <div class="proj-main">
@@ -2578,6 +2629,7 @@
               <div class="proj-actions">
                 <a class="btn btn-primary btn-sm" href="#/${esc(p.slug)}">See details →</a>
                 ${model ? `<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-model" data-slug="${esc(p.slug)}" aria-expanded="${open}" aria-controls="model-${esc(p.slug)}">${open ? "Hide the model" : "Try the model"}</button>` : ""}
+                ${siteZone(p) ? `<a class="link proj-onsite" href="${siteHref(p)}">Find it on the site ↑</a>` : ""}
               </div>
             </div>
           </div>
@@ -2673,6 +2725,14 @@
         </li>`;
     }
 
+    /* Where a project stands on the work site (worksite.js), and the link back to it. */
+    function siteZone(p) {
+      return window.WorkSite && !p.fallback ? WorkSite.zoneOf(p.slug) : "";
+    }
+    function siteHref(p) {
+      return window.WorkSite && WorkSite.has(p.slug) ? `#/site/${esc(encodeURIComponent(p.slug))}` : "#/";
+    }
+
     /* --- Route 2: project page --- */
     const PAGE_SECTIONS = [
       ["sec-overview", "At a glance"],
@@ -2699,7 +2759,7 @@
         <header class="page-head ink gridded">
           <div class="container">
             <nav class="crumbs" aria-label="Breadcrumb">
-              <a href="#/">${ICONS.back}All projects</a><span aria-hidden="true">/</span><span>${esc(p.sector)}</span>
+              <a href="${siteHref(p)}">${ICONS.back}Back to the site</a><span aria-hidden="true">/</span>${siteZone(p) ? `<span>${esc(siteZone(p))}</span><span aria-hidden="true">/</span>` : ""}<span>${esc(p.sector)}</span>
             </nav>
             <div class="page-head-grid">
               <div>
@@ -2709,7 +2769,7 @@
                 ${alt && alt !== lede ? `<details class="page-alt"><summary>${altLabel}</summary><p>${esc(alt)}</p></details>` : ""}
                 ${p.fallback || !p.calcConfig ? `
                   <div class="notice"><strong>No Dock page yet.</strong> This repository is on GitHub but has not been written up here, so it has no rating, numbers or calculator on the Dock.</div>
-                  <div class="page-actions"><a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-secondary" href="#/">All projects</a></div>
+                  <div class="page-actions"><a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="btn btn-secondary" href="#/">Back to the site</a></div>
                 ` : `
                   <div class="page-actions">
                     <button type="button" class="btn btn-accent" data-action="scroll-to" data-target="sec-sizer">Run your numbers <span aria-hidden="true">→</span></button>
@@ -2721,7 +2781,7 @@
                 ${p.statusNote ? `<div><dt class="tb-k">Latest record</dt><dd class="tb-note">${esc(p.statusNote)}</dd></div>` : ""}
                 <div class="tb-row2">
                   <div><dt class="tb-k">Industry</dt><dd>${esc(p.sector)}</dd></div>
-                  <div><dt class="tb-k">Workflow stage</dt><dd>${station ? esc(p.station) : "Not placed yet"}</dd></div>
+                  <div><dt class="tb-k">On the site</dt><dd>${siteZone(p) ? `<a href="${siteHref(p)}">${esc(siteZone(p))}</a>` : (station ? esc(p.station) : "Not placed yet")}</dd></div>
                 </div>
               </dl>
             </div>
@@ -2971,7 +3031,7 @@
               ${meterHTML(getRungMeta(item.rung).rung, getRungMeta(item.rung).tone)}
             </a>`).join("")}
         </div>
-        <p style="margin-top:22px"><a class="link" href="#/">← Back to the overview</a></p>`;
+        <p style="margin-top:22px"><a class="link" href="${siteHref(p)}">← Back to the site</a></p>`;
     }
 
     let subnavObserver = null;
@@ -3021,6 +3081,7 @@
       }
       const cardCanvas = document.getElementById(`card-canvas-${slug}`);
       if (cardCanvas && state.expanded.has(slug)) drawProjectCanvas(cardCanvas, p);
+      if (window.WorkSite) WorkSite.syncSlider(slug, val, text);
 
       if (state.currentRouteSlug === slug) {
         const subSlider = document.getElementById("subpageSlider");
@@ -3124,6 +3185,7 @@
     function redrawVisibleCanvases() {
       if (!state.currentRouteSlug) {
         drawIndexCardCanvases();
+        if (window.WorkSite) WorkSite.redraw();
       } else {
         const c = document.getElementById("subpage-main-canvas");
         if (c) drawProjectCanvas(c, getProject(state.currentRouteSlug));
@@ -3472,8 +3534,6 @@
         case "toggle-menu": toggleProjectsMenu(); break;
         case "goto-index-section": goToIndexSection(t.dataset.target); break;
         case "scroll-to": scrollToSubSection(t.dataset.target); break;
-        case "bay-select": selectBay(slug); break;
-        case "bay-cycle": cycleBayStation(Number(t.dataset.delta) || 1); break;
         case "filter-sector": setSectorFilter(t.dataset.value); break;
         case "filter-benefit": setBenefitFilter(t.dataset.value); break;
         case "clear-filters": clearFilters(); break;
@@ -3485,12 +3545,6 @@
         case "copy-spec": copySubpageSpec(slug); break;
         case "download-spec": downloadSubpageSpec(slug); break;
       }
-    });
-
-    // Double-click a project on the workflow map to open its page.
-    document.addEventListener("dblclick", evt => {
-      const t = evt.target.closest('[data-action="bay-select"]');
-      if (t) openSubpage(t.dataset.slug);
     });
 
     document.addEventListener("input", evt => {
@@ -3536,6 +3590,7 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawVisibleCanvases).catch(() => {});
     });
   </script>
+  <script src="worksite.js"></script>
   <script src="funi-floors-dock.js"></script>
   <script src="funi-frame-dock.js"></script>
   <script src="optifab-dock.js"></script>
