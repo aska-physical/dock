@@ -459,23 +459,24 @@
     }
     .site-shell {
       display: grid; grid-template-columns: minmax(0, 1fr) 400px;
-      grid-template-rows: clamp(520px, calc(100vh - 272px), 860px) auto;
+      grid-template-rows: clamp(520px, calc(100vh - 306px), 860px) auto;
       grid-template-areas: "stage board" "strip strip";
       border-top: 1px solid var(--border-strong);
     }
-    .site-stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0A0C0F; scroll-margin-top: var(--header-h); }
+    .site-stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0B1117; scroll-margin-top: var(--header-h); }
     .site-board { grid-area: board; }
     .site-strip { grid-area: strip; min-width: 0; }
     .site-stage:focus-visible { outline-offset: -3px; }
-    .site-stage svg.ws { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-    .site-stage.is-dragging svg.ws { cursor: grabbing; }
+    .site-stage .ws-over { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+    .site-stage.is-hot .ws-over { cursor: pointer; }
+    .site-stage.is-dragging .ws-over, .site-stage.is-dragging .ws-mk { cursor: grabbing; }
     .stage-key, .stage-hint {
       position: absolute; z-index: 2; pointer-events: none;
       font: 600 11px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted);
     }
     .stage-key {
       left: 16px; bottom: 14px; display: grid; gap: 7px; padding: 10px 12px;
-      background: rgba(10, 12, 15, 0.84); border: 1px solid var(--border);
+      background: rgba(10, 12, 15, 0.93); border: 1px solid var(--border-strong);
     }
     .stage-key .key-row { display: flex; flex-wrap: wrap; gap: 5px 18px; }
     .stage-key .key-tag { color: var(--fg); }
@@ -484,12 +485,12 @@
     .stage-key i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--fg); flex: none; }
     .stage-key i.dash { border-style: dashed; }
     .stage-key i.tick { border: 0; border-radius: 0; width: 12px; height: 7px; border-left: 2.4px solid var(--verified); border-bottom: 2.4px solid var(--verified); transform: translateY(-2px) rotate(-45deg); }
-    .stage-hint { right: 16px; bottom: 14px; color: var(--fg-faint); text-align: right; }
+    .stage-hint { right: 16px; bottom: 14px; color: var(--fg); text-align: right; text-shadow: 0 1px 3px #0A0C0F, 0 0 8px #0A0C0F; }
     .site-stage.has-station .stage-hint { display: none; }
     .stage-tools { position: absolute; z-index: 2; right: 14px; top: 12px; display: flex; gap: 6px; }
     .stage-tools button {
       height: 34px; min-width: 34px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: var(--r);
-      background: rgba(10, 12, 15, 0.82); color: var(--fg);
+      background: rgba(10, 12, 15, 0.93); color: var(--fg);
       font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
     }
     .stage-tools button:hover { border-color: var(--fg); }
@@ -499,6 +500,9 @@
     .cb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--border); flex: none; }
     .cb-head .fine { text-align: right; }
     .cb-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; display: grid; gap: 16px; align-content: start; }
+    .is-turning .cb-body, .is-turning .cb-head { animation: cb-turn 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    @keyframes cb-turn { from { opacity: 0; transform: translateY(7px); } }
+    @media (prefers-reduced-motion: reduce) { .is-turning .cb-body, .is-turning .cb-head { animation: none; } }
     .cb-title { font-size: 1.8rem; font-stretch: 115%; }
     .cb-body .proof + .cb-title { margin-top: -4px; }
     .cb-sub { font-size: 13.5px; color: var(--fg-muted); line-height: 1.4; margin-top: -10px; }
@@ -512,6 +516,7 @@
     .cb-shown.paper::before { border-style: dashed; }
     .site-board .stats { gap: 16px; }
     .site-board .stat-value { font-size: 1.3rem; }
+    .site-board .stat-note { -webkit-line-clamp: unset; display: block; }
     .cb-more summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--accent-ink); }
     .cb-more p { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--fg-muted); }
     .cb-open { padding: 12px 14px; background: var(--caution-soft); border: 1px solid var(--border); border-left: 3px solid var(--caution); }
@@ -537,6 +542,7 @@
       flex: none; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 14px;
       border: 0; border-right: 1px solid var(--border); background: transparent;
       font-size: 13px; font-weight: 600; color: var(--fg-muted); white-space: nowrap;
+      transition: background-color 0.18s, color 0.18s;
     }
     .strip-item:hover { background: var(--bg-subtle); color: var(--fg); }
     .strip-item:focus-visible { outline-offset: -3px; }
@@ -579,128 +585,177 @@
       .hero-lede .long { display: none; }
     }
 
-    /* the drawing itself: flat faces, hairlines, orange for the thing being shown */
-    .ws { display: block; --ln: #3F4A56; }
-    .ws * { vector-effect: non-scaling-stroke; }
-    .ws .f { stroke: var(--ln); stroke-width: 1px; stroke-linejoin: round; }
-    .ws .f-t { fill: var(--ft); } .ws .f-l { fill: var(--fl); } .ws .f-r { fill: var(--fr); }
-    .ws .m-bldg  { --ft: #2D3640; --fl: #212932; --fr: #181E25; }
-    .ws .m-office { --ft: #C4C9CC; --fl: #979EA4; --fr: #747C83; stroke: #0A0C0F; }
-    .ws .m-conc  { --ft: #59636D; --fl: #454E57; --fr: #343C44; }
-    .ws .m-panel { --ft: #A9B1B8; --fl: #858E96; --fr: #68717A; stroke: #0A0C0F; }
-    .ws .m-steel { --ft: #3C4A5A; --fl: #2B3644; --fr: #202933; }
-    .ws .m-sheet { --ft: #93A0AC; --fl: #717D89; --fr: #59646F; stroke: #0A0C0F; }
-    .ws .m-dark  { --ft: #1C2128; --fl: #14181D; --fr: #0F1216; }
-    .ws .m-truck { --ft: #D3D6D8; --fl: #A6ACB1; --fr: #838A91; stroke: #0A0C0F; }
-    .ws .m-acc   { --ft: #FF7E42; --fl: #FF5A14; --fr: #C6430D; stroke: #0A0C0F; }
-    .ws .m-blue  { --ft: #8AB6FF; --fl: #5C9BFF; --fr: #3F78D6; stroke: #0A0C0F; }
-    .ws .m-wall  { --ft: #2D3640; --fl: #1B2129; --fr: #151A20; }
-    .ws .m-hall  { --fl: #2B343F; --fr: #1F2630; }
-    .ws .m-hold  { --ft: rgba(240,241,238,0.03); --fl: rgba(240,241,238,0.03); --fr: rgba(240,241,238,0.02); stroke: #7C8690; stroke-dasharray: 4 3; }
-    .ws .ws-roof { fill: #2A333D; fill: color-mix(in srgb, #414D5A calc(var(--k) * 100%), #1D242C); }
-    .ws .g-far   { stroke: rgba(240, 241, 238, 0.03); stroke-width: 1px; }
-    .ws .g-site  { fill: #0F1318; }
-    .ws .g-grid  { stroke: rgba(240, 241, 238, 0.045); stroke-width: 1px; }
-    .ws .g-fence { fill: none; stroke: #48525C; stroke-width: 1px; stroke-dasharray: 2 5; }
-    .ws .g-road  { fill: #171C22; stroke: #2B333B; stroke-width: 1px; }
-    .ws .g-lane  { stroke: #56616C; stroke-width: 1px; stroke-dasharray: 9 9; }
-    .ws .g-pad, .ws .g-pad2, .ws .g-hold { fill: rgba(240, 241, 238, 0.022); stroke: #333C45; stroke-width: 1px; stroke-dasharray: 5 4; }
-    .ws .g-hold  { stroke: #7C8690; fill: none; }
-    .ws .g-slab  { fill: #1B2129; stroke: #333C45; stroke-width: 1px; }
-    .ws .g-floor { fill: #1D242C; stroke: #333C45; stroke-width: 1px; }
+    /* the drawing itself: lit solids on a dusk site, orange for the thing being shown.
+       Line widths are in drawing units, so the sheet scales as one picture. */
+    .ws { display: block; }
+    .ws-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; overflow: hidden; }
+    .ws-world.is-flying { will-change: transform; }
+    .ws-over { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stage-air { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 105% at 50% 46%, transparent 55%, rgba(7, 11, 15, 0.62) 100%), linear-gradient(180deg, rgba(120, 165, 215, 0.07), transparent 38%); }
+    .ws .fc { stroke: rgba(9, 14, 19, 0.5); stroke-width: 0.07; stroke-linejoin: round; }
+    .ws .fc-t { stroke: rgba(255, 255, 255, 0.34); }
+    .ws .ws-shadow { fill: rgba(5, 9, 13, 0.46); }
     .ws text { font-family: var(--font-mono); }
-    .ws .g-label { font-size: 1.9px; font-weight: 700; letter-spacing: 0.24px; fill: #77818B; }
-    .ws .g-note  { font-size: 1.15px; font-weight: 600; letter-spacing: 0.1px; fill: #6A747E; }
-    .ws .ln, .ws .ln-s, .ws .ln-f, .ws .ln-a, .ws .ln-b, .ws .ln-b2, .ws .ln-ghost, .ws .ln-rib, .ws .ln-pile, .ws .ln-crack { fill: none; stroke-width: 1px; stroke-linecap: round; stroke-linejoin: round; }
-    .ws .ln { stroke: #5A6570; }
-    .ws .ln-s { stroke: #8D98A5; stroke-width: 1.5px; }
-    .ws .ln-f { stroke: #68727D; }
-    .ws .ln-a { stroke: var(--accent); stroke-width: 1.6px; }
-    .ws .ln-b, .ws .ln-b2 { stroke: var(--blueprint); stroke-width: 1.4px; }
-    .ws .ln-thin { stroke-width: 1px; } .ws .ln-heavy { stroke-width: 2.2px; } .ws .ln-back { opacity: 0.4; }
-    .ws .ln-cable { stroke: #AEB5BC; stroke-width: 1px; }
-    .ws .ln-ghost { stroke: #4C5660; stroke-dasharray: 3 4; }
-    .ws .ln-rib { stroke: #5A6570; }
-    .ws .ln-pile { stroke: var(--blueprint); stroke-dasharray: 2 2; }
-    .ws .ln-crack { stroke: #0A0C0F; stroke-width: 1.4px; }
-    .ws .ln-row { stroke: #8A939B; stroke-width: 1px; }
-    .ws .ln-pass { stroke: #0B8A43; stroke-width: 2.2px; }
-    .ws .ln-fail { stroke: #D62424; stroke-width: 2.8px; }
-    .ws .ln-kerf { stroke: var(--accent); stroke-width: 1px; stroke-dasharray: 3 3; }
-    .ws .ln-seam { stroke: #0A0C0F; stroke-width: 1px; stroke-dasharray: 2 2; }
-    .ws .st { vector-effect: none; fill: none; stroke: #9AA5B1; stroke-width: 0.4; stroke-linecap: square; }
-    .ws .st-col { stroke: #BAC3CC; stroke-width: 0.56; }
-    .ws .ws-fan { fill: rgba(255, 90, 20, 0.16); }
-    .ws .ws-laser { stroke: var(--accent); stroke-width: 1.6px; }
-    .ws .ws-screen { fill: #5C9BFF; stroke: #0A0C0F; stroke-width: 1px; }
-    .ws .ws-cfrp, .ws .ws-cone { fill: var(--accent); stroke: #0A0C0F; stroke-width: 0.75px; }
-    .ws .ws-col { fill: #BAC3CC; } .ws .ws-hook { fill: #AEB5BC; }
-    .ws .ws-board { fill: #E9EBE8; stroke: #0A0C0F; stroke-width: 1px; }
-    .ws .ws-aisle { fill: #07090C; stroke: #4A5560; stroke-width: 1px; }
-    .ws .ws-rack { fill: #262F39; stroke: #46515C; stroke-width: 1px; }
-    .ws .ws-led { stroke: var(--verified); stroke-width: 1.6px; } .ws .ws-led.b { stroke: var(--blueprint); } .ws .ws-led.dim { stroke: #6B7681; stroke-width: 1px; }
-    .ws .ws-door { fill: #0D1014; stroke: var(--ln); stroke-width: 1px; }
-    .ws .ws-glass { fill: rgba(92, 155, 255, 0.26); stroke: rgba(92, 155, 255, 0.55); stroke-width: 1px; }
-    .ws .ws-glass.dk { fill: #1B2734; stroke: #0A0C0F; }
-    .ws .ws-heap { fill: #434C56; stroke: var(--ln); stroke-width: 1px; } .ws .ws-heap.d { fill: #2E363E; }
-    .ws .ws-plate { fill: #59646F; stroke: #0A0C0F; stroke-width: 1px; }
-    .ws .ws-part { stroke-width: 1px; }
-    .ws .ws-part.a { fill: rgba(255, 90, 20, 0.2); stroke: var(--accent); }
-    .ws .ws-part.b { fill: rgba(240, 241, 238, 0.12); stroke: #D3D7DA; }
-    .ws .ws-part.c { fill: rgba(92, 155, 255, 0.38); stroke: #8AB6FF; }
-    .ws .ws-spark { fill: var(--accent); opacity: 0.4; animation: ws-flicker 0.5s steps(2) infinite; }
-    .ws .ws-spark-core { fill: #FFE7C2; }
-    .ws .ws-tote { fill: rgba(92, 155, 255, 0.4); }
-    .ws .ws-open { fill: #14181D; }
-    .ws .ws-joint { fill: #0A0C0F; stroke: var(--accent); stroke-width: 1.2px; }
-    .ws .ws-lock { fill: #8B95A0; stroke: #0A0C0F; stroke-width: 1px; }
-    .ws .ws-gauge { fill: #0A0D11; stroke: #36404B; stroke-width: 1px; }
+    /* ground */
+    .ws .g-road { fill: url(#gl-road); } .ws .g-road.in { fill: #1D252D; }
+    .ws .g-site { fill: #37454F; stroke: #4C5C67; stroke-width: 0.12; }
+    .ws .g-grit { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 0.3; stroke-linecap: round; }
+    .ws .g-lane { stroke: #E6BF4E; stroke-width: 0.2; stroke-dasharray: 2.2 2; opacity: 0.75; }
+    .ws .g-edge { stroke: rgba(240, 241, 238, 0.42); stroke-width: 0.14; }
+    .ws .g-zebra { fill: rgba(240, 241, 238, 0.5); }
+    .ws .g-pad { fill: #4A5A66; stroke: #64757F; stroke-width: 0.14; }
+    .ws .g-joint { fill: none; stroke: rgba(12, 18, 24, 0.26); stroke-width: 0.1; }
+    .ws .g-slab { fill: #61717C; stroke: #7E8E98; stroke-width: 0.12; }
+    .ws .g-floor { fill: #6A7A86; stroke: #7E8E98; stroke-width: 0.12; }
+    .ws .g-walk { fill: rgba(255, 221, 115, 0.13); stroke: #E6BF4E; stroke-width: 0.12; }
+    .ws .g-pad2 { fill: rgba(12, 18, 24, 0.14); stroke: rgba(240, 241, 238, 0.4); stroke-width: 0.12; stroke-dasharray: 0.8 0.6; }
+    .ws .g-hold { fill: none; stroke: #E6BF4E; stroke-width: 0.16; stroke-dasharray: 0.8 0.6; }
+    .ws .g-label { font-size: 2px; font-weight: 700; letter-spacing: 0.26px; fill: rgba(240, 241, 238, 0.62); }
+    .ws .g-note { font-size: 1.05px; font-weight: 600; letter-spacing: 0.08px; fill: rgba(240, 241, 238, 0.5); }
+    /* lines */
+    .ws line, .ws polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ws .ln-a { stroke: var(--accent); stroke-width: 0.18; }
+    .ws .ln-b { stroke: #8AB6FF; stroke-width: 0.16; }
+    .ws .ln-f { stroke: #A9B6C2; stroke-width: 0.13; }
+    .ws .ln-thin { stroke-width: 0.1; } .ws .ln-heavy { stroke-width: 0.28; }
+    .ws .ln-edge { stroke-width: 0.24; } .ws .ln-strut { stroke-width: 0.32; } .ws .ln-back { opacity: 0.5; }
+    .ws .ln-gap, .ws .ln-score { stroke: rgba(9, 14, 19, 0.42); stroke-width: 0.07; } .ws .ln-score { opacity: 0.5; }
+    .ws .ln-clad { stroke: rgba(9, 14, 19, 0.22); stroke-width: 0.08; }
+    .ws .ln-mull { stroke: rgba(30, 24, 14, 0.55); stroke-width: 0.12; }
+    .ws .ln-band { fill: none; stroke: rgba(9, 14, 19, 0.35); stroke-width: 0.1; }
+    .ws .ln-strap { stroke: #FFDD73; stroke-width: 0.16; }
+    .ws .ln-trim { stroke: rgba(9, 14, 19, 0.35); stroke-width: 0.12; }
+    .ws .ln-stripe { stroke: #5C93F2; stroke-width: 0.3; stroke-linecap: butt; }
+    .ws .ln-tube { stroke: #C8D3DC; stroke-width: 0.17; } .ws .ln-leg { stroke: #AD8453; stroke-width: 0.18; }
+    .ws .ln-pipe { stroke: #FF7A3A; stroke-width: 0.36; } .ws .ln-pipe.c { stroke: #5C93F2; }
+    .ws .ln-cr { stroke: #F5C443; stroke-width: 0.3; } .ws .ln-crw { stroke: #D9A62A; stroke-width: 0.13; }
+    .ws .ln-gan { stroke: #F1BC35; stroke-width: 0.5; }
+    .ws .ln-stay { stroke: #C8D3DC; stroke-width: 0.1; } .ws .ln-cable { stroke: #E4EAEE; stroke-width: 0.1; }
+    .ws .ln-boom { stroke: #F0F1EE; stroke-width: 0.34; } .ws .ln-boom.s { stroke: #D63A2F; stroke-dasharray: 0.7 0.7; stroke-linecap: butt; }
+    .ws .ln-ghost { stroke: rgba(240, 241, 238, 0.3); stroke-width: 0.1; stroke-dasharray: 0.5 0.5; }
+    .ws .ln-rib { stroke: rgba(20, 30, 40, 0.24); stroke-width: 0.1; } .ws .ln-rib.hv { stroke: rgba(255, 255, 255, 0.5); stroke-width: 0.16; }
+    .ws .ln-eave { stroke: #DCE4EA; stroke-width: 0.26; }
+    .ws .ln-pile { fill: rgba(92, 147, 242, 0.22); stroke: #8AB6FF; stroke-width: 0.12; } .ws .ws-pile { fill: #8AB6FF; }
+    .ws .ln-crack { stroke: #12181E; stroke-width: 0.16; }
+    .ws .ln-row { stroke: #7B868F; stroke-width: 0.1; }
+    .ws .ln-pass { stroke: #0B8A43; stroke-width: 0.2; } .ws .ln-fail { stroke: #D62424; stroke-width: 0.26; }
+    .ws .ln-kerf { stroke: var(--accent); stroke-width: 0.12; stroke-dasharray: 0.4 0.3; }
+    .ws .ln-seam { stroke: #3A1503; stroke-width: 0.1; stroke-dasharray: 0.3 0.25; }
+    .ws .ln-plot { stroke: #16325F; stroke-width: 0.14; }
+    .ws .ln-hold { stroke: #C8D3DC; stroke-width: 0.12; }
+    /* surfaces */
+    .ws .ws-win { fill: url(#mt-win); stroke: #2A343D; stroke-width: 0.12; }
+    .ws .ws-glass { fill: #7FB0F2; stroke: #2A343D; stroke-width: 0.12; } .ws .ws-glass.dk { fill: #22384F; stroke: rgba(9, 14, 19, 0.6); }
+    .ws .ws-pane { stroke: #2A343D; stroke-width: 0.14; }
+    .ws .ws-door { fill: #25303A; stroke: rgba(9, 14, 19, 0.6); stroke-width: 0.1; }
+    .ws .ws-lamp { fill: #FFF0C9; } .ws .ws-grille { fill: #27313A; }
+    .ws .ws-beam { fill: #B4BEC5; stroke: rgba(9, 14, 19, 0.5); stroke-width: 0.07; }
+    .ws .ws-felt { fill: #67747F; stroke: rgba(9, 14, 19, 0.4); stroke-width: 0.1; } .ws .ws-shade { fill: rgba(9, 14, 19, 0.34); }
+    .ws .ws-fanhole { fill: #2B3640; stroke: #728190; stroke-width: 0.12; } .ws .ws-sky { fill: #9CC3F5; }
+    .ws .ws-tyre { fill: #0C1115; } .ws .ws-tyre.lit { fill: #1B2228; } .ws .ws-hub { fill: #A9B6C2; }
+    .ws .ws-bed { fill: #1E272F; }
+    .ws .ws-pour { fill: #D3D9DD; stroke: rgba(9, 14, 19, 0.3); stroke-width: 0.08; }
+    .ws .ws-heap { fill: #8A8F93; } .ws .ws-heap.d { fill: #5D6469; } .ws .ws-sand { fill: #C9AE84; } .ws .ws-sand.d { fill: #8F7955; }
+    .ws .ws-fan { fill: rgba(255, 100, 32, 0.26); } .ws .ws-laser { stroke: #FF6420; stroke-width: 0.2; }
+    .ws .ws-screen { fill: #A9CBFF; stroke: #1B242C; stroke-width: 0.16; }
+    .ws .ws-cfrp { fill: var(--accent); stroke: #3A1503; stroke-width: 0.06; } .ws .ws-hook { fill: #F1BC35; }
+    .ws .ws-board { fill: #F4F5F2; } .ws .ws-sheet { fill: #F4F5F2; }
+    .ws .ws-aisle { stroke: #A9B6C2; stroke-width: 0.14; }
+    .ws .ws-rack { fill: #1D2A38; stroke: #43586C; stroke-width: 0.07; }
+    .ws .ws-led { stroke: #54F08F; stroke-width: 0.17; } .ws .ws-led.b { stroke: #79AEFF; } .ws .ws-led.dim { stroke: #7F92A4; stroke-width: 0.12; }
+    .ws .ws-roof { stroke: none; }
+    .ws .ws-plate { fill: #B9C6D1; stroke: #2A343D; stroke-width: 0.1; }
+    .ws .ws-part { stroke-width: 0.11; }
+    .ws .ws-part.a { fill: #FFB38A; stroke: #C4430E; } .ws .ws-part.b { fill: #EEF2F4; stroke: #6B7A87; } .ws .ws-part.c { fill: #9CC3F5; stroke: #2F5CAB; }
+    .ws .ws-spark { animation: ws-flicker 0.5s steps(2) infinite; } .ws .ws-spark-core { fill: #FFF6E2; }
+    .ws .ws-beacon { fill: #FF5A4A; animation: ws-flicker 1.6s steps(2) infinite; }
+    .ws .ws-joint { fill: #FFE3D2; stroke: var(--accent); stroke-width: 0.16; }
+    .ws .ws-hold { fill: rgba(240, 241, 238, 0.09); stroke: #C8D3DC; stroke-width: 0.12; stroke-dasharray: 0.5 0.4; } .ws .ws-lock { fill: #E6BF4E; stroke: #1B242C; stroke-width: 0.1; }
+    .ws .ws-gauge { fill: #141B22; stroke: #A9B6C2; stroke-width: 0.1; }
     .ws .ws-gauge-fill.a { fill: var(--accent); } .ws .ws-gauge-fill.b { fill: var(--blueprint); } .ws .ws-gauge-fill.c { fill: var(--verified); }
-    .ws .ws-person line { vector-effect: none; stroke: #C9CED3; stroke-width: 0.42; stroke-linecap: round; }
-    .ws .ws-person circle { fill: #C9CED3; } .ws .ws-person.hat circle { fill: var(--caution); }
-    /* moving parts: dash lengths are in ground units, so they keep their rhythm at any zoom */
-    .ws .ws-heat { vector-effect: none; stroke: var(--accent); stroke-width: 0.26; stroke-dasharray: 0.9 0.9; animation: ws-dash 1.5s linear infinite; }
-    .ws .ws-heat-tip { fill: none; stroke: var(--accent); stroke-width: 1.6px; stroke-linecap: round; }
-    .ws .ws-flow { vector-effect: none; stroke: #8AB6FF; stroke-width: 0.2; stroke-dasharray: 0.9 0.9; animation: ws-dash 1.1s linear infinite; }
-    .ws .ws-link { vector-effect: none; fill: none; stroke: var(--blueprint); stroke-width: 0.2; stroke-dasharray: 0.9 0.9; opacity: 0.85; animation: ws-dash 1.8s linear infinite; }
-    .ws .ws-route { vector-effect: none; fill: none; stroke: var(--accent); stroke-width: 0.3; stroke-dasharray: 0.01 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+    /* planting, fence, cones */
+    .ws .tr-a { fill: #3F7D6A; } .ws .tr-b { fill: #265447; } .ws .tr-a.u { fill: #4F937D; } .ws .tr-b.u { fill: #2F6354; } .ws .tr-w { fill: #4D3B2A; }
+    .ws .fn-m { fill: rgba(200, 215, 230, 0.07); } .ws .fn-r { stroke: rgba(200, 215, 230, 0.5); stroke-width: 0.08; } .ws .fn-p { fill: none; stroke: rgba(200, 215, 230, 0.62); stroke-width: 0.14; }
+    .ws .cn { fill: #FFDD73; } .ws .cn-b { fill: #B98814; } .ws .cn-s { fill: none; stroke: #FFFFFF; stroke-width: 0.18; }
+    /* the crew */
+    .ws .ws-person .sh { fill: rgba(5, 9, 13, 0.42); }
+    .ws .ws-person .leg { fill: none; stroke: #22303F; stroke-width: 0.34; stroke-linecap: round; }
+    .ws .ws-person .arm { fill: none; stroke: #4D6480; stroke-width: 0.23; stroke-linecap: round; stroke-linejoin: round; }
+    .ws .ws-person .vest { fill: #C9E43B; } .ws .ws-person .tape { fill: none; stroke: #FDFEF2; stroke-width: 0.11; }
+    .ws .ws-person .pad { fill: #DCE9FF; stroke: #1B242C; stroke-width: 0.07; }
+    .ws .ws-person .hat { fill: #FFD34D; } .ws .ws-person .hat.w { fill: #FFFFFF; }
+    /* moving parts */
+    .ws .ws-heat { stroke: #FF7A3A; stroke-width: 0.3; stroke-dasharray: 0.9 0.9; stroke-linecap: butt; animation: ws-dash 1.5s linear infinite; }
+    .ws .ws-heat-tip { stroke: #FF7A3A; stroke-width: 0.3; }
+    .ws .ws-flow { stroke: #3F78D6; stroke-width: 0.24; stroke-dasharray: 0.9 0.9; stroke-linecap: butt; animation: ws-dash 1.1s linear infinite; }
+    .ws .ws-link { stroke: #8AB6FF; stroke-width: 0.24; stroke-dasharray: 0.9 0.9; stroke-linecap: butt; animation: ws-dash 1.8s linear infinite; }
     .ws .ws-ping { opacity: 0; animation: ws-ping 2.1s ease-out infinite; }
     .ws .ws-ping-1 { animation-delay: 0.25s; } .ws .ws-ping-2 { animation-delay: 0.5s; }
     @keyframes ws-dash { to { stroke-dashoffset: -1.8; } }
     @keyframes ws-ping { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: 0.15; } 100% { opacity: 0; } }
-    @keyframes ws-flicker { 50% { opacity: 0.75; } }
-    @keyframes ws-halo { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.3); opacity: 0; } }
-    @keyframes ws-foot { 50% { opacity: 0.35; } }
-    .ws.is-paused *, .ws.is-paused { animation-play-state: paused !important; }
-    @media (prefers-reduced-motion: reduce) { .ws * { animation: none !important; } .ws .ws-ping { opacity: 0.8; } }
-    /* the foreman */
-    .ws .ws-foreman { transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
-    .ws .ws-foreman line { vector-effect: none; stroke: #F0F1EE; stroke-width: 0.62; stroke-linecap: round; }
-    .ws .ws-foreman .head { fill: #F0F1EE; } .ws .ws-foreman .hat { fill: var(--accent); }
-    .ws .ws-foot { fill: rgba(255, 90, 20, 0.2); stroke: var(--accent); stroke-width: 1.2px; animation: ws-foot 1.8s ease-in-out infinite; }
+    @keyframes ws-flicker { 50% { opacity: 0.55; } }
+    @keyframes ws-halo { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.1); opacity: 0; } }
+    /* the foreman: hi-vis vest, white hat, clipboard. He swings his arms and bends his knees when he walks. */
+    .ws .ws-foreman { pointer-events: none; }
+    .ws .fm-ring { fill: rgba(255, 90, 20, 0.2); stroke: var(--accent); stroke-width: 0.17; }
+    .ws .fm-ring.in { fill: none; transform-origin: 0 0; animation: fm-ring 2.2s ease-out infinite; }
+    .ws .fm-shadow { fill: rgba(5, 9, 13, 0.5); }
+    .ws .fm-trouser { fill: none; stroke: #2B3D54; stroke-width: 0.42; stroke-linecap: round; } .ws .fm-leg.bk .fm-trouser { stroke: #1D2B3D; }
+    .ws .fm-boot { fill: #8A5A2E; } .ws .fm-leg.bk .fm-boot { fill: #64401F; }
+    .ws .fm-vest { fill: #FF6A24; } .ws .fm-vest.d { fill: #CF4A10; }
+    .ws .fm-tape { fill: none; stroke: #FFF4C2; stroke-width: 0.15; }
+    .ws .fm-sleeve { fill: none; stroke: #6F8CB0; stroke-width: 0.31; stroke-linecap: round; stroke-linejoin: round; } .ws .fm-sleeve.d { stroke: #46607F; }
+    .ws .fm-neck { stroke: #B97F55; stroke-width: 0.32; } .ws .fm-head { fill: #D9A077; } .ws .fm-beard { fill: #5A3A26; } .ws .fm-hand { fill: #D9A077; }
+    .ws .fm-hat { fill: #FFFFFF; } .ws .fm-hat.rim { fill: #D5DCE1; } .ws .fm-hat.ridge { fill: none; stroke: #C2CBD2; stroke-width: 0.1; }
+    .ws .fm-clip { fill: #8A5A2E; } .ws .fm-paper { fill: #FFFFFF; } .ws .fm-lines { fill: none; stroke: #7B868F; stroke-width: 0.07; }
+    .ws .fm-thigh, .ws .fm-shin, .ws .fm-arm, .ws .fm-top { transform-origin: 0 0; }
+    .ws .fm-top { animation: fm-breathe 3.4s ease-in-out infinite; }
+    .ws .is-walking .fm-thigh { animation: fm-thigh var(--step, 0.5s) linear infinite; }
+    .ws .is-walking .fm-shin { animation: fm-shin var(--step, 0.5s) linear infinite; }
+    .ws .is-walking .fm-arm.bk { animation: fm-arm var(--step, 0.5s) ease-in-out infinite; }
+    .ws .is-walking .bk .fm-thigh, .ws .is-walking .bk .fm-shin { animation-delay: calc(var(--step, 0.5s) / -2); }
+    .ws .is-walking .fm-top { animation: fm-bounce calc(var(--step, 0.5s) / 2) ease-in-out infinite; }
+    .ws .is-walking .fm-ring { opacity: 0.35; animation: none; }
+    @keyframes fm-thigh { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(28deg); } }
+    @keyframes fm-shin { 0%, 100% { transform: rotate(6deg); } 25% { transform: rotate(8deg); } 50% { transform: rotate(24deg); } 75% { transform: rotate(58deg); } }
+    @keyframes fm-arm { 0%, 100% { transform: rotate(26deg); } 50% { transform: rotate(-34deg); } }
+    @keyframes fm-bounce { 0%, 100% { transform: translateY(0.05px) rotate(3deg); } 50% { transform: translateY(-0.1px) rotate(3deg); } }
+    @keyframes fm-breathe { 50% { transform: translateY(0.045px); } }
+    @keyframes fm-ring { from { transform: scale(0.7); opacity: 0.9; } to { transform: scale(1.45); opacity: 0; } }
+    .ws .ws-trail { fill: none; stroke: var(--accent); stroke-width: 0.5; stroke-dasharray: 0.01 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+    .ws .ws-trail.on { opacity: 0.95; }
     /* station markers: kept the same size on screen at every zoom.
        Ring colour = proof level. Solid ring = physically tested, dashed = on paper only. */
     .ws .ws-mk { cursor: pointer; --tone: var(--tone-0); }
     .ws .ws-mk.tone-office { --tone: #C9CED3; }
-    .ws .ws-mk-lead { stroke: var(--tone); stroke-width: 1px; opacity: 0.85; }
-    .ws .is-paper .ws-mk-lead { stroke-dasharray: 3 3; }
-    .ws .ws-mk-foot { fill: var(--tone); }
+    .ws .ws-mk.tone-r1 { --tone: var(--tone-1); } .ws .ws-mk.tone-r2 { --tone: var(--tone-2); } .ws .ws-mk.tone-r3 { --tone: var(--tone-3); }
+    .ws .ws-mk.tone-r4 { --tone: var(--tone-4); } .ws .ws-mk.tone-r5 { --tone: var(--tone-5); }
+    .ws .ws-mk-lead { stroke: #F0F1EE; stroke-width: 1.5px; opacity: 0.75; }
+    .ws .is-paper .ws-mk-lead { stroke-dasharray: 3 4; }
+    .ws .ws-mk-foot { fill: #F0F1EE; stroke: #0A0C0F; stroke-width: 1px; }
     .ws .ws-mk .hit { fill: transparent; }
-    .ws .ws-mk .disc { fill: #0A0C0F; stroke: var(--tone); stroke-width: 2.6px; }
-    .ws .is-paper .disc { stroke-dasharray: 4.2 3.2; }
-    .ws .ws-mk .halo { fill: none; stroke: var(--accent); stroke-width: 2px; opacity: 0; transform-box: fill-box; transform-origin: center; }
-    .ws .ws-mk .num { font-size: 11px; font-weight: 700; fill: #F0F1EE; text-anchor: middle; pointer-events: none; }
-    .ws .ws-mk .seen { fill: none; stroke: var(--verified); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+    .ws .ws-mk .disc { fill: #0C1116; stroke: rgba(10, 12, 15, 0.55); stroke-width: 6px; transition: fill 0.18s; }
+    .ws .ws-mk .ringx { fill: none; stroke: var(--tone); stroke-width: 2.8px; transition: stroke 0.18s; }
+    .ws .is-paper .ringx { stroke-dasharray: 4.4 2.93; }
+    .ws .ws-mk .halo { fill: none; stroke: var(--accent); stroke-width: 2px; opacity: 0; transform-origin: 0 0; }
+    .ws .ws-mk .pop { transform-origin: 0 0; transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .ws .ws-mk.is-hot .pop { transform: scale(1.14); } .ws .ws-mk.is-on .pop { transform: scale(1.18); }
+    .ws .ws-mk .num { font-size: 12px; font-weight: 700; fill: #F0F1EE; text-anchor: middle; pointer-events: none; }
+    .ws .ws-mk .seen { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+    .ws .ws-mk .seen circle { fill: var(--verified); stroke: #0A0C0F; stroke-width: 1.5px; } .ws .ws-mk .seen path { fill: none; stroke: #0A0C0F; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
     .ws .is-seen .seen { opacity: 1; }
-    .ws .ws-mk .lbl { opacity: 0; pointer-events: none; transition: opacity 0.15s; }
-    .ws .ws-mk .lbl rect { fill: #0A0C0F; stroke: var(--border-strong); stroke-width: 1px; }
+    .ws .ws-mk .lbl { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .ws .ws-mk .lbl rect { fill: rgba(10, 13, 17, 0.92); stroke: rgba(240, 241, 238, 0.24); stroke-width: 1px; }
     .ws .ws-mk .lbl text { font-size: 11.5px; font-weight: 600; fill: #F0F1EE; }
-    .ws .ws-mk:hover .lbl, .ws .ws-mk.is-on .lbl, .ws.is-close .ws-mk .lbl { opacity: 1; }
-    .ws .ws-mk:hover .disc { fill: #232A32; }
-    .ws .ws-mk.is-on .disc { fill: var(--accent); stroke: var(--accent); stroke-dasharray: none; }
+    .ws .ws-mk.is-hot .lbl, .ws .ws-mk.is-on .lbl, .ws.is-close .ws-mk .lbl { opacity: 1; }
+    .ws.is-close .ws-mk.is-out .lbl { opacity: 0; }
+    .ws .ws-mk.is-hot .disc { fill: #2A3540; }
+    .ws .ws-mk.is-on .disc { fill: var(--accent); } .ws .ws-mk.is-on .ringx { stroke: #FFFFFF; stroke-dasharray: none; }
     .ws .ws-mk.is-on .num { fill: #0A0C0F; }
     .ws .ws-mk.is-on .lbl rect { stroke: var(--accent); }
-    .ws .ws-mk.is-on .halo { animation: ws-halo 1.8s ease-out infinite; }
+    .ws .ws-mk.is-on .halo { animation: ws-halo 1.9s ease-out infinite; }
+    .ws.is-paused * { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) { .ws * { animation: none !important; } .ws .ws-ping { opacity: 0.8; } }
 
     /* panels, and the portfolio tally used on the clipboard's briefing */
     .panel { background: var(--bg-elevated); border: 1px solid var(--border-strong); padding: 24px; }
@@ -1187,7 +1242,7 @@
               <span><i class="tick"></i>You have inspected it</span>
             </div>
           </div>
-          <div class="stage-hint" aria-hidden="true">Click a marker · drag to look around</div>
+          <div class="stage-hint" aria-hidden="true">Click a station · drag to look around</div>
         </div>
         <nav id="siteStrip" class="site-strip" aria-label="Walk order: every station on the site"></nav>
         <aside id="siteBoard" class="site-board" tabindex="-1" aria-live="polite" aria-label="Foreman's clipboard"></aside>
