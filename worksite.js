@@ -866,7 +866,7 @@
       built = true;
     }
     stList = stations();
-    const key = stList.map(s => s.id + ":" + (s.p ? s.p.rung : "")).join("|");
+    const key = stList.map(s => s.id + ":" + (s.p ? s.p.rung + ":" + s.p.shortName : "")).join("|");
     if (key !== markerKey) {
       // only when the station list changes (a plugin or the GitHub sync added one)
       const layer = document.getElementById("wsMarkers");
@@ -1131,7 +1131,7 @@
     let best = null, bd = 44;
     marks.forEach(m => {
       if (m.gone) return;
-      const d = Math.min(Math.hypot(m.sx - x, m.sy - y) - 8, Math.hypot(m.sx - x, m.fy - y));
+      const d = Math.min(Math.hypot(m.sx - x, m.sy - y), Math.hypot(m.sx - x, m.fy - y));
       if (d < bd) { bd = d; best = m; }
     });
     return best;
@@ -1207,7 +1207,7 @@
     let resizeRaf = 0;
     window.addEventListener("resize", () => {
       cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(() => { if (stage && stage.offsetParent && measure()) flyTo(target, true); });
+      resizeRaf = requestAnimationFrame(() => { if (stage && stage.offsetParent && measure()) flyTo(target); });
     });
     // stop the loops when the drawing is off screen
     if ("IntersectionObserver" in window) {
@@ -1405,7 +1405,7 @@
     if (modelOpen) { drawModel(); if (panel) panel.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" }); }
   }
 
-  let stripKey = "";
+  let stripKey = "", stripSel;
   function paintStrip() {
     const el = document.getElementById("siteStrip");
     if (!el) return;
@@ -1429,9 +1429,10 @@
       b.classList.toggle("seen", seen.has(b.dataset.slug));
       if (mine) on = b;
     });
-    if (on && el.scrollWidth > el.clientWidth) {
+    if (on && selected !== stripSel && el.scrollWidth > el.clientWidth) {
       el.scrollTo({ left: Math.max(0, on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2), behavior: prefersReducedMotion() ? "auto" : "smooth" });
     }
+    stripSel = selected;
   }
 
   function paintMarkers() {
