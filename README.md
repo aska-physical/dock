@@ -11,7 +11,7 @@ Site: https://dock.askaconsult.com/ (also https://aska-physical.github.io/dock/)
 One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework), plus `worksite.js` for the site drawing and one `*-dock.js` file per org repo.
 
 1. **The work site (`#/`, or `#/site/<slug>` with one station picked)**
-   - **The site.** One made-up work site, drawn in code, with every written-up project placed where it does its job: receiving dock, materials yard, retrofit bay, fab shop, new build, data hall, site compound. The visitor walks it as the foreman would. Each project is a numbered marker; clicking one moves the view there and the foreman with it.
+   - **The site.** One made-up work site, drawn in code, with every written-up project placed where it does its job: receiving dock, materials yard, retrofit bay, fab shop, new build, data hall, site compound. The visitor walks it as the foreman would. Each project is a numbered marker; clicking one (or the thing it points at) moves the view there, and the foreman walks over along the site's paths and crossings. Drag to look around, pinch on a trackpad or use + and − to zoom.
    - **The foreman's clipboard.** For the chosen station: what you are looking at, how it is shown (as it runs today, as piloted, or only as designed), the two headline numbers, what has not been tested yet, the interactive model, and a link to the full page. With nothing chosen it shows the site briefing: how many stations, and how far each has been proven.
    - **The walk order.** Every station as a button, in the order of the walk. This is also the keyboard and phone route through the site. With the drawing focused, the arrow keys walk from station to station.
    - **Honesty on the drawing.** The site is a composite, not a real job, and says so. A solid marker ring means physically tested, a dashed ring means on paper or in software only, and the ring colour is the proof level. A tick marks stations the visitor has already inspected (kept in their browser).
@@ -34,12 +34,15 @@ One static page (`index.html`, plain HTML/CSS/JS, no build step, no framework), 
 
 ### Placing a project on the site (`worksite.js`)
 
-The drawing is a 2:1 isometric projection built from a few helpers (`box`, `poly`, `seg`). Ground units are roughly metres; each zone has its own `draw…()` function, drawn back to front.
+The drawing is a 2:1 isometric projection built from a few helpers: `box` (a solid that casts a shadow), `solid` (the same without a shadow), `bar` (a steel member), `face` (one lit face), `seg` (a line), `person`, `wheel`, `tree`. Ground units are roughly metres; each zone has its own `draw…()` function, drawn back to front. Colours come from the `MATS` table; keep `acc` (orange) for the thing a project adds. Line widths in the CSS are in ground units too.
+
+It is two sheets. The site itself is one large SVG that the camera only moves and scales with a CSS transform, so nothing in it is redrawn during a move, and its looping details pause until the camera settles. The markers and the foreman are on a second SVG above it, in screen pixels. Keep anything that must stay the same size on screen on the second one.
 
 To give a project a station, add an entry to `SPOTS` in `worksite.js`:
 - `zone`: which zone it belongs to (and optionally `place`, a few words for the exact spot);
 - `anchor`: `[x, y, z]`, the foot of its marker, and `lift`, how high the marker floats above it;
 - `stand`: `[x, y]`, where the foreman stands;
+- `way` (optional): the corners he turns on his way out to the road, so he goes round things instead of through them. Stations with the same `row` have open ground between them;
 - `scene`: one or two plain sentences about what the visitor is looking at.
 
 Then draw the thing itself in that zone's function. A written-up project with no `SPOTS` entry still gets a station: it is parked on the laydown pad in the site compound until someone draws it. The order of `SPOTS` is the order of the walk.
